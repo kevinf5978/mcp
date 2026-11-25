@@ -1,6 +1,6 @@
-# IEEE 802.11 限值 JSON 契約：schema 0.1（2026-11-25 定案，rev 6）
+# IEEE 802.11 限值 JSON 契約：schema 0.1（2026-11-25 定案，rev 7）
 
-給實作本工具（建表與匯出）與 qcom-cmp180-mcp 載入端的工程師。rev 2 / 4 / 5 / 6 依 Codex 第 5 / 7 / 10 / 11 輪審查修訂。
+給實作本工具（建表與匯出）與 qcom-cmp180-mcp 載入端的工程師。rev 2 / 4 / 5 / 6 依 Codex 第 5 / 7 / 10 / 11 輪審查修訂；rev 7 加入使用者對 HE 打洞邊界的裁定（Codex 第 22 輪提出）。
 這份文件定義 schema 0.1 的欄位型別與判定語意（Codex 第 12 輪確認可定版）；之後改格式要升 `schema_version`。
 實際數值與逐筆出處在 Phase 3 建表時填入，範例數值只示範結構。
 範圍與筆數見 `COVERAGE_LIST.md`。
@@ -180,9 +180,11 @@ segment 各自的 `plain` interim 值（dBr），依序：
    –40 / –20 / 0 dBr 的頻率與分段點，依分段線性函數**解析求出**，不得用取樣網格近似。
 5. 遮罩 = max(上述 interim 換成絕對值, absolute_limit)；`test_conditions.regulatory: noncontiguous_80p80_allowed`。
 
-**`he_puncture`**：打洞區段由查詢提供（相對頻道中心的 `[low_mhz, high_mhz]` 陣列）。對打洞區段內的頻率 f，d = f 到**所屬區段**
-最近邊界的距離：d ≥ 0.5 MHz → 遮罩 = min(interim, –20 dBr)；d < 0.5 MHz → 只套 interim（原文對這段沒有額外要求）。
-打洞區段外為 interim。最後與 absolute_limit 取大。範例圖的形狀不轉成資料。
+**`he_puncture`**：打洞區段由查詢提供（相對頻道中心的 `[low_mhz, high_mhz]` 陣列；相鄰區段合併成一段，原文的 N×20 MHz 打洞通道）。
+對打洞區段內的頻率 f，d = f 到**所屬區段中與 occupied 子通道相鄰的邊界**的最近距離；PPDU 邊緣不算邊界（使用者 2026-11-25 裁定，
+記錄帶 `interpretation`）：d ≥ 0.5 MHz → 遮罩 = min(interim, –20 dBr)；d < 0.5 MHz → 只套 interim（原文對這段沒有額外要求）。
+打洞區段外（含 PPDU 外側）為 interim。最後與 absolute_limit 取大。範例圖的形狀不轉成資料（Fig 27-62 在 20..20.5 MHz 的斜線、
+40..40.5 MHz 的 –20 dBr 延伸不採用）。
 
 **`eht_puncture`**：打洞區段由查詢提供；每個區段依位置自動判定 case（`edge`：區段接到 PPDU 邊緣；`non_edge_ge40`：非邊緣且連續 ≥ 40 MHz；
 `non_edge_20`：非邊緣單一 20 MHz），各 case 的分段點存在記錄中：
@@ -300,6 +302,7 @@ symbol clock 誤差「依 CFO 相同 ppm 補償」是非數值要求，列在覆
 | Unoccupied EVM 的 ε 欄位、HE 1024-QAM –35 / –32 在公式中取哪個；EHT Eq 36-107 範圍條件 | 收錄為 `equation_ref`、`manual_required`，歧義寫在 `summary` |
 | 「nominal (room) temperature」的適用範圍；「specified transmit power」指哪個量 | 只在室溫判定（縮小適用範圍，不宣稱原文只限室溫）；絕對功率準確度 `manual_required` |
 | EHT puncturing 的內插域、是否仍與絕對限制取大、混合打洞的組合 | 依第 5 節 `eht_puncture` 的工程解讀（`interpretation`） |
+| HE puncturing 打洞區段接到 PPDU 邊緣時「距邊界 0.5 MHz」的邊界（Fig 27-62 與文字不一致） | 只從與 occupied 子通道相鄰的邊界量（第 5 節 `he_puncture`，`interpretation`） |
 | EHT-MCS 8 EVM 缺列 | `missing_source` / `source_row_missing`，等勘誤（不是歧義） |
 
 ## 11. 其他未決

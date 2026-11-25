@@ -559,8 +559,8 @@ def _check_contract_rules(problems: _Problems, where: str, record: dict[str, Any
         problems.add(where, "tb_abs_power_accuracy must be manual_required (specified transmit power is undefined)")
     for requirement in _requirements_of(record.get("limit")):
         algorithm = requirement.get("algorithm")
-        if algorithm == "eht_puncture" and "interpretation" not in record:
-            problems.add(where, "eht_puncture masks apply the user's engineering reading: interpretation needed")
+        if algorithm in ("eht_puncture", "he_puncture") and "interpretation" not in record:
+            problems.add(where, f"{algorithm} masks apply the user's engineering reading: interpretation needed")
         if algorithm == "80p80" and record.get("standard") == "11ac" and (
                 record["applies_to"].get("segment_peaks") != "equal" or "interpretation" not in record
                 or requirement.get("zero_rule") is not True):

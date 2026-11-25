@@ -4,8 +4,9 @@ The functions take inputs already validated by evaluate.py (Decimal frequencies,
 return dBr, relative to the signal's maximum spectral density. Frequencies are in MHz:
 - plain / he_puncture / eht_puncture: signed offset from the channel centre;
 - 80p80: a frequency in the same frame as the two segment centres.
-The user's 2026-11-25 readings for EHT puncturing (dB-domain interpolation, each punctured segment with its own case,
-the maximum where several puncture masks apply, then the minimum with the interim mask) are built in.
+The user's 2026-11-25 readings are built in: for EHT puncturing, dB-domain interpolation, each punctured segment with
+its own case, the maximum where several puncture masks apply, then the minimum with the interim mask; for HE
+puncturing, the 0.5 MHz distance counts only from boundaries with occupied subchannels.
 """
 from __future__ import annotations
 
@@ -66,21 +67,30 @@ def interim_dbr(points: Points, offset: Decimal) -> Decimal:
     return points[-1][1]
 
 
-def he_puncture_dbr(requirement: dict[str, Any], frequency: Decimal, punctured: Segments) -> Decimal:
+def he_puncture_dbr(requirement: dict[str, Any], frequency: Decimal, punctured: Segments,
+                     bandwidth: Decimal) -> Decimal:
     """HE preamble puncturing: at least 0.5 MHz inside a punctured segment the mask is min(interim, -20 dBr).
+
+    The distance is measured from the segment's boundaries with occupied subchannels only; a boundary at the PPDU edge
+    does not count (user ruling 2026-11-25, contract rev 7).
 
     Args:
         requirement: The he_puncture requirement.
         frequency: Signed offset from the channel centre.
-        punctured: Merged punctured segments (low, high) relative to the centre.
+        punctured: Merged punctured segments (low, high) relative to the centre, not covering the whole channel.
+        bandwidth: Channel bandwidth in MHz.
 
     Returns:
         The level in dBr.
     """
+    half = bandwidth / 2
     base = interim_dbr(breakpoints(requirement["points"]), abs(frequency))
     for low, high in punctured:
-        if low <= frequency <= high and min(frequency - low, high - frequency) >= Decimal("0.5"):
-            return min(base, NEG20)
+        if low <= frequency <= high:
+            inner_edges = [edge for edge in (low, high) if -half < edge < half]
+            if min(abs(frequency - edge) for edge in inner_edges) >= Decimal("0.5"):
+                return min(base, NEG20)
+            return base
     return base
 
 
@@ -258,7 +268,7 @@ def mask_limit(requirement: dict[str, Any], frequency: Decimal, reference: Decim
     if algorithm == "plain":
         dbr = interim_dbr(breakpoints(requirement["points"]), offset)
     elif algorithm == "he_puncture":
-        dbr = he_puncture_dbr(requirement, frequency, context["punctured"])
+        dbr = he_puncture_dbr(requirement, frequency, context["punctured"], context["bandwidth"])
     elif algorithm == "eht_puncture":
         dbr = eht_puncture_dbr(requirement, frequency, context["punctured"], context["bandwidth"])
     else:

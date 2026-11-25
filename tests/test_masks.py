@@ -85,17 +85,26 @@ def test_eht_non_edge_ge40_figure_36_68(frequency: float, expected: float) -> No
     assert eht_dbr(BW160, [(-40, 0)], 160, frequency) == pytest.approx(expected, abs=1e-3)
 
 
-@pytest.mark.parametrize(("punctured", "frequency", "expected"), [
-    ((20, 40), 30, -20),       # d = 10 >= 0.5 -> min(interim 0, -20)
-    ((20, 40), 20.5, -20),     # d = 0.5 (inclusive)
-    ((20, 40), 20.2, 0),       # d = 0.2 < 0.5 -> interim(20.2) = 0
-    ((20, 40), 39.8, -6),      # contract: d = 0.2 to the PPDU edge -> interim(39.8) = -20 * 0.3 / 1 = -6
-    ((20, 40), -30, 0),        # not punctured -> interim
-    ((-40, -20), -30, -20),
+@pytest.mark.parametrize(("bandwidth", "punctured", "frequency", "expected"), [
+    (80, (20, 40), 30, -20),       # d = 10 from the occupied boundary 20 -> min(interim 0, -20)
+    (80, (20, 40), 20.5, -20),     # d = 0.5 (inclusive)
+    (80, (20, 40), 20.2, 0),       # d = 0.2 < 0.5 -> interim(20.2) = 0 (the figure's slope is not adopted)
+    (80, (20, 40), 39.8, -20),     # ruling B: the PPDU edge 40 is not a boundary, d = 19.8
+    (80, (20, 40), 40, -20),       # at the PPDU edge, still inside the segment
+    (80, (20, 40), 40.25, -15),    # outside the PPDU: interim(40.25) = -20 * 0.75 / 1
+    (80, (20, 40), -30, 0),        # not punctured -> interim
+    (80, (-40, -20), -39.8, -20),  # lower PPDU edge, d = 19.8 from -20
+    (80, (-40, -20), -20.3, 0),    # d = 0.3
+    (160, (-20, 0), -10, -20),     # non-edge segment: both boundaries count
+    (160, (-20, 0), -0.3, 0),      # d = 0.3 from 0
+    (160, (-20, 0), -19.6, 0),     # d = 0.4 from -20
 ])
-def test_he_puncture_figure_27_62(punctured: tuple[float, float], frequency: float, expected: float) -> None:
-    """HE 80 MHz puncturing: -20 dBr from 0.5 MHz inside the punctured segment, interim elsewhere."""
-    level = masks.he_puncture_dbr(he_mask("he_puncture"), Decimal(str(frequency)), segments(punctured))
+def test_he_puncture_figure_27_62(bandwidth: int, punctured: tuple[float, float], frequency: float,
+                                  expected: float) -> None:
+    """HE puncturing: -20 dBr from 0.5 MHz inside the punctured segment, measured from occupied boundaries only."""
+    points = BW80 if bandwidth == 80 else BW160
+    level = masks.he_puncture_dbr(he_mask("he_puncture", points=points), Decimal(str(frequency)),
+                                  segments(punctured), Decimal(bandwidth))
     assert float(level) == pytest.approx(expected, abs=1e-9)
 
 
@@ -222,3 +231,20 @@ def test_puncturing_needs_a_supported_bandwidth() -> None:
     for query in (base, dict(base, conditions={"bandwidth_mhz": 1e100}), dict(base, conditions={"bandwidth_mhz": 60})):
         result = evaluate(data, query, [])
         assert (result.result, result.missing) == ("missing_condition", ["bandwidth_mhz"]), query
+
+
+def test_evaluate_he_puncture_at_the_ppdu_edge() -> None:
+    """HE 80 MHz with the highest 20 MHz punctured (Fig 27-62 configuration), ruling B: -20 dBr up to the PPDU edge."""
+    record = verified_record("11ax.mask.5g.bw80.punct", metric="spectral_mask",
+                             applies_to={"band_ghz": [5], "bandwidth_mhz": [80], "puncturing": True},
+                             limit=he_mask("he_puncture"), interpretation=dict(INTERPRETATION))
+    conditions = {"band_ghz": 5, "bandwidth_mhz": 80, "puncturing": True}
+
+    def judged(spectrum: list[list[float]]) -> str:
+        """Return the result for one measurement with 20..40 MHz punctured."""
+        evidence = [{"reference_dbm_per_mhz": 0, "spectrum": spectrum}]
+        return run_mask(record, conditions, evidence, punctured_mhz=[[20, 40]]).result
+
+    assert judged([[39.8, -20], [20.2, 0], [40.25, -15]]) == "pass"
+    assert judged([[39.8, -19.9]]) == "fail"
+    assert judged([[40.25, -14.9]]) == "fail"

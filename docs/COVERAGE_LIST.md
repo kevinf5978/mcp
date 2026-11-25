@@ -47,7 +47,7 @@
 | 11ax | 2.4 GHz `plain` 20 / 40（40 MHz 絕對限制只在頻偏 > 19.5：`from_offset_mhz: 19.5`、`from_inclusive: false`） | 2 | |
 | 11ax | 5 GHz、6 GHz `plain` 20 / 40 / 80 / 160（VBW 7.5 kHz） | 8 | 兩頻段數值相同，分開記錄 |
 | 11ax | 5 / 6 GHz `80p80`（HE 原文有 0 dBr 規則，不分 `segment_peaks`） | 2 | |
-| 11ax | 5 / 6 GHz `he_puncture`（80 / 160） | 4 | 打洞允許的頻寬以原文為準，Phase 3 核對 |
+| 11ax | 5 / 6 GHz `he_puncture`（80 / 160） | 4 | `verified` + `interpretation`（0.5 MHz 只從 occupied 側邊界量，2026-11-25 裁定）；打洞允許的頻寬以原文為準，Phase 3 核對 |
 | 11ax | non-HT duplicate 遮罩 | 1 | `missing_source` / `dependency_unavailable`（待查跨章引用） |
 | 11be | 2.4 GHz `plain` 20 / 40（40 MHz 絕對限制任何頻偏） | 2 | |
 | 11be | 5 GHz、6 GHz `plain` 20 / 40 / 80 / 160 / 320 | 10 | |

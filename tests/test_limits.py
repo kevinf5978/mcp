@@ -223,6 +223,9 @@ def test_special_kinds() -> None:
     ("record", "message"),
     [
         (lambda: mask_record(eht_mask()), "eht_puncture masks apply the user's engineering reading"),
+        (lambda: mask_record({"id": "r1", "kind": "mask", "algorithm": "he_puncture", "absolute_limit": dict(ABSOLUTE),
+                              "points": [[9.75, 0], [10.5, -20]]}),
+         "he_puncture masks apply the user's engineering reading"),
         (lambda: verified_record("t", metric="tb_abs_power_accuracy", applies_to={"device_class": "A"},
                                  limit={"id": "r1", "kind": "abs_max", "value": 3, "unit": "dB", "reference": 0},
                                  test_conditions={"temperature": "room"}, interpretation=dict(INTERPRETATION)),
