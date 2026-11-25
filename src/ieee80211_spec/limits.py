@@ -34,6 +34,7 @@ SCHEMA_VERSION = "0.1"
 STANDARDS = ("11ac", "11ax", "11be")
 REASONS = ("source_row_missing", "dependency_unavailable", "not_yet_verified", "source_ambiguous")
 ROLES = ("limit", "condition", "exception", "not_applicable_basis")
+BANDWIDTHS_MHZ = (20, 40, 80, 160, 320)
 PPDU_FORMATS = ("VHT", "NON_HT_DUP", "HE_SU", "HE_ER_SU", "HE_MU", "HE_TB", "EHT_MU", "EHT_TB", "NON_HT_TB_RESPONSE")
 POWER_INPUTS = ("p_max_mcs0_dbm", "p_max_mcs7_dbm", "tb_min_tx_power_threshold")
 RECORD_FIELDS = {"id", "standard", "metric", "applies_to", "test_conditions", "limit", "status", "reason", "evaluation",
@@ -138,7 +139,7 @@ def _fixed(expected: dict[str, Any]) -> Check:
 
 APPLIES_TO: dict[str, Check] = {
     "band_ghz": _list_of(_one_of(2.4, 5, 6)),
-    "bandwidth_mhz": _list_of(_one_of(20, 40, 80, 160, 320)),
+    "bandwidth_mhz": _list_of(_one_of(*BANDWIDTHS_MHZ)),
     "segments": _one_of("contiguous", "80+80"),
     "segment_peaks": _one_of("equal", "unequal"),
     "ppdu_format": _list_of(_one_of(*PPDU_FORMATS)),

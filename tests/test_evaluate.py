@@ -45,7 +45,8 @@ def test_repository_samples(repo_dataset: dict[str, Any], sample: dict[str, Any]
 
 def test_plain_mask_anchor_points() -> None:
     """Hand-computed mask values: breakpoints, interpolation, absolute-limit start (> vs >=)."""
-    mask: dict[str, Any] = {"points": [{"offset_mhz": 19.5, "dbr": 0}, {"offset_mhz": 20.5, "dbr": -20},
+    mask: dict[str, Any] = {"algorithm": "plain",
+                            "points": [{"offset_mhz": 19.5, "dbr": 0}, {"offset_mhz": 20.5, "dbr": -20},
                        {"offset_mhz": 40, "dbr": -28}, {"offset_mhz": 60, "dbr": -40}],
             "absolute_limit": {"value": -56, "unit": "dBm/MHz", "from_offset_mhz": 19.5, "from_inclusive": False}}
     assert plain_mask_limit(mask, 10, -10) == -10
@@ -87,8 +88,8 @@ def test_sensitivity_single_point_rule() -> None:
         assert evaluate(data, query, evidence).result == expected, (level, per)
 
 
-def test_abs_max_max_of_should_and_unsupported() -> None:
-    """abs_max uses the reference; max_of computes its threshold; should failures are not fails; stage-2 masks wait."""
+def test_abs_max_max_of_should_and_mask_geometry() -> None:
+    """abs_max uses the reference; max_of computes its threshold; should failures are not fails; 80+80 needs centres."""
     cfo = verified_record("c", metric="tb_residual_cfo", applies_to={"mcs": [1]},
                           limit={"id": "r1", "kind": "abs_max", "value": 350, "unit": "Hz", "reference": 0})
     power = verified_record("p", metric="tb_min_tx_power", applies_to={"mcs": [2]},
@@ -114,7 +115,7 @@ def test_abs_max_max_of_should_and_unsupported() -> None:
     assert run("tb_min_tx_power", 2, [{"p_max_mcs0_dbm": 25, "min_achievable_tx_power_per_chain_dbm": -6}]) == "fail"
     assert run("tb_min_tx_power", 2, [{"min_achievable_tx_power_per_chain_dbm": -12}]) == "unknown"
     assert run("tb_field_power_ratio", 3, [{"value": 4}]) == "should_not_met"
-    assert run("spectral_mask", 4, []) == "unsupported"
+    assert run("spectral_mask", 4, []) == "missing_condition"
 
 
 ROOM = {"temperature": "room"}

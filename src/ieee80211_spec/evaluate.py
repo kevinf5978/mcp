@@ -1,18 +1,23 @@
 """Reference evaluation of a limits dataset (schema 0.1): legality, record selection and three-valued judgement.
 
 This is the executable form of docs/LIMITS_JSON_SCHEMA_0_1.md sections 3-8, used to produce and check the
-validation samples. It reads only the dataset JSON; it does not talk to instruments. Scope (stage 1): max, abs_max,
-max_of, min_sensitivity single-point rule, any_of / all_of with ``when``, and the ``plain`` mask. Records using the
-80p80 / he_puncture / eht_puncture algorithms are reported as ``unsupported`` until stage 2.
+validation samples. It reads only the dataset JSON; it does not talk to instruments. It covers max, abs_max, max_of,
+the min_sensitivity single-point rule, any_of / all_of with ``when``, and the four mask algorithms (masks.py).
 
-Query: ``{"standard", "metric", "conditions": {field: scalar}}`` where fields are the applies_to fields.
+Query: ``{"standard", "metric", "conditions": {field: scalar}}`` where fields are the applies_to fields, plus the mask
+geometry the record's algorithm needs:
+- ``punctured_mhz`` = [[low, high], ...] relative to the channel centre, on the 20 MHz grid of
+  ``conditions.bandwidth_mhz`` (he_puncture / eht_puncture; touching segments are merged into one);
+- ``segment_centers_mhz`` = [c1, c2], the two 80 MHz segment centres more than 80 MHz apart (80p80).
+Missing or invalid geometry gives missing_condition.
 
 Evidence: a list of measurements. Each measurement is an object with
 - ``settings``: the test conditions and ``when`` settings it was made with (compared strictly: a boolean condition
   needs a boolean, a number needs a finite number);
 - the measured quantities used by the requirement kind: ``value`` (max / abs_max); ``input_dbm`` and ``per_percent``
   (min_sensitivity); the max_of inputs (``p_max_mcs0_dbm`` ...) and ``min_achievable_tx_power_per_chain_dbm``;
-  ``reference_dbm_per_mhz`` and ``spectrum`` = [[offset_mhz, dBm/MHz], ...] (mask);
+  ``reference_dbm_per_mhz`` and ``spectrum`` = [[frequency_mhz, dBm/MHz], ...] (mask; the frequency is the offset
+  from the channel centre, or for 80p80 a frequency in the frame of ``segment_centers_mhz``);
 - for range conditions, the actual quantity: ``tx_power_dbm`` with ``tb_min_tx_power_threshold`` and ``p_max_mcs7_dbm``
   (tx_power_window), ``received_power_dbm`` (rx_level_range_dbm).
 A measurement is used for a requirement only when it satisfies every test condition of the record and the
@@ -27,6 +32,9 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
+from ieee80211_spec import masks
+from ieee80211_spec.limits import BANDWIDTHS_MHZ
+
 PASS, FAIL, UNKNOWN = "pass", "fail", "unknown"
 
 
@@ -36,7 +44,7 @@ class Evaluation:
 
     Attributes:
         result: pass / fail / unknown, or a selection outcome (invalid_combination, missing_condition, no_record,
-            ambiguous) or a record state (missing_source, not_applicable, manual_required, should_not_met, unsupported).
+            ambiguous) or a record state (missing_source, not_applicable, manual_required, should_not_met).
         record_id: Selected record id ("" when none).
         requirements: Result per requirement id.
         details: Intermediate values and reasons, for review.
@@ -228,36 +236,6 @@ def _sensitivity(record: dict[str, Any], requirement: dict[str, Any], measuremen
     return _combine_outcomes(outcomes)
 
 
-def _points(requirement: dict[str, Any]) -> list[tuple[Decimal, Decimal]]:
-    """Return a mask's breakpoints as decimals."""
-    pairs = [(point["offset_mhz"], point["dbr"]) if isinstance(point, dict) else (point[0], point[1])
-             for point in requirement["points"]]
-    return [(Decimal(repr(offset)) if isinstance(offset, float) else Decimal(offset),
-             Decimal(repr(dbr)) if isinstance(dbr, float) else Decimal(dbr)) for offset, dbr in pairs]
-
-
-def _plain_limit(requirement: dict[str, Any], offset: Decimal, reference: Decimal) -> Decimal:
-    """Plain mask limit in dBm/MHz at an absolute offset (decimal arithmetic)."""
-    points = _points(requirement)
-    if offset < points[0][0]:
-        dbr = Decimal(0)
-    elif offset >= points[-1][0]:
-        dbr = points[-1][1]
-    else:
-        dbr = points[0][1]
-        for (low_offset, low_dbr), (high_offset, high_dbr) in zip(points, points[1:]):
-            if low_offset <= offset <= high_offset:
-                dbr = low_dbr + (high_dbr - low_dbr) * (offset - low_offset) / (high_offset - low_offset)
-                break
-    absolute = requirement["absolute_limit"]
-    start, value = _dec(absolute["from_offset_mhz"]), _dec(absolute["value"])
-    limit = reference + dbr
-    if start is None or value is None:
-        return limit
-    applies = offset >= start if absolute["from_inclusive"] else offset > start
-    return max(limit, value) if applies else limit
-
-
 def plain_mask_limit(requirement: dict[str, Any], offset_mhz: float, reference_dbm_per_mhz: float) -> float:
     """Return the plain mask limit (dBm/MHz) at a frequency offset.
 
@@ -275,7 +253,7 @@ def plain_mask_limit(requirement: dict[str, Any], offset_mhz: float, reference_d
     offset, reference = _dec(offset_mhz), _dec(reference_dbm_per_mhz)
     if offset is None or reference is None:
         raise ValueError("offset and reference must be finite numbers")
-    return float(_plain_limit(requirement, abs(offset), reference))
+    return float(masks.mask_limit(requirement, offset, reference, {}))
 
 
 def _max_of_threshold(requirement: dict[str, Any], measurement: dict[str, Any]) -> Decimal | None:
@@ -312,12 +290,54 @@ def _judge_values(requirement: dict[str, Any], usable: list[dict[str, Any]], det
     return _combine_outcomes(outcomes)
 
 
+def _judge_mask(requirement: dict[str, Any], usable: list[dict[str, Any]], context: dict[str, Any],
+                details: list[str]) -> str:
+    """Judge a mask requirement.
+
+    Within one measurement every spectrum point counts: a point over the limit fails it; otherwise a point that is
+    invalid or cannot be judged makes it unknown; an empty spectrum is unknown. Measurements then combine as for the
+    other kinds (_combine_outcomes).
+    """
+    outcomes = []
+    for measurement in usable:
+        reference = _dec(measurement.get("reference_dbm_per_mhz"))
+        spectrum = measurement.get("spectrum")
+        if reference is None or not isinstance(spectrum, list):
+            details.append(f"{requirement['id']}: ignored mask measurement without reference or spectrum")
+            continue
+        point_outcomes = []
+        for point in spectrum:
+            frequency = _dec(point[0]) if isinstance(point, list) and len(point) == 2 else None
+            level = _dec(point[1]) if frequency is not None else None
+            if frequency is None or level is None:
+                details.append(f"{requirement['id']}: invalid spectrum point {point!r} -> unknown")
+                point_outcomes.append(UNKNOWN)
+                continue
+            try:
+                limit = masks.mask_limit(requirement, frequency, reference, context)
+            except ValueError as error:
+                details.append(f"{requirement['id']}: {frequency} MHz not judged ({error}) -> unknown")
+                point_outcomes.append(UNKNOWN)
+                continue
+            details.append(f"{requirement['id']}: {frequency} MHz limit {float(limit):.3f} dBm/MHz, measured {level}")
+            point_outcomes.append(PASS if level <= limit else FAIL)
+        outcomes.append(_combine(point_outcomes, "all") if point_outcomes else UNKNOWN)
+    return _combine_outcomes(outcomes)
+
+
 def _judge_requirement(record: dict[str, Any], requirement: dict[str, Any], evidence: list[Any],
-                       details: list[str]) -> str:
+                       context: dict[str, Any], details: list[str]) -> str:
     """Judge one requirement from the usable measurements.
 
+    Args:
+        record: The selected record.
+        requirement: One requirement of its limit.
+        evidence: All measurements of the query.
+        context: The validated mask geometry (see _mask_context).
+        details: Collector of intermediate values and reasons.
+
     Returns:
-        pass / fail / unknown, or "unsupported" for stage-2 mask algorithms.
+        pass / fail / unknown.
     """
     usable = [measurement for measurement in evidence if _usable(record, requirement, measurement)]
     kind = requirement["kind"]
@@ -325,37 +345,101 @@ def _judge_requirement(record: dict[str, Any], requirement: dict[str, Any], evid
         return _sensitivity(record, requirement, usable, details)
     if kind in ("max", "abs_max"):
         return _judge_values(requirement, usable, details)
-    if kind == "max_of":
-        outcomes = []
-        for measurement in usable:
-            threshold = _max_of_threshold(requirement, measurement)
-            measured = _dec(measurement.get(requirement["compare"]["measured"]))
-            if threshold is None or measured is None:
-                details.append(f"{requirement['id']}: ignored measurement without valid max_of inputs")
-                continue
-            details.append(f"{requirement['id']}: threshold {threshold} dBm, measured {measured} dBm")
-            outcomes.append(PASS if measured <= threshold else FAIL)
-        return _combine_outcomes(outcomes)
-    if kind == "mask" and requirement["algorithm"] == "plain":
-        outcomes = []
-        for measurement in usable:
-            reference = _dec(measurement.get("reference_dbm_per_mhz"))
-            spectrum = measurement.get("spectrum")
-            if reference is None or not isinstance(spectrum, list):
-                details.append(f"{requirement['id']}: ignored mask measurement without reference or spectrum")
-                continue
-            for point in spectrum:
-                offset = _dec(point[0]) if isinstance(point, list) and len(point) == 2 else None
-                level = _dec(point[1]) if offset is not None else None
-                if offset is None or level is None:
-                    details.append(f"{requirement['id']}: ignored invalid spectrum point {point!r}")
-                    continue
-                limit = _plain_limit(requirement, abs(offset), reference)
-                details.append(f"{requirement['id']}: offset {offset} MHz limit {float(limit):.3f} dBm/MHz, "
-                               f"measured {level}")
-                outcomes.append(PASS if level <= limit else FAIL)
-        return _combine_outcomes(outcomes)
-    return "unsupported"
+    if kind == "mask":
+        return _judge_mask(requirement, usable, context, details)
+    outcomes = []
+    for measurement in usable:
+        threshold = _max_of_threshold(requirement, measurement)
+        measured = _dec(measurement.get(requirement["compare"]["measured"]))
+        if threshold is None or measured is None:
+            details.append(f"{requirement['id']}: ignored measurement without valid max_of inputs")
+            continue
+        details.append(f"{requirement['id']}: threshold {threshold} dBm, measured {measured} dBm")
+        outcomes.append(PASS if measured <= threshold else FAIL)
+    return _combine_outcomes(outcomes)
+
+
+def _punctured_segments(raw: Any, bandwidth: Decimal) -> list[tuple[Decimal, Decimal]]:
+    """Validate the query's punctured segments and merge touching ones (N x 20 MHz is one punctured channel).
+
+    Args:
+        raw: ``punctured_mhz`` from the query.
+        bandwidth: The channel bandwidth in MHz.
+
+    Returns:
+        Sorted, merged (low, high) segments relative to the channel centre.
+
+    Raises:
+        ValueError: With what is wrong and the expected form.
+    """
+    if not isinstance(raw, list) or not raw:
+        raise ValueError("punctured_mhz must be a non-empty list of [low_mhz, high_mhz] relative to the channel centre")
+    half = bandwidth / 2
+    segments = []
+    for item in raw:
+        low = _dec(item[0]) if isinstance(item, list) and len(item) == 2 else None
+        high = _dec(item[1]) if low is not None else None
+        if low is None or high is None or not -half <= low < high <= half or (low + half) % 20 or (high + half) % 20:
+            raise ValueError(f"punctured segment {item!r} must be [low_mhz, high_mhz] on the 20 MHz grid of the "
+                             f"{bandwidth} MHz channel")
+        segments.append((low, high))
+    merged: list[tuple[Decimal, Decimal]] = []
+    for low, high in sorted(segments):
+        if merged and low < merged[-1][1]:
+            raise ValueError("punctured segments overlap")
+        if merged and low == merged[-1][1]:
+            merged[-1] = (merged[-1][0], high)
+        else:
+            merged.append((low, high))
+    if merged == [(-half, half)]:
+        raise ValueError("punctured_mhz leaves no occupied subchannel")
+    return merged
+
+
+def _segment_centers(raw: Any) -> tuple[Decimal, Decimal]:
+    """Validate the query's 80+80 segment centres.
+
+    Raises:
+        ValueError: When they are not two finite numbers more than 80 MHz apart.
+    """
+    first = _dec(raw[0]) if isinstance(raw, list) and len(raw) == 2 else None
+    second = _dec(raw[1]) if first is not None else None
+    if first is None or second is None or abs(first - second) <= 80:
+        raise ValueError("segment_centers_mhz must be [c1_mhz, c2_mhz], two 80 MHz segment centres more than 80 MHz "
+                         "apart, in the frame of the spectrum frequencies")
+    return first, second
+
+
+def _mask_context(record: dict[str, Any], query: dict[str, Any]) -> tuple[dict[str, Any], Evaluation | None]:
+    """Read and validate the mask geometry the record's algorithms need from the query.
+
+    Args:
+        record: The selected record.
+        query: The query (``punctured_mhz``, ``segment_centers_mhz``, ``conditions.bandwidth_mhz``).
+
+    Returns:
+        (context for masks.mask_limit, None), or ({}, missing_condition naming the absent or invalid query field).
+    """
+    limit = record["limit"]
+    requirements = [requirement for option in limit["options"] for requirement in option["all_of"]] \
+        if limit.get("kind") == "any_of" else [limit]
+    algorithms = {requirement.get("algorithm") for requirement in requirements}
+    context: dict[str, Any] = {}
+    field_name = ""
+    try:
+        if algorithms & {"he_puncture", "eht_puncture"}:
+            field_name = "bandwidth_mhz"
+            bandwidth = _dec(query.get("conditions", {}).get("bandwidth_mhz"))
+            if bandwidth is None or bandwidth not in BANDWIDTHS_MHZ:
+                raise ValueError(f"a punctured mask needs conditions.bandwidth_mhz, one of {list(BANDWIDTHS_MHZ)}")
+            field_name = "punctured_mhz"
+            context.update(bandwidth=bandwidth, punctured=_punctured_segments(query.get("punctured_mhz"), bandwidth))
+        if "80p80" in algorithms:
+            field_name = "segment_centers_mhz"
+            context["centers"] = _segment_centers(query.get("segment_centers_mhz"))
+    except ValueError as error:
+        return {}, Evaluation("missing_condition", record_id=record["id"], missing=[field_name], details=[str(error)])
+    return context, None
 
 
 def _combine(values: list[str], mode: str) -> str:
@@ -391,6 +475,9 @@ def evaluate(dataset: dict[str, Any], query: dict[str, Any], evidence: list[Any]
     if record["evaluation"] == "manual_required":
         evaluation.result = "manual_required"
         return evaluation
+    context, missing_geometry = _mask_context(record, query)
+    if missing_geometry is not None:
+        return missing_geometry
     measurements = evidence if isinstance(evidence, list) else []
     limit = record["limit"]
     if limit.get("kind") == "any_of":
@@ -398,17 +485,15 @@ def evaluate(dataset: dict[str, Any], query: dict[str, Any], evidence: list[Any]
         for option in limit["options"]:
             group = []
             for requirement in option["all_of"]:
-                result = _judge_requirement(record, requirement, measurements, evaluation.details)
+                result = _judge_requirement(record, requirement, measurements, context, evaluation.details)
                 evaluation.requirements[requirement["id"]] = result
                 group.append(result)
             option_results.append(_combine(group, "all"))
         result = _combine(option_results, "any")
     else:
-        result = _judge_requirement(record, limit, measurements, evaluation.details)
+        result = _judge_requirement(record, limit, measurements, context, evaluation.details)
         evaluation.requirements[limit["id"]] = result
-    if "unsupported" in evaluation.requirements.values():
-        result = "unsupported"
-    elif record["requirement_level"] == "should" and result == FAIL:
+    if record["requirement_level"] == "should" and result == FAIL:
         result = "should_not_met"
     evaluation.result = result
     return evaluation
