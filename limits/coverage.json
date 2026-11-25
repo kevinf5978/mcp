@@ -1,0 +1,114 @@
+{
+ "items": [
+  {
+   "id": "11ax.evm.su_mu.mcs9",
+   "standard": "11ax",
+   "metric": "evm",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_SU",
+     "HE_ER_SU",
+     "HE_MU"
+    ],
+    "mcs": [
+     9
+    ],
+    "dcm": false
+   }
+  },
+  {
+   "id": "11ax.evm.su_mu.mcs11",
+   "standard": "11ax",
+   "metric": "evm",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_SU",
+     "HE_ER_SU",
+     "HE_MU"
+    ],
+    "mcs": [
+     11
+    ],
+    "dcm": false
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw20",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     20
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_ER_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.tb_abs_power_accuracy.class_a",
+   "standard": "11ax",
+   "metric": "tb_abs_power_accuracy",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_TB"
+    ],
+    "device_class": "A"
+   }
+  },
+  {
+   "id": "11be.evm.mu.mcs13",
+   "standard": "11be",
+   "metric": "evm",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_MU"
+    ],
+    "mcs": [
+     13
+    ]
+   }
+  },
+  {
+   "id": "11be.evm.mu.mcs8",
+   "standard": "11be",
+   "metric": "evm",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_MU"
+    ],
+    "mcs": [
+     8
+    ]
+   }
+  },
+  {
+   "id": "11be.evm.tb_above.mcs14",
+   "standard": "11be",
+   "metric": "evm",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB"
+    ],
+    "mcs": [
+     14
+    ],
+    "tx_power_case": "above_mcs7_max"
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "item": "11ax.tb.symbol_clock_compensation",
+   "reason": "非數值要求：symbol clock 誤差依 CFO 相同 ppm 補償（27.3.15.3）"
+  }
+ ]
+}

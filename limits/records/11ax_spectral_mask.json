@@ -1,0 +1,29 @@
+[
+ {
+  "id": "11ax.mask.5g.bw20",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [20], "segments": "contiguous", "puncturing": false,
+                 "ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain",
+            "points": [{"offset_mhz": 9.75, "dbr": 0}, {"offset_mhz": 10.5, "dbr": -20},
+                       {"offset_mhz": 20, "dbr": -28}, {"offset_mhz": 30, "dbr": -40}],
+            "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1",
+    "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz); all HE PPDU formats comply",
+    "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1",
+    "locator": "paragraph on the 20 MHz mask PPDU of HE format (breakpoints, dB interpolation, 5 / 6 GHz absolute limit)",
+    "pdf_pages": [4320], "printed_pages": ["4319"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1",
+    "locator": "measurement bandwidths sentence", "pdf_pages": [4322], "printed_pages": ["4321"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw20-2",
+  "summary": "HE PPDU（SU / ER SU / MU / TB）20 MHz 遮罩（5 GHz）：0 dBr 到 ±9.75 MHz，10.5 / 20 / 30 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大。"
+ }
+]

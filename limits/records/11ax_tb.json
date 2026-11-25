@@ -1,0 +1,25 @@
+[
+ {
+  "id": "11ax.tb_abs_power_accuracy.class_a",
+  "standard": "11ax",
+  "metric": "tb_abs_power_accuracy",
+  "applies_to": {"ppdu_format": ["HE_TB"], "device_class": "A"},
+  "test_conditions": {"temperature": "room"},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 3, "unit": "dB", "reference": 0},
+  "status": "verified",
+  "evaluation": "manual_required",
+  "requirement_level": "shall",
+  "interpretation": {
+   "rule": "只在室溫判定；「specified transmit power」的比較對象由人工依量測情況決定",
+   "reason": "原文把 nominal (room) temperature 寫在 RSSI 那句之後，是否也適用功率準確度不明；specified transmit power 未定義",
+   "decided_by": "user",
+   "date": "2026-11-25"
+  },
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.15.3", "table": "27-48",
+    "locator": "row Absolute transmit power accuracy, column Class A", "pdf_pages": [4300], "printed_pages": ["4299"]}
+  ],
+  "verification_id": "v-11ax.tb_abs_power_accuracy.class_a-1",
+  "summary": "HE TB PPDU、Class A 裝置的絕對發射功率準確度 ±3 dB；比較對象不明確，需人工判定（採用的解讀見 interpretation）。"
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "11be.evm.mu.mcs13",
+  "standard": "11be",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "mcs": [13]},
+  "limit": {"id": "r1", "kind": "max", "value": -38, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.3", "table": "36-65",
+    "locator": "row 4096-QAM 5/6 (continued part), column EHT MU PPDU", "pdf_pages": [866], "printed_pages": ["865"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71",
+    "locator": "row EHT-MCS 13 (4096-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.evm.mu.mcs13-1",
+  "summary": "EHT MU PPDU 的 EHT-MCS 13（4096-QAM 5/6）EVM 上限（Table 36-65 的續頁）。"
+ },
+ {
+  "id": "11be.evm.mu.mcs8",
+  "standard": "11be",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "mcs": [8]},
+  "status": "missing_source",
+  "reason": "source_row_missing",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.3", "table": "36-65",
+    "locator": "between rows 64-QAM 5/6 (p865) and 256-QAM 5/6 (p866): no 256-QAM 3/4 row", "pdf_pages": [865, 866], "printed_pages": ["864", "865"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71",
+    "locator": "row EHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.evm.mu.mcs8-1",
+  "summary": "Table 36-65 沒有 256-QAM 3/4（EHT-MCS 8）這一列，11be-2024 其他地方也沒有補值；不得用 HE 的值補，等勘誤。"
+ },
+ {
+  "id": "11be.evm.tb_above.mcs14",
+  "standard": "11be",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["EHT_TB"], "mcs": [14], "tx_power_case": "above_mcs7_max"},
+  "status": "not_applicable",
+  "source_refs": [
+   {"role": "not_applicable_basis", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.3", "table": "36-65",
+    "locator": "row BPSK-DCM (EHT-MCS 14), column EHT TB PPDU above the maximum power of EHT-MCS 7: N/A; NOTE 2",
+    "pdf_pages": [866], "printed_pages": ["865"]}
+  ],
+  "verification_id": "v-11be.evm.tb_above.mcs14-1",
+  "summary": "EHT-MCS 14 不支援 EHT TB PPDU（表中 N/A，NOTE 2：PPDU format 不支援），此組合沒有 EVM 要求。"
+ }
+]

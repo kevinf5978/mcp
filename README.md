@@ -80,6 +80,9 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
 
 ### Known limitations
 
+- A table's clause is the clause it is printed in. Tables float, so the clause that introduces it can differ
+  (802.11-2024 Table 27-62 is printed under 27.5.8 but belongs to 27.5.2); search "Table x-y" to find the
+  introducing clause before citing it.
 - A split table is not joined when a page footnote sits below its first part, or when rotated header text lies
   above the detected table on the continuation page. The continuation is then stored as "x-y#2" (both parts are
   kept and searchable; read both). Found in the 2026-11-25 import: 802.11-2024 Table 33-1, 802.11be-2024

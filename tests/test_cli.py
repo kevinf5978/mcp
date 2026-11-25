@@ -7,8 +7,10 @@ from pathlib import Path
 import pytest
 
 from ieee80211_spec import cli
+from ieee80211_spec.limits import record_sha256
 from ieee80211_spec.pdf_layout import PageLayout
 from tests.conftest import make_page
+from tests.test_limits import make_sources, verified_record
 
 
 def fake_layouts(_pdf_path: Path) -> Iterator[PageLayout]:
@@ -133,3 +135,37 @@ def test_failed_import_leaves_previous_index_unchanged(
     assert "existing index was not changed" in capsys.readouterr().err
     assert index_file.read_bytes() == before
     assert cli.run(["get-clause", "11zz", "9.2"]) == answer_before
+
+
+def test_limits_commands(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    """limits-check reports open items, limits-export writes a draft to the data folder, release is refused."""
+    gap = verified_record("ms", status="missing_source", reason="source_row_missing", limit=None,
+                          evaluation=None, requirement_level=None)
+    limits_dir, coverage_path, verification_dir = make_sources(tmp_path / "src", verified_record(), gap)
+    monkeypatch.setenv(cli.DATA_DIR_ENV, str(tmp_path / "data"))
+    common = ["--limits-dir", str(limits_dir), "--coverage", str(coverage_path),
+              "--verification-dir", str(verification_dir)]
+    report = cli.run(["limits-check", *common])
+    assert report.startswith("2 records valid; coverage: 2 items, 1 still open")
+    assert "ms: status missing_source" in report
+    assert "draft (1 coverage items still open)" in cli.run(["limits-export", *common])
+    assert (tmp_path / "data" / "export" / "ieee80211_limits.json").is_file()
+    assert cli.main(["limits-export", *common, "--release"]) == 2
+    assert "Release refused" in capsys.readouterr().err
+    record_hash = cli.run(["limits-hash", "11ax.evm.su_mu.mcs9", "--limits-dir", str(limits_dir)])
+    assert record_hash == record_sha256(verified_record())
+    assert cli.main(["limits-hash", "absent", "--limits-dir", str(limits_dir)]) == 2
+    assert "found 0 times" in capsys.readouterr().err
+
+
+def test_limits_check_reports_malformed_records(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Malformed records give exit code 2 and a problem list, never a traceback."""
+    limits_dir, coverage_path, verification_dir = make_sources(tmp_path / "src", verified_record())
+    (limits_dir / "records" / "evm.json").write_text("[null, {\"standard\": []}]", encoding="utf-8")
+    monkeypatch.setenv(cli.DATA_DIR_ENV, str(tmp_path / "data"))
+    assert cli.main(["limits-check", "--limits-dir", str(limits_dir), "--coverage", str(coverage_path),
+                     "--verification-dir", str(verification_dir)]) == 2
+    error = capsys.readouterr().err
+    assert "a record must be an object" in error and "Traceback" not in error

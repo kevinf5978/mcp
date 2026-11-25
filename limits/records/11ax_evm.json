@@ -1,0 +1,52 @@
+[
+ {
+  "id": "11ax.evm.su_mu.mcs9",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [9], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -32, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56",
+    "locator": "row 256-QAM 5/6 (without DCM), column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3",
+    "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port",
+    "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62",
+    "locator": "row HE-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs9-2",
+  "summary": "HE SU / ER SU / MU PPDU 的 HE-MCS 9（256-QAM 5/6）EVM 上限；與儀器 amplitude drift compensation 設定無關；測試時 NSS = NSTS（不用 STBC）、不用 beamforming steering matrix。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs11",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [11], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"kind": "any_of", "options": [
+   {"all_of": [{"id": "r1", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]},
+   {"all_of": [{"id": "r2", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": true}},
+               {"id": "r3", "kind": "max", "value": -32, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}
+  ]},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56",
+    "locator": "row 1024-QAM 5/6, column HE SU / HE ER SU / HE MU PPDU (–35/–32)", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3",
+    "locator": "paragraph after Table 27-56: the two alternative 1024-QAM requirements", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3",
+    "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port",
+    "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62",
+    "locator": "row HE-MCS 11 (1024-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs11-2",
+  "summary": "HE-MCS 11（1024-QAM 5/6）的 EVM：補償關閉時 ≤ –35 dB，或補償開啟 ≤ –35 dB 且關閉 ≤ –32 dB，兩條路徑任一成立即可；測試時不用 STBC、不用 beamforming steering matrix。"
+ }
+]
