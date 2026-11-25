@@ -1,0 +1,48 @@
+[project]
+name = "ieee80211-spec"
+version = "0.1.0"
+description = "Local, read-only retrieval of IEEE 802.11 standard text imported from the user's own PDFs"
+requires-python = ">=3.12"
+dependencies = [
+    "pdfplumber==0.11.11",
+    "mcp==2.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pylint==4.1.4",
+    "mypy==2.4.1",
+]
+
+[project.scripts]
+ieee80211-spec = "ieee80211_spec.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.pylint.main]
+source-roots = ["src", "."]
+
+[tool.pylint.format]
+max-line-length = 120
+
+[tool.pylint.design]
+max-attributes = 12
+max-args = 6
+max-positional-arguments = 6
+max-locals = 18
+min-public-methods = 0
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+disallow_untyped_defs = true
+warn_unused_ignores = true
+mypy_path = "src"
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["pdfplumber", "pdfplumber.*"]
+ignore_missing_imports = true

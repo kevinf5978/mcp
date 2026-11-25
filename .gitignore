@@ -1,0 +1,22 @@
+# Environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+
+# IEEE material and anything derived from it must never be committed:
+# source PDFs, page images, extracted text, indexes and notes live outside the repo
+# (see README "Data folder"); these patterns are a safety net only.
+*.pdf
+*.png
+*.db
+*.sqlite
+*.sqlite3
+*.txt
+*.log
+
+# Personal planning records (planning-with-files)
+task_plan.md
+findings.md
+progress.md
+archive/
