@@ -1,29 +1,546 @@
 [
  {
-  "id": "11ax.mask.5g.bw20",
+  "id": "11ax.mask.2g4.bw20",
   "standard": "11ax",
   "metric": "spectral_mask",
-  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [20], "segments": "contiguous", "puncturing": false,
-                 "ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU", "HE_TB"]},
+  "applies_to": {"band_ghz": [2.4], "bandwidth_mhz": [20], "segments": "contiguous", "puncturing": false, "ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU", "HE_TB"]},
   "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
-  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain",
-            "points": [{"offset_mhz": 9.75, "dbr": 0}, {"offset_mhz": 10.5, "dbr": -20},
-                       {"offset_mhz": 20, "dbr": -28}, {"offset_mhz": 30, "dbr": -40}],
-            "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 9.75, "dbr": 0}, {"offset_mhz": 10.5, "dbr": -20}, {"offset_mhz": 20, "dbr": -28}, {"offset_mhz": 30, "dbr": -40}], "absolute_limit": {"value": -53, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
   "status": "verified",
   "evaluation": "automatic",
   "requirement_level": "shall",
   "source_refs": [
-   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1",
-    "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz); all HE PPDU formats comply",
-    "pdf_pages": [4318], "printed_pages": ["4317"]},
-   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1",
-    "locator": "paragraph on the 20 MHz mask PPDU of HE format (breakpoints, dB interpolation, 5 / 6 GHz absolute limit)",
-    "pdf_pages": [4320], "printed_pages": ["4319"]},
-   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1",
-    "locator": "measurement bandwidths sentence", "pdf_pages": [4322], "printed_pages": ["4321"]}
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 20 MHz mask PPDU of HE format (2.4 GHz absolute limit)", "pdf_pages": [4320], "printed_pages": ["4319"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
   ],
-  "verification_id": "v-11ax.mask.5g.bw20-2",
-  "summary": "HE PPDU（SU / ER SU / MU / TB）20 MHz 遮罩（5 GHz）：0 dBr 到 ±9.75 MHz，10.5 / 20 / 30 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大。"
+  "verification_id": "v-11ax.mask.2g4.bw20-1",
+  "summary": "HE PPDU（SU / ER_SU / MU / TB）20 MHz 遮罩（2.4 GHz）：0 dBr 到 ±9.75 MHz，10.5 / 20 / 30 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –53 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.2g4.bw40",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [2.4], "bandwidth_mhz": [40], "segments": "contiguous", "puncturing": false, "ppdu_format": ["HE_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 19.5, "dbr": 0}, {"offset_mhz": 20.5, "dbr": -20}, {"offset_mhz": 40, "dbr": -28}, {"offset_mhz": 60, "dbr": -40}], "absolute_limit": {"value": -56, "unit": "dBm/MHz", "from_offset_mhz": 19.5, "from_inclusive": false}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 40 MHz mask PPDU of HE format (2.4 GHz absolute limit)", "pdf_pages": [4320], "printed_pages": ["4319"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.2g4.bw40-1",
+  "summary": "HE PPDU（SU / MU / TB）40 MHz 遮罩（2.4 GHz）：0 dBr 到 ±19.5 MHz，20.5 / 40 / 60 MHz 為 –20 / –28 / –40 dBr，dB 域內插；絕對限值 –56 dBm/MHz 只在頻偏 > 19.5 MHz；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.5g.bw20",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [20], "segments": "contiguous", "puncturing": false, "ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 9.75, "dbr": 0}, {"offset_mhz": 10.5, "dbr": -20}, {"offset_mhz": 20, "dbr": -28}, {"offset_mhz": 30, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 20 MHz mask PPDU of HE format (5 GHz absolute limit)", "pdf_pages": [4320], "printed_pages": ["4319"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw20-3",
+  "summary": "HE PPDU（SU / ER_SU / MU / TB）20 MHz 遮罩（5 GHz）：0 dBr 到 ±9.75 MHz，10.5 / 20 / 30 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.5g.bw40",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [40], "segments": "contiguous", "puncturing": false, "ppdu_format": ["HE_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 19.5, "dbr": 0}, {"offset_mhz": 20.5, "dbr": -20}, {"offset_mhz": 40, "dbr": -28}, {"offset_mhz": 60, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 40 MHz mask PPDU of HE format (5 GHz absolute limit)", "pdf_pages": [4320], "printed_pages": ["4319"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw40-1",
+  "summary": "HE PPDU（SU / MU / TB）40 MHz 遮罩（5 GHz）：0 dBr 到 ±19.5 MHz，20.5 / 40 / 60 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.5g.bw80",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [80], "segments": "contiguous", "puncturing": false, "ppdu_format": ["HE_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 39.5, "dbr": 0}, {"offset_mhz": 40.5, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 80 MHz mask PPDU of HE format", "pdf_pages": [4320], "printed_pages": ["4319"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw80-1",
+  "summary": "HE PPDU（SU / MU / TB）80 MHz 遮罩（5 GHz）：0 dBr 到 ±39.5 MHz，40.5 / 80 / 120 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.5g.bw160",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [160], "segments": "contiguous", "puncturing": false, "ppdu_format": ["HE_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 79.5, "dbr": 0}, {"offset_mhz": 80.5, "dbr": -20}, {"offset_mhz": 160, "dbr": -28}, {"offset_mhz": 240, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 160 MHz mask PPDU of HE format", "pdf_pages": [4321], "printed_pages": ["4320"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw160-1",
+  "summary": "HE PPDU（SU / MU / TB）160 MHz 遮罩（5 GHz）：0 dBr 到 ±79.5 MHz，80.5 / 160 / 240 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.6g.bw20",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "bandwidth_mhz": [20], "segments": "contiguous", "puncturing": false, "ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 9.75, "dbr": 0}, {"offset_mhz": 10.5, "dbr": -20}, {"offset_mhz": 20, "dbr": -28}, {"offset_mhz": 30, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 20 MHz mask PPDU of HE format (6 GHz absolute limit)", "pdf_pages": [4320], "printed_pages": ["4319"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw20-1",
+  "summary": "HE PPDU（SU / ER_SU / MU / TB）20 MHz 遮罩（6 GHz）：0 dBr 到 ±9.75 MHz，10.5 / 20 / 30 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.6g.bw40",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "bandwidth_mhz": [40], "segments": "contiguous", "puncturing": false, "ppdu_format": ["HE_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 19.5, "dbr": 0}, {"offset_mhz": 20.5, "dbr": -20}, {"offset_mhz": 40, "dbr": -28}, {"offset_mhz": 60, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 40 MHz mask PPDU of HE format (6 GHz absolute limit)", "pdf_pages": [4320], "printed_pages": ["4319"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw40-1",
+  "summary": "HE PPDU（SU / MU / TB）40 MHz 遮罩（6 GHz）：0 dBr 到 ±19.5 MHz，20.5 / 40 / 60 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.6g.bw80",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "bandwidth_mhz": [80], "segments": "contiguous", "puncturing": false, "ppdu_format": ["HE_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 39.5, "dbr": 0}, {"offset_mhz": 40.5, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 80 MHz mask PPDU of HE format", "pdf_pages": [4320], "printed_pages": ["4319"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw80-1",
+  "summary": "HE PPDU（SU / MU / TB）80 MHz 遮罩（6 GHz）：0 dBr 到 ±39.5 MHz，40.5 / 80 / 120 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.6g.bw160",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "bandwidth_mhz": [160], "segments": "contiguous", "puncturing": false, "ppdu_format": ["HE_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 79.5, "dbr": 0}, {"offset_mhz": 80.5, "dbr": -20}, {"offset_mhz": 160, "dbr": -28}, {"offset_mhz": 240, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 160 MHz mask PPDU of HE format", "pdf_pages": [4321], "printed_pages": ["4320"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw160-1",
+  "summary": "HE PPDU（SU / MU / TB）160 MHz 遮罩（6 GHz）：0 dBr 到 ±79.5 MHz，80.5 / 160 / 240 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.5g.bw80p80",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "segments": "80+80", "puncturing": false, "ppdu_format": ["HE_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5, "regulatory": "noncontiguous_80p80_allowed"},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "80p80", "points": [{"offset_mhz": 39.5, "dbr": 0}, {"offset_mhz": 40.5, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "zero_rule": true, "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 80+80 MHz mask PPDU of HE format (0 dBr rule, linear sum, higher value, interpolation)", "pdf_pages": [4322, 4323], "printed_pages": ["4321", "4322"], "figure": "27-60"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw80p80-1",
+  "summary": "HE 80+80 MHz 遮罩（5 GHz）：每段放 80 MHz interim，依 0 dBr / 線性相加 / 取大 / 內插合成，與 –39 dBm/MHz 取大；原文另說兩段間距與峰值不同時依類似程序；限法規允許不相鄰 80+80 的地區；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.5g.bw80.punct",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [80], "segments": "contiguous", "puncturing": true, "ppdu_format": ["HE_MU"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "he_puncture", "points": [{"offset_mhz": 39.5, "dbr": 0}, {"offset_mhz": 40.5, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "打洞區段內距「與 occupied 子通道相鄰的區段邊界」≥ 0.5 MHz 處取 min(interim, –20 dBr)；PPDU 邊緣不算邊界；Figure 27-62 的斜線與 PPDU 外延伸不採用", "reason": "原文只說從 occupied 子通道漏到打洞通道的訊號自邊界 0.5 MHz 起 ≤ –20 dBr，Figure 27-62 與文字不一致", "decided_by": "user", "date": "2026-11-25"},
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "preamble puncture paragraph (–20 dBr from 0.5 MHz off the punctured channel boundary)", "pdf_pages": [4322, 4323, 4324], "printed_pages": ["4321", "4322", "4323"], "figure": "27-62"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.11.7.3", "table": "27-21", "locator": "row B15-B17 Bandwidth: preamble puncturing modes 4 / 5 (80 MHz) and 6 / 7 (160 or 80+80 MHz) of the HE MU PPDU", "pdf_pages": [4222], "printed_pages": ["4221"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw80.punct-1",
+  "summary": "HE MU PPDU 80 MHz 打洞遮罩（5 GHz）：80 MHz interim，打洞區段內距相鄰 occupied 邊界 ≥ 0.5 MHz 處 ≤ –20 dBr（裁定的量法見 interpretation），與 –39 dBm/MHz 取大；允許的打洞型態只有 Table 27-21 Bandwidth 4–7 列出的幾種，遮罩算得出不代表該型態合法；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.5g.bw160.punct",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [160], "segments": "contiguous", "puncturing": true, "ppdu_format": ["HE_MU"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "he_puncture", "points": [{"offset_mhz": 79.5, "dbr": 0}, {"offset_mhz": 80.5, "dbr": -20}, {"offset_mhz": 160, "dbr": -28}, {"offset_mhz": 240, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "打洞區段內距「與 occupied 子通道相鄰的區段邊界」≥ 0.5 MHz 處取 min(interim, –20 dBr)；PPDU 邊緣不算邊界；Figure 27-62 的斜線與 PPDU 外延伸不採用", "reason": "原文只說從 occupied 子通道漏到打洞通道的訊號自邊界 0.5 MHz 起 ≤ –20 dBr，Figure 27-62 與文字不一致", "decided_by": "user", "date": "2026-11-25"},
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "preamble puncture paragraph (–20 dBr from 0.5 MHz off the punctured channel boundary)", "pdf_pages": [4322, 4323], "printed_pages": ["4321", "4322"], "figure": "27-61"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.11.7.3", "table": "27-21", "locator": "row B15-B17 Bandwidth: preamble puncturing modes 4 / 5 (80 MHz) and 6 / 7 (160 or 80+80 MHz) of the HE MU PPDU", "pdf_pages": [4222], "printed_pages": ["4221"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw160.punct-1",
+  "summary": "HE MU PPDU 160 MHz 打洞遮罩（5 GHz）：160 MHz interim，打洞區段內距相鄰 occupied 邊界 ≥ 0.5 MHz 處 ≤ –20 dBr（裁定的量法見 interpretation），與 –39 dBm/MHz 取大；允許的打洞型態只有 Table 27-21 Bandwidth 4–7 列出的幾種，遮罩算得出不代表該型態合法；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.5g.bw80p80.punct",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "segments": "80+80", "puncturing": true, "ppdu_format": ["HE_MU"]},
+  "status": "missing_source",
+  "reason": "source_ambiguous",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "preamble puncture paragraph (–20 dBr from 0.5 MHz off the punctured channel boundary)", "pdf_pages": [4322, 4323], "printed_pages": ["4321", "4322"], "figure": "27-61"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.11.7.3", "table": "27-21", "locator": "row B15-B17 Bandwidth: preamble puncturing modes 4 / 5 (80 MHz) and 6 / 7 (160 or 80+80 MHz) of the HE MU PPDU", "pdf_pages": [4222], "printed_pages": ["4221"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw80p80.punct-1",
+  "summary": "HE MU PPDU 80+80 MHz 打洞（5 GHz，Bandwidth 6 / 7）：原文只說遮罩頻寬為 160 MHz，沒定義 160 MHz 遮罩如何放在不相鄰的兩段上，不自動判定（使用者 2026-11-26 裁定標歧義）。"
+ },
+ {
+  "id": "11ax.mask.6g.bw80p80",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "segments": "80+80", "puncturing": false, "ppdu_format": ["HE_SU", "HE_MU", "HE_TB"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5, "regulatory": "noncontiguous_80p80_allowed"},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "80p80", "points": [{"offset_mhz": 39.5, "dbr": 0}, {"offset_mhz": 40.5, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "zero_rule": true, "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "paragraph on the 80+80 MHz mask PPDU of HE format (0 dBr rule, linear sum, higher value, interpolation)", "pdf_pages": [4322, 4323], "printed_pages": ["4321", "4322"], "figure": "27-60"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw80p80-1",
+  "summary": "HE 80+80 MHz 遮罩（6 GHz）：每段放 80 MHz interim，依 0 dBr / 線性相加 / 取大 / 內插合成，與 –39 dBm/MHz 取大；原文另說兩段間距與峰值不同時依類似程序；限法規允許不相鄰 80+80 的地區；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.6g.bw80.punct",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "bandwidth_mhz": [80], "segments": "contiguous", "puncturing": true, "ppdu_format": ["HE_MU"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "he_puncture", "points": [{"offset_mhz": 39.5, "dbr": 0}, {"offset_mhz": 40.5, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "打洞區段內距「與 occupied 子通道相鄰的區段邊界」≥ 0.5 MHz 處取 min(interim, –20 dBr)；PPDU 邊緣不算邊界；Figure 27-62 的斜線與 PPDU 外延伸不採用", "reason": "原文只說從 occupied 子通道漏到打洞通道的訊號自邊界 0.5 MHz 起 ≤ –20 dBr，Figure 27-62 與文字不一致", "decided_by": "user", "date": "2026-11-25"},
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "preamble puncture paragraph (–20 dBr from 0.5 MHz off the punctured channel boundary)", "pdf_pages": [4322, 4323, 4324], "printed_pages": ["4321", "4322", "4323"], "figure": "27-62"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.11.7.3", "table": "27-21", "locator": "row B15-B17 Bandwidth: preamble puncturing modes 4 / 5 (80 MHz) and 6 / 7 (160 or 80+80 MHz) of the HE MU PPDU", "pdf_pages": [4222], "printed_pages": ["4221"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw80.punct-1",
+  "summary": "HE MU PPDU 80 MHz 打洞遮罩（6 GHz）：80 MHz interim，打洞區段內距相鄰 occupied 邊界 ≥ 0.5 MHz 處 ≤ –20 dBr（裁定的量法見 interpretation），與 –39 dBm/MHz 取大；允許的打洞型態只有 Table 27-21 Bandwidth 4–7 列出的幾種，遮罩算得出不代表該型態合法；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.6g.bw160.punct",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "bandwidth_mhz": [160], "segments": "contiguous", "puncturing": true, "ppdu_format": ["HE_MU"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 7.5},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "he_puncture", "points": [{"offset_mhz": 79.5, "dbr": 0}, {"offset_mhz": 80.5, "dbr": -20}, {"offset_mhz": 160, "dbr": -28}, {"offset_mhz": 240, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "打洞區段內距「與 occupied 子通道相鄰的區段邊界」≥ 0.5 MHz 處取 min(interim, –20 dBr)；PPDU 邊緣不算邊界；Figure 27-62 的斜線與 PPDU 外延伸不採用", "reason": "原文只說從 occupied 子通道漏到打洞通道的訊號自邊界 0.5 MHz 起 ≤ –20 dBr，Figure 27-62 與文字不一致", "decided_by": "user", "date": "2026-11-25"},
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "preamble puncture paragraph (–20 dBr from 0.5 MHz off the punctured channel boundary)", "pdf_pages": [4322, 4323], "printed_pages": ["4321", "4322"], "figure": "27-61"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.11.7.3", "table": "27-21", "locator": "row B15-B17 Bandwidth: preamble puncturing modes 4 / 5 (80 MHz) and 6 / 7 (160 or 80+80 MHz) of the HE MU PPDU", "pdf_pages": [4222], "printed_pages": ["4221"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 27.3.21.4.2", "pdf_pages": [4319], "printed_pages": ["4318"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw160.punct-1",
+  "summary": "HE MU PPDU 160 MHz 打洞遮罩（6 GHz）：160 MHz interim，打洞區段內距相鄰 occupied 邊界 ≥ 0.5 MHz 處 ≤ –20 dBr（裁定的量法見 interpretation），與 –39 dBm/MHz 取大；允許的打洞型態只有 Table 27-21 Bandwidth 4–7 列出的幾種，遮罩算得出不代表該型態合法；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 27.3.21.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.6g.bw80p80.punct",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "segments": "80+80", "puncturing": true, "ppdu_format": ["HE_MU"]},
+  "status": "missing_source",
+  "reason": "source_ambiguous",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "opening paragraph: mask bandwidth per HE PPDU format (HE ER SU uses 20 MHz; HE MU Bandwidth 4 / 5 -> 80 MHz, 6 / 7 -> 160 MHz)", "pdf_pages": [4318], "printed_pages": ["4317"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "preamble puncture paragraph (–20 dBr from 0.5 MHz off the punctured channel boundary)", "pdf_pages": [4322, 4323], "printed_pages": ["4321", "4322"], "figure": "27-61"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 7.5 kHz VBW)", "pdf_pages": [4322], "printed_pages": ["4321"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.11.7.3", "table": "27-21", "locator": "row B15-B17 Bandwidth: preamble puncturing modes 4 / 5 (80 MHz) and 6 / 7 (160 or 80+80 MHz) of the HE MU PPDU", "pdf_pages": [4222], "printed_pages": ["4221"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw80p80.punct-1",
+  "summary": "HE MU PPDU 80+80 MHz 打洞（6 GHz，Bandwidth 6 / 7）：原文只說遮罩頻寬為 160 MHz，沒定義 160 MHz 遮罩如何放在不相鄰的兩段上，不自動判定（使用者 2026-11-26 裁定標歧義）。"
+ },
+ {
+  "id": "11ax.mask.2g4.bw40.non_ht_dup",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [2.4], "bandwidth_mhz": [40], "segments": "contiguous", "puncturing": false, "ppdu_format": ["NON_HT_DUP"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 19, "dbr": 0}, {"offset_mhz": 21, "dbr": -20}, {"offset_mhz": 40, "dbr": -28}, {"offset_mhz": 60, "dbr": -40}], "absolute_limit": {"value": -56, "unit": "dBm/MHz", "from_offset_mhz": 60, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "HE STA 的 40 MHz non-HT duplicate 依第 3 章定義套 19.3.18.1 的 40 MHz 遮罩；量測頻寬沿用同節 20 MHz 段落的 RBW 100 kHz / VBW 30 kHz；分段點之間依 Figure 19-18 / 19-20 在 dB 域直線連接", "reason": "19.3.18.1 的 40 MHz 段落沒有重述量測頻寬，也沒有寫明分段點之間的內插方式", "decided_by": "user", "date": "2026-11-26"},
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "3.2", "locator": "definition of 40 MHz mask PPDU, item l): 40 MHz non-HT duplicate PPDU of an HE STA uses the Clause 19 40 MHz mask", "pdf_pages": [283, 284], "printed_pages": ["282", "283"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "19.3.18.1", "figure": "19-18", "locator": "paragraph on the 2.4 GHz band, 40 MHz channel: breakpoints and the absolute limit at 60 MHz offset and above", "pdf_pages": [3471], "printed_pages": ["3470"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "19.3.18.1", "locator": "2.4 GHz 20 MHz paragraph: measurement bandwidths (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3471], "printed_pages": ["3470"]}
+  ],
+  "verification_id": "v-11ax.mask.2g4.bw40.non_ht_dup-1",
+  "summary": "HE STA 送的 40 MHz non-HT duplicate（2.4 GHz）依第 3 章定義套第 19 章 40 MHz 遮罩：0 dBr 到 ±19 MHz，21 / 40 / 60 MHz 為 –20 / –28 / –40 dBr；–56 dBm/MHz 只在頻偏 ≥ 60 MHz 參與取大（量測頻寬與內插依 interpretation）。"
+ },
+ {
+  "id": "11ax.mask.5g.bw40.non_ht_dup",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [40], "segments": "contiguous", "puncturing": false, "ppdu_format": ["NON_HT_DUP"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 19, "dbr": 0}, {"offset_mhz": 21, "dbr": -20}, {"offset_mhz": 40, "dbr": -28}, {"offset_mhz": 60, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 60, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "HE STA 的 40 MHz non-HT duplicate 依第 3 章定義套 19.3.18.1 的 40 MHz 遮罩；量測頻寬沿用同節 20 MHz 段落的 RBW 100 kHz / VBW 30 kHz；分段點之間依 Figure 19-18 / 19-20 在 dB 域直線連接", "reason": "19.3.18.1 的 40 MHz 段落沒有重述量測頻寬，也沒有寫明分段點之間的內插方式", "decided_by": "user", "date": "2026-11-26"},
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "3.2", "locator": "definition of 40 MHz mask PPDU, item l): 40 MHz non-HT duplicate PPDU of an HE STA uses the Clause 19 40 MHz mask", "pdf_pages": [283, 284], "printed_pages": ["282", "283"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "19.3.18.1", "figure": "19-20", "locator": "paragraph on the 5 GHz band, 40 MHz channel: breakpoints and the absolute limit at 60 MHz offset and above", "pdf_pages": [3472], "printed_pages": ["3471"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "19.3.18.1", "locator": "5 GHz 20 MHz paragraph: measurement bandwidths (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3472], "printed_pages": ["3471"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw40.non_ht_dup-1",
+  "summary": "HE STA 送的 40 MHz non-HT duplicate（5 GHz）依第 3 章定義套第 19 章 40 MHz 遮罩：0 dBr 到 ±19 MHz，21 / 40 / 60 MHz 為 –20 / –28 / –40 dBr；–39 dBm/MHz 只在頻偏 ≥ 60 MHz 參與取大（量測頻寬與內插依 interpretation）。"
+ },
+ {
+  "id": "11ax.mask.6g.bw40.non_ht_dup",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "bandwidth_mhz": [40], "segments": "contiguous", "puncturing": false, "ppdu_format": ["NON_HT_DUP"]},
+  "status": "missing_source",
+  "reason": "dependency_unavailable",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "3.2", "locator": "definition of 40 MHz mask PPDU, item l): 40 MHz non-HT duplicate PPDU of an HE STA uses the Clause 19 40 MHz mask", "pdf_pages": [283, 284], "printed_pages": ["282", "283"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "19.3.18.1", "locator": "masks are given for the 2.4 GHz and 5 GHz bands only", "pdf_pages": [3471, 3472, 3473], "printed_pages": ["3470", "3471", "3472"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw40.non_ht_dup-1",
+  "summary": "HE STA 在 6 GHz 送 40 MHz non-HT duplicate：定義指向第 19 章，但第 19 章只有 2.4 / 5 GHz 遮罩，缺 6 GHz 依據（使用者 2026-11-26 裁定標缺）。"
+ },
+ {
+  "id": "11ax.mask.5g.bw80.non_ht_dup",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [80], "segments": "contiguous", "puncturing": false, "ppdu_format": ["NON_HT_DUP"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 39, "dbr": 0}, {"offset_mhz": 41, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "3.2", "locator": "definition of 80 MHz mask PPDU, item b): an 80 MHz non-HT duplicate PPDU uses the Clause 21 80 MHz mask", "pdf_pages": [285], "printed_pages": ["284"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3638], "printed_pages": ["3637"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw80.non_ht_dup-1",
+  "summary": "HE STA 送的 80 MHz non-HT duplicate（5 GHz）依第 3 章定義套第 21 章 80 MHz 遮罩：0 dBr 到 ±39 MHz，41 / 80 / 120 MHz 為 –20 / –28 / –40 dBr，與 –39 dBm/MHz 取大（VBW 30 kHz）；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.5g.bw160.non_ht_dup",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [160], "segments": "contiguous", "puncturing": false, "ppdu_format": ["NON_HT_DUP"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 79, "dbr": 0}, {"offset_mhz": 81, "dbr": -20}, {"offset_mhz": 160, "dbr": -28}, {"offset_mhz": 240, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "3.2", "locator": "definition of 160 MHz mask PPDU, item b): a 160 MHz non-HT duplicate PPDU uses the Clause 21 160 MHz mask", "pdf_pages": [286], "printed_pages": ["285"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 160 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3638, 3639], "printed_pages": ["3637", "3638"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw160.non_ht_dup-1",
+  "summary": "HE STA 送的 160 MHz non-HT duplicate（5 GHz）依第 3 章定義套第 21 章 160 MHz 遮罩：0 dBr 到 ±79 MHz，81 / 160 / 240 MHz 為 –20 / –28 / –40 dBr，與 –39 dBm/MHz 取大（VBW 30 kHz）；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.5g.bw80p80.non_ht_dup.equal_peaks",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "segments": "80+80", "puncturing": false, "ppdu_format": ["NON_HT_DUP"], "segment_peaks": "equal"},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30, "regulatory": "noncontiguous_80p80_allowed"},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "80p80", "points": [{"offset_mhz": 39, "dbr": 0}, {"offset_mhz": 41, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "zero_rule": true, "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "兩段峰值相同時，採 HE 80+80 的規則：任一段 interim 為 0 dBr 的頻率取 0 dBr，其餘依 VHT 的線性相加 / 取大 / 內插步驟", "reason": "VHT 80+80 的步驟缺少「任一段為 0 dBr 取 0 dBr」，與 Figure 21-33 不符；兩段峰值不同時的程序原文未定義", "decided_by": "user", "date": "2026-11-25"},
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "3.2", "locator": "definition of 80+80 MHz mask PPDU, item b): an 80+80 MHz non-HT duplicate PPDU uses the Clause 21 80+80 MHz mask", "pdf_pages": [285], "printed_pages": ["284"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80+80 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3640, 3641], "printed_pages": ["3639", "3640"], "figure": "21-33"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw80p80.non_ht_dup.equal_peaks-1",
+  "summary": "HE STA 送的 80+80 MHz non-HT duplicate（5 GHz，兩段峰值相同）：第 21 章 80+80 合成（0 dBr 規則依裁定補用），與 –39 dBm/MHz 取大；限法規允許不相鄰 80+80 的地區；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.5g.bw80p80.non_ht_dup.unequal_peaks",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "segments": "80+80", "puncturing": false, "ppdu_format": ["NON_HT_DUP"], "segment_peaks": "unequal"},
+  "status": "missing_source",
+  "reason": "source_ambiguous",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "3.2", "locator": "definition of 80+80 MHz mask PPDU, item b): an 80+80 MHz non-HT duplicate PPDU uses the Clause 21 80+80 MHz mask", "pdf_pages": [285], "printed_pages": ["284"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80+80 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3640, 3641], "printed_pages": ["3639", "3640"], "figure": "21-33"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ax.mask.5g.bw80p80.non_ht_dup.unequal_peaks-1",
+  "summary": "HE STA 送的 80+80 MHz non-HT duplicate（5 GHz）、兩段峰值不同：第 21 章沒有定義合成方式，不自動判定。"
+ },
+ {
+  "id": "11ax.mask.6g.bw80.non_ht_dup",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "bandwidth_mhz": [80], "segments": "contiguous", "puncturing": false, "ppdu_format": ["NON_HT_DUP"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 39, "dbr": 0}, {"offset_mhz": 41, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "3.2", "locator": "definition of 80 MHz mask PPDU, item b): an 80 MHz non-HT duplicate PPDU uses the Clause 21 80 MHz mask", "pdf_pages": [285], "printed_pages": ["284"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3638], "printed_pages": ["3637"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw80.non_ht_dup-1",
+  "summary": "HE STA 送的 80 MHz non-HT duplicate（6 GHz）依第 3 章定義套第 21 章 80 MHz 遮罩：0 dBr 到 ±39 MHz，41 / 80 / 120 MHz 為 –20 / –28 / –40 dBr，與 –39 dBm/MHz 取大（VBW 30 kHz）；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.6g.bw160.non_ht_dup",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "bandwidth_mhz": [160], "segments": "contiguous", "puncturing": false, "ppdu_format": ["NON_HT_DUP"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 79, "dbr": 0}, {"offset_mhz": 81, "dbr": -20}, {"offset_mhz": 160, "dbr": -28}, {"offset_mhz": 240, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "3.2", "locator": "definition of 160 MHz mask PPDU, item b): a 160 MHz non-HT duplicate PPDU uses the Clause 21 160 MHz mask", "pdf_pages": [286], "printed_pages": ["285"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 160 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3638, 3639], "printed_pages": ["3637", "3638"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw160.non_ht_dup-1",
+  "summary": "HE STA 送的 160 MHz non-HT duplicate（6 GHz）依第 3 章定義套第 21 章 160 MHz 遮罩：0 dBr 到 ±79 MHz，81 / 160 / 240 MHz 為 –20 / –28 / –40 dBr，與 –39 dBm/MHz 取大（VBW 30 kHz）；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.6g.bw80p80.non_ht_dup.equal_peaks",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "segments": "80+80", "puncturing": false, "ppdu_format": ["NON_HT_DUP"], "segment_peaks": "equal"},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30, "regulatory": "noncontiguous_80p80_allowed"},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "80p80", "points": [{"offset_mhz": 39, "dbr": 0}, {"offset_mhz": 41, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "zero_rule": true, "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "兩段峰值相同時，採 HE 80+80 的規則：任一段 interim 為 0 dBr 的頻率取 0 dBr，其餘依 VHT 的線性相加 / 取大 / 內插步驟", "reason": "VHT 80+80 的步驟缺少「任一段為 0 dBr 取 0 dBr」，與 Figure 21-33 不符；兩段峰值不同時的程序原文未定義", "decided_by": "user", "date": "2026-11-25"},
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "3.2", "locator": "definition of 80+80 MHz mask PPDU, item b): an 80+80 MHz non-HT duplicate PPDU uses the Clause 21 80+80 MHz mask", "pdf_pages": [285], "printed_pages": ["284"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80+80 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3640, 3641], "printed_pages": ["3639", "3640"], "figure": "21-33"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw80p80.non_ht_dup.equal_peaks-1",
+  "summary": "HE STA 送的 80+80 MHz non-HT duplicate（6 GHz，兩段峰值相同）：第 21 章 80+80 合成（0 dBr 規則依裁定補用），與 –39 dBm/MHz 取大；限法規允許不相鄰 80+80 的地區；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ax.mask.6g.bw80p80.non_ht_dup.unequal_peaks",
+  "standard": "11ax",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [6], "segments": "80+80", "puncturing": false, "ppdu_format": ["NON_HT_DUP"], "segment_peaks": "unequal"},
+  "status": "missing_source",
+  "reason": "source_ambiguous",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "3.2", "locator": "definition of 80+80 MHz mask PPDU, item b): an 80+80 MHz non-HT duplicate PPDU uses the Clause 21 80+80 MHz mask", "pdf_pages": [285], "printed_pages": ["284"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80+80 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3640, 3641], "printed_pages": ["3639", "3640"], "figure": "21-33"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ax.mask.6g.bw80p80.non_ht_dup.unequal_peaks-1",
+  "summary": "HE STA 送的 80+80 MHz non-HT duplicate（6 GHz）、兩段峰值不同：第 21 章沒有定義合成方式，不自動判定。"
  }
 ]

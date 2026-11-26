@@ -1,0 +1,266 @@
+[
+ {
+  "id": "11be.tb_residual_cfo.tb_data",
+  "standard": "11be",
+  "metric": "tb_residual_cfo",
+  "applies_to": {"ppdu_format": ["EHT_TB"]},
+  "test_conditions": {"channel": "AWGN", "rx_level_dbm": -60, "statistic": {"type": "ccdf", "percent": 10}, "measure_from": "after_U_SIG"},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 350, "unit": "Hz", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.1", "locator": "a STA supporting EHT TB PPDU transmission shall meet the precorrection accuracy requirements of 36.3.16.3", "pdf_pages": [844], "printed_pages": ["843"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "residual CFO after compensation: 350 Hz (TB data subcarriers) / 2 kHz (non-HT / non-HT duplicate response), AWGN, -60 dBm in the primary 20 MHz, 10 % CCDF point, measurement start", "pdf_pages": [846], "printed_pages": ["845"]}
+  ],
+  "verification_id": "v-11be.tb_residual_cfo.tb_data-1",
+  "summary": "EHT TB PPDU data subcarriers 補償後的殘差 CFO（相對觸發 PPDU）|值| ≤ 350 Hz：AWGN、primary 20 MHz 收 –60 dBm、取 CFO 誤差 CCDF 的 10 % 點，從 U-SIG 之後開始量。"
+ },
+ {
+  "id": "11be.tb_residual_cfo.non_ht_response",
+  "standard": "11be",
+  "metric": "tb_residual_cfo",
+  "applies_to": {"ppdu_format": ["NON_HT_TB_RESPONSE"]},
+  "test_conditions": {"channel": "AWGN", "rx_level_dbm": -60, "statistic": {"type": "ccdf", "percent": 10}, "measure_from": "after_L_STF"},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 2000, "unit": "Hz", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.1", "locator": "a STA supporting EHT TB PPDU transmission shall meet the precorrection accuracy requirements of 36.3.16.3", "pdf_pages": [844], "printed_pages": ["843"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "residual CFO after compensation: 350 Hz (TB data subcarriers) / 2 kHz (non-HT / non-HT duplicate response), AWGN, -60 dBm in the primary 20 MHz, 10 % CCDF point, measurement start", "pdf_pages": [846], "printed_pages": ["845"]}
+  ],
+  "verification_id": "v-11be.tb_residual_cfo.non_ht_response-1",
+  "summary": "回應觸發 PPDU 的 non-HT / non-HT duplicate PPDU（TRIGGER_RESPONDING = true）補償後的殘差 CFO |值| ≤ 2 kHz：AWGN、–60 dBm、CCDF 10 % 點，從 L-STF 之後開始量（EHT STA，36.3.16.3）。"
+ },
+ {
+  "id": "11be.tb_start_time",
+  "standard": "11be",
+  "metric": "tb_start_time",
+  "applies_to": {"ppdu_format": ["EHT_TB", "NON_HT_TB_RESPONSE"]},
+  "test_conditions": {"measured_at": "antenna_connector"},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 0.4, "unit": "us", "reference": 16},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.1", "locator": "a STA supporting EHT TB PPDU transmission shall meet the precorrection accuracy requirements of 36.3.16.3", "pdf_pages": [844], "printed_pages": ["843"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "transmission start time within ±0.4 µs + 16 µs from the end of the triggering PPDU's last OFDM symbol (or PE field), at the transmit antenna connector; NOTE: that end is before any signal extension", "pdf_pages": [846], "printed_pages": ["845"]}
+  ],
+  "verification_id": "v-11be.tb_start_time-1",
+  "summary": "EHT TB / non-HT（dup）回應的發送起始時間 = 觸發 PPDU 最後一個 OFDM symbol（有 PE 時為 PE）結束後 16 µs ± 0.4 µs，在發射天線接頭量；結束時刻在 signal extension 之前。"
+ },
+ {
+  "id": "11be.tb_abs_power_accuracy.class_a",
+  "standard": "11be",
+  "metric": "tb_abs_power_accuracy",
+  "applies_to": {"ppdu_format": ["EHT_TB"], "device_class": "A"},
+  "test_conditions": {"temperature": "room"},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 3, "unit": "dB", "reference": 0},
+  "status": "verified",
+  "evaluation": "manual_required",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "只在室溫判定；「specified transmit power」的比較對象由人工依量測情況決定", "reason": "原文把 nominal (room) temperature 寫在 RSSI 那句之後，是否也適用功率準確度不明；specified transmit power 未定義", "decided_by": "user", "date": "2026-11-25"},
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "table": "36-62", "locator": "row Absolute transmit power accuracy, column Class A", "pdf_pages": [845], "printed_pages": ["844"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "absolute accuracy applies over the entire transmit power range the STA intends to use in the current band; room temperature", "pdf_pages": [845], "printed_pages": ["844"]}
+  ],
+  "verification_id": "v-11be.tb_abs_power_accuracy.class_a-1",
+  "summary": "EHT TB PPDU、Class A 裝置的絕對發射功率準確度 ±3 dB，適用該頻段打算使用的全部功率範圍；比較對象（specified transmit power）不明確，需人工判定（解讀見 interpretation）。"
+ },
+ {
+  "id": "11be.tb_abs_power_accuracy.class_b",
+  "standard": "11be",
+  "metric": "tb_abs_power_accuracy",
+  "applies_to": {"ppdu_format": ["EHT_TB"], "device_class": "B"},
+  "test_conditions": {"temperature": "room"},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 9, "unit": "dB", "reference": 0},
+  "status": "verified",
+  "evaluation": "manual_required",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "只在室溫判定；「specified transmit power」的比較對象由人工依量測情況決定", "reason": "原文把 nominal (room) temperature 寫在 RSSI 那句之後，是否也適用功率準確度不明；specified transmit power 未定義", "decided_by": "user", "date": "2026-11-25"},
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "table": "36-62", "locator": "row Absolute transmit power accuracy, column Class B", "pdf_pages": [845], "printed_pages": ["844"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "absolute accuracy applies over the entire transmit power range the STA intends to use in the current band; room temperature", "pdf_pages": [845], "printed_pages": ["844"]}
+  ],
+  "verification_id": "v-11be.tb_abs_power_accuracy.class_b-1",
+  "summary": "EHT TB PPDU、Class B 裝置的絕對發射功率準確度 ±9 dB，適用該頻段打算使用的全部功率範圍；比較對象（specified transmit power）不明確，需人工判定（解讀見 interpretation）。"
+ },
+ {
+  "id": "11be.tb_rssi_accuracy.2g4.class_a",
+  "standard": "11be",
+  "metric": "tb_rssi_accuracy",
+  "applies_to": {"band_ghz": [2.4], "device_class": "A"},
+  "test_conditions": {"temperature": "room", "rx_level_range_dbm": {"min": -82, "max": -20}},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 3, "unit": "dB", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "table": "36-62", "locator": "row RSSI measurement accuracy, column Class A", "pdf_pages": [845], "printed_pages": ["844"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "RSSI accuracy applies from –82 dBm to -20 dBm in the 2.4 GHz band; room temperature; measured during the non-EHT portion of the preamble", "pdf_pages": [845], "printed_pages": ["844"]}
+  ],
+  "verification_id": "v-11be.tb_rssi_accuracy.2g4.class_a-1",
+  "summary": "EHT TB 能力 STA、Class A：回報的 RSSI 與實際接收功率之差 ±3 dB，接收位準 –82 到 –20 dBm（2.4 GHz）、室溫，在 EHT PPDU preamble 的 non-EHT 部分量。"
+ },
+ {
+  "id": "11be.tb_rssi_accuracy.5g6g.class_a",
+  "standard": "11be",
+  "metric": "tb_rssi_accuracy",
+  "applies_to": {"band_ghz": [5, 6], "device_class": "A"},
+  "test_conditions": {"temperature": "room", "rx_level_range_dbm": {"min": -82, "max": -30}},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 3, "unit": "dB", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "table": "36-62", "locator": "row RSSI measurement accuracy, column Class A", "pdf_pages": [845], "printed_pages": ["844"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "RSSI accuracy applies from –82 dBm to -30 dBm in the 5 GHz and 6 GHz band; room temperature; measured during the non-EHT portion of the preamble", "pdf_pages": [845], "printed_pages": ["844"]}
+  ],
+  "verification_id": "v-11be.tb_rssi_accuracy.5g6g.class_a-1",
+  "summary": "EHT TB 能力 STA、Class A：回報的 RSSI 與實際接收功率之差 ±3 dB，接收位準 –82 到 –30 dBm（5 GHz / 6 GHz）、室溫，在 EHT PPDU preamble 的 non-EHT 部分量。"
+ },
+ {
+  "id": "11be.tb_rssi_accuracy.2g4.class_b",
+  "standard": "11be",
+  "metric": "tb_rssi_accuracy",
+  "applies_to": {"band_ghz": [2.4], "device_class": "B"},
+  "test_conditions": {"temperature": "room", "rx_level_range_dbm": {"min": -82, "max": -20}},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 5, "unit": "dB", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "table": "36-62", "locator": "row RSSI measurement accuracy, column Class B", "pdf_pages": [845], "printed_pages": ["844"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "RSSI accuracy applies from –82 dBm to -20 dBm in the 2.4 GHz band; room temperature; measured during the non-EHT portion of the preamble", "pdf_pages": [845], "printed_pages": ["844"]}
+  ],
+  "verification_id": "v-11be.tb_rssi_accuracy.2g4.class_b-1",
+  "summary": "EHT TB 能力 STA、Class B：回報的 RSSI 與實際接收功率之差 ±5 dB，接收位準 –82 到 –20 dBm（2.4 GHz）、室溫，在 EHT PPDU preamble 的 non-EHT 部分量。"
+ },
+ {
+  "id": "11be.tb_rssi_accuracy.5g6g.class_b",
+  "standard": "11be",
+  "metric": "tb_rssi_accuracy",
+  "applies_to": {"band_ghz": [5, 6], "device_class": "B"},
+  "test_conditions": {"temperature": "room", "rx_level_range_dbm": {"min": -82, "max": -30}},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 5, "unit": "dB", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "table": "36-62", "locator": "row RSSI measurement accuracy, column Class B", "pdf_pages": [845], "printed_pages": ["844"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "RSSI accuracy applies from –82 dBm to -30 dBm in the 5 GHz and 6 GHz band; room temperature; measured during the non-EHT portion of the preamble", "pdf_pages": [845], "printed_pages": ["844"]}
+  ],
+  "verification_id": "v-11be.tb_rssi_accuracy.5g6g.class_b-1",
+  "summary": "EHT TB 能力 STA、Class B：回報的 RSSI 與實際接收功率之差 ±5 dB，接收位準 –82 到 –30 dBm（5 GHz / 6 GHz）、室溫，在 EHT PPDU preamble 的 non-EHT 部分量。"
+ },
+ {
+  "id": "11be.tb_rel_power_accuracy.class_a",
+  "standard": "11be",
+  "metric": "tb_rel_power_accuracy",
+  "applies_to": {"ppdu_format": ["EHT_TB"], "device_class": "A"},
+  "status": "not_applicable",
+  "source_refs": [
+   {"role": "not_applicable_basis", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "table": "36-62", "locator": "row Relative transmit power accuracy: Class A N/A (applicable only to Class B)", "pdf_pages": [845], "printed_pages": ["844"]}
+  ],
+  "verification_id": "v-11be.tb_rel_power_accuracy.class_a-1",
+  "summary": "EHT TB PPDU 的相對發射功率準確度不適用 Class A 裝置（表中 N/A，只適用 Class B）。"
+ },
+ {
+  "id": "11be.tb_rel_power_accuracy.class_b",
+  "standard": "11be",
+  "metric": "tb_rel_power_accuracy",
+  "applies_to": {"ppdu_format": ["EHT_TB"], "device_class": "B"},
+  "test_conditions": {"temperature": "room"},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 3, "unit": "dB", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "只在室溫判定", "reason": "原文把 nominal (room) temperature 寫在 RSSI 那句之後，是否也適用相對功率準確度不明", "decided_by": "user", "date": "2026-11-25"},
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "table": "36-62", "locator": "row Relative transmit power accuracy, column Class B", "pdf_pages": [845], "printed_pages": ["844"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "requirements are for nominal (room) temperature conditions", "pdf_pages": [845], "printed_pages": ["844"]}
+  ],
+  "verification_id": "v-11be.tb_rel_power_accuracy.class_b-1",
+  "summary": "EHT TB PPDU、Class B 裝置：連續 TB PPDU 之間功率變化的達成誤差 ±3 dB（室溫，解讀見 interpretation）。"
+ },
+ {
+  "id": "11be.tb_min_tx_power",
+  "standard": "11be",
+  "metric": "tb_min_tx_power",
+  "applies_to": {"ppdu_format": ["EHT_TB"]},
+  "test_conditions": {"measured_at": "antenna_connector"},
+  "limit": {"id": "r1", "kind": "max_of", "unit": "dBm", "terms": [{"input": "p_max_mcs0_dbm", "offset_db": -32}, {"value_dbm": -10}], "compare": {"measured": "min_achievable_tx_power_per_chain_dbm", "operator": "le"}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.1", "locator": "a STA supporting EHT TB PPDU transmission shall meet the precorrection accuracy requirements of 36.3.16.3", "pdf_pages": [844], "printed_pages": ["843"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "minimum transmit power per chain max(P – 32, –10) dBm, P = maximum power at the antenna connector with EHT-MCS 0 meeting EVM and mask", "pdf_pages": [845], "printed_pages": ["844"]}
+  ],
+  "verification_id": "v-11be.tb_min_tx_power-1",
+  "summary": "EHT TB 能力要求：每個 chain 必須能把功率降到 max(P – 32, –10) dBm 以下（P = 該 chain 用 EHT-MCS 0 同時符合 EVM 與遮罩時的最大功率，天線接頭）；比較的是能達到的最低功率，不是每次發射功率。"
+ },
+ {
+  "id": "11be.tb_low_power_evm",
+  "standard": "11be",
+  "metric": "tb_low_power_evm",
+  "applies_to": {"ppdu_format": ["EHT_TB"], "mcs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15]},
+  "test_conditions": {"tx_power_window": {"min": "tb_min_tx_power_threshold", "max": "p_max_mcs7_dbm", "min_inclusive": true, "max_inclusive": false}},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.3", "table": "36-65", "locator": "row 64-QAM 5/6 (EHT-MCS 7): –27 dB in all columns", "pdf_pages": [865], "printed_pages": ["864"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.16.3", "locator": "at or above the minimum power and below P_max,MCS7 the EHT-MCS 7 EVM requirement applies even for lower MCSs", "pdf_pages": [845], "printed_pages": ["844"]}
+  ],
+  "verification_id": "v-11be.tb_low_power_evm-1",
+  "summary": "EHT TB PPDU 發射功率在 [最小功率門檻, P_max,MCS7) 時，不論用哪個 EHT-MCS（原文沒有 MCS ≤ 7 的限定，用詞 shall support），EVM 須達 EHT-MCS 7 的 –27 dB；TB EVM 表的一般要求同時適用，這筆不放寬較嚴的限值，也不補 EVM 表缺列（EHT-MCS 8）。"
+ },
+ {
+  "id": "11be.tb_unoccupied_evm",
+  "standard": "11be",
+  "metric": "tb_unoccupied_evm",
+  "applies_to": {"ppdu_format": ["EHT_TB"], "ru_tones": {"min": 26, "max": 3984, "max_inclusive": false}},
+  "limit": {"id": "r1", "kind": "equation_ref", "equations": ["36-103", "36-104", "36-105", "36-106", "36-107"], "parameters": {"floor_db": -38, "r_by_ru_tones": {"26": 1, "52": 2, "78": 3, "106": 4, "132": 5, "242": 9, "484": 18, "726": 28, "996": 37, "1480": 55, "1992": 74, "2476": 92, "2988": 111, "3472": 129}}},
+  "status": "verified",
+  "evaluation": "manual_required",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.4", "equation": "36-106", "locator": "unoccupied subcarrier EVM staircase mask for a EHT TB PPDU with an RU or MRU smaller than 4×996: equations, r values, valid m ranges, epsilon definition", "pdf_pages": [868, 869, 872], "printed_pages": ["867", "868", "871"]}
+  ],
+  "verification_id": "v-11be.tb_unoccupied_evm-1",
+  "summary": "EHT TB PPDU（RU/ MRU 小於 4×996）每個未佔用 26-tone RU 的未等化誤差須在階梯遮罩內：鄰近 r / 2r / 3r 個 26-tone RU 為 max(ε – 2 / – 12 / – 22, -38 dB)，其餘 -38 dB；ε = 被佔用 RU 在 TB EVM 表的要求（原文沒說取兩個功率欄的哪一欄）；測試至少 20 個 PPDU、每個至少 16 個 data OFDM symbol，潛在 LO 洩漏位置的未等化點視為 0；noncontiguous MRU 依原文另行組罩（不能直接拿整個 MRU 大小查 r 表），Eq 36-107 右側範圍條件照原文印法。公式型，需人工判定。"
+ },
+ {
+  "id": "11be.tb_field_power_ratio.ru_le242",
+  "standard": "11be",
+  "metric": "tb_field_power_ratio",
+  "applies_to": {"ppdu_format": ["EHT_TB"], "ru_tones": {"min": 26, "max": 242, "max_inclusive": true}},
+  "limit": {"id": "r1", "kind": "max", "value": 3, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.11.4", "locator": "EHT TB PPDU: EHT modulated fields may exceed the pre-EHT modulated fields by up to 3 dB only if the RU / MRU is 242 tones or smaller", "pdf_pages": [746], "printed_pages": ["745"]}
+  ],
+  "verification_id": "v-11be.tb_field_power_ratio.ru_le242-1",
+  "summary": "EHT TB PPDU、RU / MRU ≤ 242 tones：EHT 調變欄位總功率（時域、所有 chain 加總）比 pre-EHT 欄位最多高 3 dB（原文是允許上限 may … up to 3 dB）；量測值 = 兩者功率差（dB）。"
+ },
+ {
+  "id": "11be.tb_field_power_ratio.ru_gt242",
+  "standard": "11be",
+  "metric": "tb_field_power_ratio",
+  "applies_to": {"ppdu_format": ["EHT_TB"], "ru_tones": {"min": 243, "max": 3984, "max_inclusive": true}},
+  "limit": {"id": "r1", "kind": "max", "value": 0, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "should",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.11.4", "locator": "EHT TB PPDU with a larger RU / MRU: EHT modulated fields should not exceed the pre-EHT modulated fields", "pdf_pages": [746], "printed_pages": ["745"]}
+  ],
+  "verification_id": "v-11be.tb_field_power_ratio.ru_gt242-1",
+  "summary": "EHT TB PPDU、RU / MRU > 242 tones：EHT 調變欄位總功率不宜超過 pre-EHT 欄位（should，差值 ≤ 0 dB；未符合回報為建議未符合）。"
+ }
+]

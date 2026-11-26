@@ -1,0 +1,205 @@
+[
+ {
+  "id": "11ac.mask.5g.bw20",
+  "standard": "11ac",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [20], "segments": "contiguous", "ppdu_format": ["VHT"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 9, "dbr": 0}, {"offset_mhz": 11, "dbr": -20}, {"offset_mhz": 20, "dbr": -28}, {"offset_mhz": 30, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 20 MHz mask PPDU (VHT format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3638], "printed_pages": ["3637"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ac.mask.5g.bw20-1",
+  "summary": "VHT 20 MHz 遮罩（5 GHz，VBW 30 kHz）：0 dBr 到 ±9 MHz，11 / 20 / 30 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ac.mask.5g.bw40",
+  "standard": "11ac",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [40], "segments": "contiguous", "ppdu_format": ["VHT"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 19, "dbr": 0}, {"offset_mhz": 21, "dbr": -20}, {"offset_mhz": 40, "dbr": -28}, {"offset_mhz": 60, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 19, "from_inclusive": false}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 40 MHz mask PPDU (VHT format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3638], "printed_pages": ["3637"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ac.mask.5g.bw40-1",
+  "summary": "VHT 40 MHz 遮罩（5 GHz，VBW 30 kHz）：0 dBr 到 ±19 MHz，21 / 40 / 60 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大，絕對限值只在頻偏 > 19 MHz；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ac.mask.5g.bw80",
+  "standard": "11ac",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [80], "segments": "contiguous", "ppdu_format": ["VHT"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 39, "dbr": 0}, {"offset_mhz": 41, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80 MHz mask PPDU (VHT format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3638], "printed_pages": ["3637"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ac.mask.5g.bw80-1",
+  "summary": "VHT 80 MHz 遮罩（5 GHz，VBW 30 kHz）：0 dBr 到 ±39 MHz，41 / 80 / 120 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ac.mask.5g.bw160",
+  "standard": "11ac",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [160], "segments": "contiguous", "ppdu_format": ["VHT"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 79, "dbr": 0}, {"offset_mhz": 81, "dbr": -20}, {"offset_mhz": 160, "dbr": -28}, {"offset_mhz": 240, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 160 MHz mask PPDU (VHT format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3638, 3639], "printed_pages": ["3637", "3638"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ac.mask.5g.bw160-1",
+  "summary": "VHT 160 MHz 遮罩（5 GHz，VBW 30 kHz）：0 dBr 到 ±79 MHz，81 / 160 / 240 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ac.mask.5g.bw80p80.equal_peaks",
+  "standard": "11ac",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "segments": "80+80", "ppdu_format": ["VHT"], "segment_peaks": "equal"},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30, "regulatory": "noncontiguous_80p80_allowed"},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "80p80", "points": [{"offset_mhz": 39, "dbr": 0}, {"offset_mhz": 41, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "zero_rule": true, "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "兩段峰值相同時，採 HE 80+80 的規則：任一段 interim 為 0 dBr 的頻率取 0 dBr，其餘依 VHT 的線性相加 / 取大 / 內插步驟", "reason": "VHT 80+80 的步驟缺少「任一段為 0 dBr 取 0 dBr」，與 Figure 21-33 不符；兩段峰值不同時的程序原文未定義", "decided_by": "user", "date": "2026-11-25"},
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80+80 MHz mask PPDU (VHT format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3640, 3641], "printed_pages": ["3639", "3640"], "figure": "21-33"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ac.mask.5g.bw80p80.equal_peaks-1",
+  "summary": "VHT 80+80 MHz 遮罩（5 GHz，兩段峰值相同）：每段放 80 MHz interim，依 0 dBr（裁定補用 HE 規則）/ 線性相加 / 取大 / 內插合成，與 –39 dBm/MHz 取大；限法規允許不相鄰 80+80 的地區；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ac.mask.5g.bw80p80.unequal_peaks",
+  "standard": "11ac",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "segments": "80+80", "ppdu_format": ["VHT"], "segment_peaks": "unequal"},
+  "status": "missing_source",
+  "reason": "source_ambiguous",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80+80 MHz mask PPDU (VHT format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3640, 3641], "printed_pages": ["3639", "3640"], "figure": "21-33"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]}
+  ],
+  "verification_id": "v-11ac.mask.5g.bw80p80.unequal_peaks-1",
+  "summary": "VHT 80+80 MHz、兩段峰值不同：原文只說依類似程序，沒有定義兩段不同峰值時的合成方式，不自動判定。"
+ },
+ {
+  "id": "11ac.mask.5g.bw40.non_ht_dup",
+  "standard": "11ac",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [40], "segments": "contiguous", "ppdu_format": ["NON_HT_DUP"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 19, "dbr": 0}, {"offset_mhz": 21, "dbr": -20}, {"offset_mhz": 40, "dbr": -28}, {"offset_mhz": 60, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 19, "from_inclusive": false}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 40 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3638], "printed_pages": ["3637"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ac.mask.5g.bw40.non_ht_dup-1",
+  "summary": "non-HT duplicate 40 MHz 遮罩（5 GHz，VBW 30 kHz）：0 dBr 到 ±19 MHz，21 / 40 / 60 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大，絕對限值只在頻偏 > 19 MHz；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ac.mask.5g.bw80.non_ht_dup",
+  "standard": "11ac",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [80], "segments": "contiguous", "ppdu_format": ["NON_HT_DUP"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 39, "dbr": 0}, {"offset_mhz": 41, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3638], "printed_pages": ["3637"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ac.mask.5g.bw80.non_ht_dup-1",
+  "summary": "non-HT duplicate 80 MHz 遮罩（5 GHz，VBW 30 kHz）：0 dBr 到 ±39 MHz，41 / 80 / 120 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ac.mask.5g.bw160.non_ht_dup",
+  "standard": "11ac",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "bandwidth_mhz": [160], "segments": "contiguous", "ppdu_format": ["NON_HT_DUP"]},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "plain", "points": [{"offset_mhz": 79, "dbr": 0}, {"offset_mhz": 81, "dbr": -20}, {"offset_mhz": 160, "dbr": -28}, {"offset_mhz": 240, "dbr": -40}], "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 160 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3638, 3639], "printed_pages": ["3637", "3638"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ac.mask.5g.bw160.non_ht_dup-1",
+  "summary": "non-HT duplicate 160 MHz 遮罩（5 GHz，VBW 30 kHz）：0 dBr 到 ±79 MHz，81 / 160 / 240 MHz 為 –20 / –28 / –40 dBr，dB 域內插；與 –39 dBm/MHz 取大；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ac.mask.5g.bw80p80.non_ht_dup.equal_peaks",
+  "standard": "11ac",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "segments": "80+80", "ppdu_format": ["NON_HT_DUP"], "segment_peaks": "equal"},
+  "test_conditions": {"rbw_khz": 100, "vbw_khz": 30, "regulatory": "noncontiguous_80p80_allowed"},
+  "limit": {"id": "r1", "kind": "mask", "algorithm": "80p80", "points": [{"offset_mhz": 39, "dbr": 0}, {"offset_mhz": 41, "dbr": -20}, {"offset_mhz": 80, "dbr": -28}, {"offset_mhz": 120, "dbr": -40}], "zero_rule": true, "absolute_limit": {"value": -39, "unit": "dBm/MHz", "from_offset_mhz": 0, "from_inclusive": true}},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {"rule": "兩段峰值相同時，採 HE 80+80 的規則：任一段 interim 為 0 dBr 的頻率取 0 dBr，其餘依 VHT 的線性相加 / 取大 / 內插步驟", "reason": "VHT 80+80 的步驟缺少「任一段為 0 dBr 取 0 dBr」，與 Figure 21-33 不符；兩段峰值不同時的程序原文未定義", "decided_by": "user", "date": "2026-11-25"},
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80+80 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3640, 3641], "printed_pages": ["3639", "3640"], "figure": "21-33"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]},
+   {"role": "exception", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "NOTE 3: the mask does not apply to the RF LO; centre frequency leakage is specified in 21.3.17.4.2", "pdf_pages": [3637], "printed_pages": ["3636"]}
+  ],
+  "verification_id": "v-11ac.mask.5g.bw80p80.non_ht_dup.equal_peaks-1",
+  "summary": "non-HT duplicate 80+80 MHz 遮罩（5 GHz，兩段峰值相同）：每段放 80 MHz interim，依 0 dBr（裁定補用 HE 規則）/ 線性相加 / 取大 / 內插合成，與 –39 dBm/MHz 取大；限法規允許不相鄰 80+80 的地區；RF LO 分量不當一般遮罩點，另依中心頻率洩漏條款 21.3.17.4.2 判定。"
+ },
+ {
+  "id": "11ac.mask.5g.bw80p80.non_ht_dup.unequal_peaks",
+  "standard": "11ac",
+  "metric": "spectral_mask",
+  "applies_to": {"band_ghz": [5], "segments": "80+80", "ppdu_format": ["NON_HT_DUP"], "segment_peaks": "unequal"},
+  "status": "missing_source",
+  "reason": "source_ambiguous",
+  "source_refs": [
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "paragraph on the 80+80 MHz mask PPDU (non-HT duplicate format listed): breakpoints, dB interpolation, absolute limit", "pdf_pages": [3640, 3641], "printed_pages": ["3639", "3640"], "figure": "21-33"},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.1", "locator": "measurement bandwidths sentence (100 kHz RBW, 30 kHz VBW)", "pdf_pages": [3640], "printed_pages": ["3639"]}
+  ],
+  "verification_id": "v-11ac.mask.5g.bw80p80.non_ht_dup.unequal_peaks-1",
+  "summary": "non-HT duplicate 80+80 MHz、兩段峰值不同：原文只說依類似程序，沒有定義兩段不同峰值時的合成方式，不自動判定。"
+ }
+]

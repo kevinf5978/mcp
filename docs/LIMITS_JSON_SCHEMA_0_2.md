@@ -24,8 +24,8 @@ rev 8 升 schema 0.2（使用者 2026-11-26 裁定，Codex 第 26 輪建議）�
     （載入端一律回「需人工判定」並附出處，不得判 pass）。
 - 原文有歧義而使用者裁定了解讀時，記錄可以是 `verified`，但必須帶 `interpretation`；原文歧義不因此消失，`summary` 要寫明。
 - 正式匯出（`release_status: "released"`）依覆蓋清單逐項檢查：清單內任何一項缺記錄或不是 `verified` / `not_applicable` 就失敗並
-  列出缺項，不留下新成品。覆蓋統計分列「已核對」與「可自動判定」。schema 可以表達 `missing_source`；但依此規則，EHT-MCS 8 與 HE
-  non-HT duplicate 遮罩等 `missing_source` 未解決前，資料集不能正式發布（縮小範圍先發布要使用者裁決，不得自行略過）。
+  列出缺項，不留下新成品。覆蓋統計分列「已核對」與「可自動判定」。schema 可以表達 `missing_source`；但依此規則，EHT-MCS 8、
+  峰值不同的 VHT 80+80、HE 80+80 打洞、6 GHz HE / EHT STA 的 40 MHz non-HT duplicate 等 `missing_source` 未解決前，資料集不能正式發布（縮小範圍先發布要使用者裁決，不得自行略過）。
 
 ## 2. 檔案層
 
@@ -84,7 +84,7 @@ rev 8 升 schema 0.2（使用者 2026-11-26 裁定，Codex 第 26 輪建議）�
 | 欄位 | 型別 / 允許值 | 說明 |
 |---|---|---|
 | `band_ghz` | 陣列，元素 `2.4` / `5` / `6` | |
-| `bandwidth_mhz` | 陣列，元素 `20` / `40` / `80` / `160` / `320` | 80+80 不寫成 160，用 `segments` |
+| `bandwidth_mhz` | 陣列，元素 `20` / `40` / `80` / `160` / `320` | 80+80 不寫成 160，用 `segments`。`spectral_mask` 記錄的是**採用的遮罩頻寬**（第 3 章「N MHz mask PPDU」），不一定等於 PPDU 頻寬：例如 40 MHz PPDU 可用 80 MHz 遮罩發送，HE MU 打洞模式 6 / 7 用 160 MHz 遮罩 |
 | `segments` | `"contiguous"` / `"80+80"` | 省略 = 不以此區分 |
 | `segment_peaks` | `"equal"` / `"unequal"` | 80+80 兩段的最大頻譜密度是否相同；查詢必須提供，未知 → 缺條件，不得預設相同 |
 | `ppdu_format` | 陣列，元素 `VHT` / `NON_HT_DUP` / `HE_SU` / `HE_ER_SU` / `HE_MU` / `HE_TB` / `EHT_MU` / `EHT_TB` / `NON_HT_TB_RESPONSE` | |
@@ -280,6 +280,7 @@ symbol clock 誤差「依 CFO 相同 ppm 補償」是非數值要求，列在覆
   `ru_tones` 必須是該 standard 定義的 RU / MRU 大小（11ax：26 / 52 / 106 / 242 / 484 / 996 / 1992，27.3.2.2；11be 另加 MRU
   78 / 132 / 726 / 1480 / 1722 / 2476 / 2988 / 3472 與 4×996 = 3984，36.3.2.1–36.3.2.2.3；11ac 沒有 RU）。不符 → 「缺條件」並指出
   無效的欄位，不比對任何不合法組合或記錄（否則開放區間外的值會繞過不合法組合）。
+- `spectral_mask` 查詢的 `bandwidth_mhz` 給實際採用的遮罩頻寬（依各 PHY 決定遮罩頻寬的條文與第 3 章定義），不得直接代入 PPDU 頻寬；不確定時回「缺條件」由使用者確認。
 - 查詢：先比對 `invalid_combinations`（只看 `metrics` 含查詢 metric 的項目，規則見第 2 節；命中 → 組合不合法）；再依第 3.1 節找記錄。查詢缺少候選記錄要求的欄位 → 「缺條件」，不得跳過
   該候選而選到較寬鬆的記錄；零筆 → 「缺記錄」；多筆 → 錯誤（資料集問題）。
 - 判定依第 4–7 節；`missing_source` / `not_applicable` / `manual_required` / `unknown` / `should` 未符合，原樣回報，不當成通過。
@@ -323,10 +324,13 @@ symbol clock 誤差「依 CFO 相同 ppm 補償」是非數值要求，列在覆
 | EHT puncturing 的內插域、是否仍與絕對限制取大、混合打洞的組合 | 依第 5 節 `eht_puncture` 的工程解讀（`interpretation`） |
 | HE puncturing 打洞區段接到 PPDU 邊緣時「距邊界 0.5 MHz」的邊界（Fig 27-62 與文字不一致） | 只從與 occupied 子通道相鄰的邊界量（第 5 節 `he_puncture`，`interpretation`） |
 | EHT-MCS 8 EVM 缺列 | `missing_source` / `source_row_missing`，等勘誤（不是歧義） |
+| HE 80+80 打洞（Bandwidth 6 / 7）只給遮罩頻寬 160 MHz，沒定義放在不相鄰兩段上的方式（2026-11-26） | `missing_source` / `source_ambiguous` |
+| HE STA 的 40 MHz non-HT duplicate 依第 3 章定義套第 19 章：40 MHz 段落沒重述量測頻寬與內插；第 19 章沒有 6 GHz（2026-11-26） | 2.4 / 5 GHz：VBW 30 kHz、dB 直線連接（`interpretation`）；6 GHz：`missing_source` / `dependency_unavailable` |
+| non-HT duplicate 80+80 與 VHT 80+80 同段原文（2026-11-26） | 沿用 VHT 80+80 裁定，依 `segment_peaks` 拆兩筆 |
+| 標準沒有的配置（VHT 非 5 GHz、HE / EHT 2.4 GHz > 40 MHz、EHT 320 非 6 GHz、HE ER SU 非 20 MHz、HE 打洞非 HE MU 80 / 160、EHT MU 打洞 20 / 40）（2026-11-26；EHT STA 的 40 MHz non-HT duplicate 比照 HE STA 收錄） | 列 `invalid_combinations`，`metrics` 只有 `spectral_mask`，每項附出處 |
 
 ## 11. 其他未決
 
-- HE non-HT duplicate 遮罩的跨章引用調查（目前 `missing_source` / `dependency_unavailable`）。
 - `invalid_combinations` 的完整清單（HE DCM 的 MCS / NSS 限制以 27.3.12.9 的通則為準，不必逐張 RU 表核對）。
 - 無法用 `applies_to` 表達的合法性前提（DCM 不可配 MU-MIMO / STBC、EHT DUP 只限 SU 且用 LDPC、EHT-MCS 15 不可 MU-MIMO）寫在相關記錄的
   `summary`，載入端不自動檢查。

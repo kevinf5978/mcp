@@ -5339,6 +5339,226 @@
    }
   },
   {
+   "id": "11ac.mask.5g.bw20",
+   "standard": "11ac",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     20
+    ],
+    "segments": "contiguous",
+    "ppdu_format": [
+     "VHT"
+    ]
+   }
+  },
+  {
+   "id": "11ac.mask.5g.bw40",
+   "standard": "11ac",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "segments": "contiguous",
+    "ppdu_format": [
+     "VHT"
+    ]
+   }
+  },
+  {
+   "id": "11ac.mask.5g.bw80",
+   "standard": "11ac",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "segments": "contiguous",
+    "ppdu_format": [
+     "VHT"
+    ]
+   }
+  },
+  {
+   "id": "11ac.mask.5g.bw160",
+   "standard": "11ac",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "segments": "contiguous",
+    "ppdu_format": [
+     "VHT"
+    ]
+   }
+  },
+  {
+   "id": "11ac.mask.5g.bw80p80.equal_peaks",
+   "standard": "11ac",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "segments": "80+80",
+    "ppdu_format": [
+     "VHT"
+    ],
+    "segment_peaks": "equal"
+   }
+  },
+  {
+   "id": "11ac.mask.5g.bw80p80.unequal_peaks",
+   "standard": "11ac",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "segments": "80+80",
+    "ppdu_format": [
+     "VHT"
+    ],
+    "segment_peaks": "unequal"
+   }
+  },
+  {
+   "id": "11ac.mask.5g.bw40.non_ht_dup",
+   "standard": "11ac",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "segments": "contiguous",
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11ac.mask.5g.bw80.non_ht_dup",
+   "standard": "11ac",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "segments": "contiguous",
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11ac.mask.5g.bw160.non_ht_dup",
+   "standard": "11ac",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "segments": "contiguous",
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11ac.mask.5g.bw80p80.non_ht_dup.equal_peaks",
+   "standard": "11ac",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "segments": "80+80",
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ],
+    "segment_peaks": "equal"
+   }
+  },
+  {
+   "id": "11ac.mask.5g.bw80p80.non_ht_dup.unequal_peaks",
+   "standard": "11ac",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "segments": "80+80",
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ],
+    "segment_peaks": "unequal"
+   }
+  },
+  {
+   "id": "11ax.mask.2g4.bw20",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     2.4
+    ],
+    "bandwidth_mhz": [
+     20
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_ER_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.2g4.bw40",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     2.4
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
    "id": "11ax.mask.5g.bw20",
    "standard": "11ax",
    "metric": "spectral_mask",
@@ -5360,6 +5580,1013 @@
    }
   },
   {
+   "id": "11ax.mask.5g.bw40",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw80",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw160",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw20",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     20
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_ER_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw40",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw80",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw160",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw80p80",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "segments": "80+80",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw80.punct",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "segments": "contiguous",
+    "puncturing": true,
+    "ppdu_format": [
+     "HE_MU"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw160.punct",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "segments": "contiguous",
+    "puncturing": true,
+    "ppdu_format": [
+     "HE_MU"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw80p80.punct",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "segments": "80+80",
+    "puncturing": true,
+    "ppdu_format": [
+     "HE_MU"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw80p80",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "segments": "80+80",
+    "puncturing": false,
+    "ppdu_format": [
+     "HE_SU",
+     "HE_MU",
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw80.punct",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "segments": "contiguous",
+    "puncturing": true,
+    "ppdu_format": [
+     "HE_MU"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw160.punct",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "segments": "contiguous",
+    "puncturing": true,
+    "ppdu_format": [
+     "HE_MU"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw80p80.punct",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "segments": "80+80",
+    "puncturing": true,
+    "ppdu_format": [
+     "HE_MU"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.2g4.bw40.non_ht_dup",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     2.4
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw40.non_ht_dup",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw40.non_ht_dup",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw80.non_ht_dup",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw160.non_ht_dup",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw80p80.non_ht_dup.equal_peaks",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "segments": "80+80",
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ],
+    "segment_peaks": "equal"
+   }
+  },
+  {
+   "id": "11ax.mask.5g.bw80p80.non_ht_dup.unequal_peaks",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "segments": "80+80",
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ],
+    "segment_peaks": "unequal"
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw80.non_ht_dup",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw160.non_ht_dup",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "segments": "contiguous",
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw80p80.non_ht_dup.equal_peaks",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "segments": "80+80",
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ],
+    "segment_peaks": "equal"
+   }
+  },
+  {
+   "id": "11ax.mask.6g.bw80p80.non_ht_dup.unequal_peaks",
+   "standard": "11ax",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "segments": "80+80",
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ],
+    "segment_peaks": "unequal"
+   }
+  },
+  {
+   "id": "11be.mask.2g4.bw40.non_ht_dup",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     2.4
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.5g.bw40.non_ht_dup",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw40.non_ht_dup",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.2g4.bw20",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     2.4
+    ],
+    "bandwidth_mhz": [
+     20
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.2g4.bw40",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     2.4
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.5g.bw20",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     20
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.5g.bw40",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.5g.bw80",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.5g.bw160",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw20",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     20
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw40",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     40
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw80",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw160",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw320",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     320
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.5g.bw80.punct",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "puncturing": true,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.5g.bw160.punct",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "puncturing": true,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw80.punct",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "puncturing": true,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw160.punct",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "puncturing": true,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw320.punct",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     320
+    ],
+    "puncturing": true,
+    "ppdu_format": [
+     "EHT_MU",
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.5g.bw80.non_ht_dup",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.5g.bw80.non_ht_dup.punct",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "puncturing": true,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.5g.bw160.non_ht_dup",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.5g.bw160.non_ht_dup.punct",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     5
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "puncturing": true,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw80.non_ht_dup",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw80.non_ht_dup.punct",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     80
+    ],
+    "puncturing": true,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw160.non_ht_dup",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw160.non_ht_dup.punct",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     160
+    ],
+    "puncturing": true,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw320.non_ht_dup",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     320
+    ],
+    "puncturing": false,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11be.mask.6g.bw320.non_ht_dup.punct",
+   "standard": "11be",
+   "metric": "spectral_mask",
+   "applies_to": {
+    "band_ghz": [
+     6
+    ],
+    "bandwidth_mhz": [
+     320
+    ],
+    "puncturing": true,
+    "ppdu_format": [
+     "NON_HT_DUP"
+    ]
+   }
+  },
+  {
+   "id": "11ax.tb_residual_cfo.tb_data",
+   "standard": "11ax",
+   "metric": "tb_residual_cfo",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.tb_residual_cfo.non_ht_response",
+   "standard": "11ax",
+   "metric": "tb_residual_cfo",
+   "applies_to": {
+    "ppdu_format": [
+     "NON_HT_TB_RESPONSE"
+    ]
+   }
+  },
+  {
+   "id": "11ax.tb_start_time",
+   "standard": "11ax",
+   "metric": "tb_start_time",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_TB",
+     "NON_HT_TB_RESPONSE"
+    ]
+   }
+  },
+  {
    "id": "11ax.tb_abs_power_accuracy.class_a",
    "standard": "11ax",
    "metric": "tb_abs_power_accuracy",
@@ -5369,12 +6596,381 @@
     ],
     "device_class": "A"
    }
+  },
+  {
+   "id": "11ax.tb_abs_power_accuracy.class_b",
+   "standard": "11ax",
+   "metric": "tb_abs_power_accuracy",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_TB"
+    ],
+    "device_class": "B"
+   }
+  },
+  {
+   "id": "11ax.tb_rssi_accuracy.2g4.class_a",
+   "standard": "11ax",
+   "metric": "tb_rssi_accuracy",
+   "applies_to": {
+    "band_ghz": [
+     2.4
+    ],
+    "device_class": "A"
+   }
+  },
+  {
+   "id": "11ax.tb_rssi_accuracy.5g6g.class_a",
+   "standard": "11ax",
+   "metric": "tb_rssi_accuracy",
+   "applies_to": {
+    "band_ghz": [
+     5,
+     6
+    ],
+    "device_class": "A"
+   }
+  },
+  {
+   "id": "11ax.tb_rssi_accuracy.2g4.class_b",
+   "standard": "11ax",
+   "metric": "tb_rssi_accuracy",
+   "applies_to": {
+    "band_ghz": [
+     2.4
+    ],
+    "device_class": "B"
+   }
+  },
+  {
+   "id": "11ax.tb_rssi_accuracy.5g6g.class_b",
+   "standard": "11ax",
+   "metric": "tb_rssi_accuracy",
+   "applies_to": {
+    "band_ghz": [
+     5,
+     6
+    ],
+    "device_class": "B"
+   }
+  },
+  {
+   "id": "11ax.tb_rel_power_accuracy.class_a",
+   "standard": "11ax",
+   "metric": "tb_rel_power_accuracy",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_TB"
+    ],
+    "device_class": "A"
+   }
+  },
+  {
+   "id": "11ax.tb_rel_power_accuracy.class_b",
+   "standard": "11ax",
+   "metric": "tb_rel_power_accuracy",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_TB"
+    ],
+    "device_class": "B"
+   }
+  },
+  {
+   "id": "11ax.tb_min_tx_power",
+   "standard": "11ax",
+   "metric": "tb_min_tx_power",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11ax.tb_low_power_evm",
+   "standard": "11ax",
+   "metric": "tb_low_power_evm",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_TB"
+    ],
+    "mcs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "id": "11ax.tb_unoccupied_evm",
+   "standard": "11ax",
+   "metric": "tb_unoccupied_evm",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_TB"
+    ],
+    "ru_tones": {
+     "min": 26,
+     "max": 1992,
+     "max_inclusive": false
+    }
+   }
+  },
+  {
+   "id": "11be.tb_residual_cfo.tb_data",
+   "standard": "11be",
+   "metric": "tb_residual_cfo",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.tb_residual_cfo.non_ht_response",
+   "standard": "11be",
+   "metric": "tb_residual_cfo",
+   "applies_to": {
+    "ppdu_format": [
+     "NON_HT_TB_RESPONSE"
+    ]
+   }
+  },
+  {
+   "id": "11be.tb_start_time",
+   "standard": "11be",
+   "metric": "tb_start_time",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB",
+     "NON_HT_TB_RESPONSE"
+    ]
+   }
+  },
+  {
+   "id": "11be.tb_abs_power_accuracy.class_a",
+   "standard": "11be",
+   "metric": "tb_abs_power_accuracy",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB"
+    ],
+    "device_class": "A"
+   }
+  },
+  {
+   "id": "11be.tb_abs_power_accuracy.class_b",
+   "standard": "11be",
+   "metric": "tb_abs_power_accuracy",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB"
+    ],
+    "device_class": "B"
+   }
+  },
+  {
+   "id": "11be.tb_rssi_accuracy.2g4.class_a",
+   "standard": "11be",
+   "metric": "tb_rssi_accuracy",
+   "applies_to": {
+    "band_ghz": [
+     2.4
+    ],
+    "device_class": "A"
+   }
+  },
+  {
+   "id": "11be.tb_rssi_accuracy.5g6g.class_a",
+   "standard": "11be",
+   "metric": "tb_rssi_accuracy",
+   "applies_to": {
+    "band_ghz": [
+     5,
+     6
+    ],
+    "device_class": "A"
+   }
+  },
+  {
+   "id": "11be.tb_rssi_accuracy.2g4.class_b",
+   "standard": "11be",
+   "metric": "tb_rssi_accuracy",
+   "applies_to": {
+    "band_ghz": [
+     2.4
+    ],
+    "device_class": "B"
+   }
+  },
+  {
+   "id": "11be.tb_rssi_accuracy.5g6g.class_b",
+   "standard": "11be",
+   "metric": "tb_rssi_accuracy",
+   "applies_to": {
+    "band_ghz": [
+     5,
+     6
+    ],
+    "device_class": "B"
+   }
+  },
+  {
+   "id": "11be.tb_rel_power_accuracy.class_a",
+   "standard": "11be",
+   "metric": "tb_rel_power_accuracy",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB"
+    ],
+    "device_class": "A"
+   }
+  },
+  {
+   "id": "11be.tb_rel_power_accuracy.class_b",
+   "standard": "11be",
+   "metric": "tb_rel_power_accuracy",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB"
+    ],
+    "device_class": "B"
+   }
+  },
+  {
+   "id": "11be.tb_min_tx_power",
+   "standard": "11be",
+   "metric": "tb_min_tx_power",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.tb_low_power_evm",
+   "standard": "11be",
+   "metric": "tb_low_power_evm",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB"
+    ],
+    "mcs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     15
+    ]
+   }
+  },
+  {
+   "id": "11be.tb_unoccupied_evm",
+   "standard": "11be",
+   "metric": "tb_unoccupied_evm",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB"
+    ],
+    "ru_tones": {
+     "min": 26,
+     "max": 3984,
+     "max_inclusive": false
+    }
+   }
+  },
+  {
+   "id": "11ax.tb_field_power_ratio",
+   "standard": "11ax",
+   "metric": "tb_field_power_ratio",
+   "applies_to": {
+    "ppdu_format": [
+     "HE_TB"
+    ]
+   }
+  },
+  {
+   "id": "11be.tb_field_power_ratio.ru_le242",
+   "standard": "11be",
+   "metric": "tb_field_power_ratio",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB"
+    ],
+    "ru_tones": {
+     "min": 26,
+     "max": 242,
+     "max_inclusive": true
+    }
+   }
+  },
+  {
+   "id": "11be.tb_field_power_ratio.ru_gt242",
+   "standard": "11be",
+   "metric": "tb_field_power_ratio",
+   "applies_to": {
+    "ppdu_format": [
+     "EHT_TB"
+    ],
+    "ru_tones": {
+     "min": 243,
+     "max": 3984,
+     "max_inclusive": true
+    }
+   }
   }
  ],
  "excluded": [
   {
    "item": "11ax.tb.symbol_clock_compensation",
    "reason": "非數值要求：symbol clock 誤差依 CFO 相同 ppm 補償（27.3.15.3）"
+  },
+  {
+   "item": "11ax.tb.power_precorrection",
+   "reason": "實作方法（Tx_pwr = PL_DL + TargetRx_pwr），非限值（27.3.15.2）"
+  },
+  {
+   "item": "11ax.tb.cca_before_tb",
+   "reason": "CCA 門檻引用 MIB 變數（dot11OFDMEDThreshold），非固定數值"
+  },
+  {
+   "item": "11be.tb.symbol_clock_compensation",
+   "reason": "非數值要求：symbol clock 誤差依 CFO 相同 ppm 補償（36.3.16.3）"
+  },
+  {
+   "item": "11be.tb.power_precorrection",
+   "reason": "實作方法（Tx_pwr = PL_DL + TargetRx_pwr），非限值（36.3.16.2）"
+  },
+  {
+   "item": "11be.tb.cca_before_tb",
+   "reason": "CCA 門檻引用 MIB 變數（dot11OFDMEDThreshold），非固定數值"
+  },
+  {
+   "item": "11ax.pe_field",
+   "reason": "本版範圍外（使用者 2026-11-26）：PE 欄平均功率與 Data 欄相同、PE 支援長度屬一般 PPDU 欄位規定（27.3.13），不是 TB 追加要求（27.3.15 / 36.3.16）"
+  },
+  {
+   "item": "11be.pe_field",
+   "reason": "本版範圍外（使用者 2026-11-26）：PE 欄平均功率與 Data 欄相同、PE 支援長度屬一般 PPDU 欄位規定（36.3.14），不是 TB 追加要求（27.3.15 / 36.3.16）"
+  },
+  {
+   "item": "11be.tb.rx_phy_start_delay",
+   "reason": "aRxPHYStartDelay 是 PHY 特性常數（Table 36-70），非量測限值"
   }
  ]
 }
