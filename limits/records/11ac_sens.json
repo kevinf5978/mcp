@@ -1,0 +1,952 @@
+[
+ {
+  "id": "11ac.sens.bw20.mcs0",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [0]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -82, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row BPSK 1/2, column 20 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 0 (BPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw20.mcs0-1",
+  "summary": "VHT PPDU 20 MHz、VHT-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw20.mcs1",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [1]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -79, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row QPSK 1/2, column 20 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 1 (QPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw20.mcs1-1",
+  "summary": "VHT PPDU 20 MHz、VHT-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw20.mcs2",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [2]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -77, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row QPSK 3/4, column 20 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 2 (QPSK, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw20.mcs2-1",
+  "summary": "VHT PPDU 20 MHz、VHT-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw20.mcs3",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [3]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -74, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 16-QAM 1/2, column 20 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 3 (16-QAM, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw20.mcs3-1",
+  "summary": "VHT PPDU 20 MHz、VHT-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw20.mcs4",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [4]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 16-QAM 3/4, column 20 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 4 (16-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw20.mcs4-1",
+  "summary": "VHT PPDU 20 MHz、VHT-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw20.mcs5",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [5]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -66, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 2/3, column 20 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 5 (64-QAM, R = 2/3)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw20.mcs5-1",
+  "summary": "VHT PPDU 20 MHz、VHT-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw20.mcs6",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [6]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -65, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 3/4, column 20 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 6 (64-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw20.mcs6-1",
+  "summary": "VHT PPDU 20 MHz、VHT-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw20.mcs7",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [7]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -64, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 5/6, column 20 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 7 (64-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw20.mcs7-1",
+  "summary": "VHT PPDU 20 MHz、VHT-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw20.mcs8",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [8]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -59, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 256-QAM 3/4, column 20 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw20.mcs8-1",
+  "summary": "VHT PPDU 20 MHz、VHT-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw20.mcs9",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [9]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -57, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 256-QAM 5/6, column 20 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw20.mcs9-1",
+  "summary": "VHT PPDU 20 MHz、VHT-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw40.mcs0",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [0]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -79, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row BPSK 1/2, column 40 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 0 (BPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw40.mcs0-1",
+  "summary": "VHT PPDU 40 MHz、VHT-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw40.mcs1",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [1]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -76, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row QPSK 1/2, column 40 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 1 (QPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw40.mcs1-1",
+  "summary": "VHT PPDU 40 MHz、VHT-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw40.mcs2",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [2]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -74, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row QPSK 3/4, column 40 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 2 (QPSK, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw40.mcs2-1",
+  "summary": "VHT PPDU 40 MHz、VHT-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw40.mcs3",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [3]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -71, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 16-QAM 1/2, column 40 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 3 (16-QAM, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw40.mcs3-1",
+  "summary": "VHT PPDU 40 MHz、VHT-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw40.mcs4",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [4]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -67, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 16-QAM 3/4, column 40 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 4 (16-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw40.mcs4-1",
+  "summary": "VHT PPDU 40 MHz、VHT-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw40.mcs5",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [5]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -63, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 2/3, column 40 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 5 (64-QAM, R = 2/3)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw40.mcs5-1",
+  "summary": "VHT PPDU 40 MHz、VHT-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw40.mcs6",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [6]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -62, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 3/4, column 40 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 6 (64-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw40.mcs6-1",
+  "summary": "VHT PPDU 40 MHz、VHT-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw40.mcs7",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [7]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -61, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 5/6, column 40 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 7 (64-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw40.mcs7-1",
+  "summary": "VHT PPDU 40 MHz、VHT-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw40.mcs8",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [8]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -56, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 256-QAM 3/4, column 40 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw40.mcs8-1",
+  "summary": "VHT PPDU 40 MHz、VHT-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw40.mcs9",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [9]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -54, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 256-QAM 5/6, column 40 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw40.mcs9-1",
+  "summary": "VHT PPDU 40 MHz、VHT-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80.mcs0",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [0]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -76, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row BPSK 1/2, column 80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 0 (BPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80.mcs0-1",
+  "summary": "VHT PPDU 80 MHz、VHT-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80.mcs1",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [1]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row QPSK 1/2, column 80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 1 (QPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80.mcs1-1",
+  "summary": "VHT PPDU 80 MHz、VHT-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80.mcs2",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [2]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -71, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row QPSK 3/4, column 80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 2 (QPSK, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80.mcs2-1",
+  "summary": "VHT PPDU 80 MHz、VHT-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80.mcs3",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [3]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -68, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 16-QAM 1/2, column 80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 3 (16-QAM, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80.mcs3-1",
+  "summary": "VHT PPDU 80 MHz、VHT-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80.mcs4",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [4]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -64, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 16-QAM 3/4, column 80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 4 (16-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80.mcs4-1",
+  "summary": "VHT PPDU 80 MHz、VHT-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80.mcs5",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [5]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -60, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 2/3, column 80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 5 (64-QAM, R = 2/3)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80.mcs5-1",
+  "summary": "VHT PPDU 80 MHz、VHT-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80.mcs6",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [6]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -59, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 3/4, column 80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 6 (64-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80.mcs6-1",
+  "summary": "VHT PPDU 80 MHz、VHT-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80.mcs7",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [7]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -58, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 5/6, column 80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 7 (64-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80.mcs7-1",
+  "summary": "VHT PPDU 80 MHz、VHT-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80.mcs8",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [8]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -53, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 256-QAM 3/4, column 80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80.mcs8-1",
+  "summary": "VHT PPDU 80 MHz、VHT-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80.mcs9",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [9]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -51, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 256-QAM 5/6, column 80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80.mcs9-1",
+  "summary": "VHT PPDU 80 MHz、VHT-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw160.mcs0",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [0]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row BPSK 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 0 (BPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw160.mcs0-1",
+  "summary": "VHT PPDU 160 MHz、VHT-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw160.mcs1",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [1]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row QPSK 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 1 (QPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw160.mcs1-1",
+  "summary": "VHT PPDU 160 MHz、VHT-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw160.mcs2",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [2]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -68, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row QPSK 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 2 (QPSK, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw160.mcs2-1",
+  "summary": "VHT PPDU 160 MHz、VHT-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw160.mcs3",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [3]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -65, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 16-QAM 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 3 (16-QAM, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw160.mcs3-1",
+  "summary": "VHT PPDU 160 MHz、VHT-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw160.mcs4",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [4]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -61, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 16-QAM 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 4 (16-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw160.mcs4-1",
+  "summary": "VHT PPDU 160 MHz、VHT-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw160.mcs5",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [5]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -57, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 2/3, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 5 (64-QAM, R = 2/3)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw160.mcs5-1",
+  "summary": "VHT PPDU 160 MHz、VHT-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw160.mcs6",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [6]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -56, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 6 (64-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw160.mcs6-1",
+  "summary": "VHT PPDU 160 MHz、VHT-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw160.mcs7",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [7]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -55, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 5/6, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 7 (64-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw160.mcs7-1",
+  "summary": "VHT PPDU 160 MHz、VHT-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw160.mcs8",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [8]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -50, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 256-QAM 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw160.mcs8-1",
+  "summary": "VHT PPDU 160 MHz、VHT-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw160.mcs9",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [9]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -48, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 256-QAM 5/6, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw160.mcs9-1",
+  "summary": "VHT PPDU 160 MHz、VHT-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80p80.mcs0",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "segments": "80+80", "mcs": [0]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row BPSK 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 0 (BPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80p80.mcs0-1",
+  "summary": "VHT PPDU 80+80 MHz、VHT-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80p80.mcs1",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "segments": "80+80", "mcs": [1]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row QPSK 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 1 (QPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80p80.mcs1-1",
+  "summary": "VHT PPDU 80+80 MHz、VHT-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80p80.mcs2",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "segments": "80+80", "mcs": [2]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -68, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row QPSK 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 2 (QPSK, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80p80.mcs2-1",
+  "summary": "VHT PPDU 80+80 MHz、VHT-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80p80.mcs3",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "segments": "80+80", "mcs": [3]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -65, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 16-QAM 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 3 (16-QAM, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80p80.mcs3-1",
+  "summary": "VHT PPDU 80+80 MHz、VHT-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80p80.mcs4",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "segments": "80+80", "mcs": [4]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -61, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 16-QAM 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 4 (16-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80p80.mcs4-1",
+  "summary": "VHT PPDU 80+80 MHz、VHT-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80p80.mcs5",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "segments": "80+80", "mcs": [5]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -57, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 2/3, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 5 (64-QAM, R = 2/3)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80p80.mcs5-1",
+  "summary": "VHT PPDU 80+80 MHz、VHT-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80p80.mcs6",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "segments": "80+80", "mcs": [6]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -56, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 6 (64-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80p80.mcs6-1",
+  "summary": "VHT PPDU 80+80 MHz、VHT-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80p80.mcs7",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "segments": "80+80", "mcs": [7]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -55, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 64-QAM 5/6, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 7 (64-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80p80.mcs7-1",
+  "summary": "VHT PPDU 80+80 MHz、VHT-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80p80.mcs8",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "segments": "80+80", "mcs": [8]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -50, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 256-QAM 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80p80.mcs8-1",
+  "summary": "VHT PPDU 80+80 MHz、VHT-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ac.sens.bw80p80.mcs9",
+  "standard": "11ac",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["VHT"], "segments": "80+80", "mcs": [9]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -48, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "table": "21-25", "locator": "row 256-QAM 5/6, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18.1", "locator": "paragraph before Table 21-25: PER < 10 %, 4096-octet PSDU, non-STBC, 800 ns GI, BCC, VHT PPDU", "pdf_pages": [3646], "printed_pages": ["3645"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.18", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [3645], "printed_pages": ["3644"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.sens.bw80p80.mcs9-1",
+  "summary": "VHT PPDU 80+80 MHz、VHT-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、800 ns GI、BCC、不用 STBC。"
+ }
+]

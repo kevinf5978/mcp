@@ -1,0 +1,1586 @@
+[
+ {
+  "id": "11be.sens.bw20.mcs0",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [0]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -82, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK 1/2, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 0 (BPSK, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs0-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs1",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [1]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -79, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row QPSK 1/2, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 1 (QPSK, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs1-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs2",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [2]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -77, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row QPSK 3/4, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 2 (QPSK, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs2-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs3",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [3]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -74, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 16-QAM 1/2, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 3 (16-QAM, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs3-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs4",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [4]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 16-QAM 3/4, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 4 (16-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs4-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs5",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [5]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -66, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 2/3, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 5 (64-QAM, R = 2/3)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs5-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs6",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [6]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -65, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 3/4, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 6 (64-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs6-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs7",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [7]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -64, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 5/6, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 7 (64-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs7-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs8",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [8]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -59, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 256-QAM 3/4, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs8-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs9",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [9]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -57, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 256-QAM 5/6, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs9-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs10",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [10]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -54, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 1024-QAM 3/4, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 10 (1024-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs10-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 10（1024-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs11",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [11]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -52, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 1024-QAM 5/6, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 11 (1024-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs11-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 11（1024-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs12",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [12]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -49, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 4096-QAM 3/4, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 12 (4096-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs12-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 12（4096-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs13",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [13]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -46, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 4096-QAM 5/6, column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 13 (4096-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs13-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 13（4096-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs14",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [14]},
+  "status": "not_applicable",
+  "source_refs": [
+   {"role": "not_applicable_basis", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK-DCM 1/2 (EHT-MCS 14), column 20 MHz PPDU: N/A; NOTE (not supported by the PPDU format)", "pdf_pages": [873], "printed_pages": ["872"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs14-1",
+  "summary": "EHT-MCS 14（EHT DUP）不支援 20 MHz（表中 N/A，NOTE：PPDU format 不支援），此組合沒有靈敏度要求。"
+ },
+ {
+  "id": "11be.sens.bw20.mcs15",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [20], "puncturing": false, "mcs": [15]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "BCC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -82, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK-DCM 1/2 (EHT-MCS 15), column 20 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 15 (BPSK-DCM, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw20.mcs15-1",
+  "summary": "EHT MU PPDU 20 MHz、EHT-MCS 15（BPSK-DCM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、BCC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs0",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [0]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -79, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK 1/2, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 0 (BPSK, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs0-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs1",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [1]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -76, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row QPSK 1/2, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 1 (QPSK, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs1-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs2",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [2]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -74, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row QPSK 3/4, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 2 (QPSK, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs2-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs3",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [3]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -71, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 16-QAM 1/2, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 3 (16-QAM, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs3-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs4",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [4]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -67, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 16-QAM 3/4, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 4 (16-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs4-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs5",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [5]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -63, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 2/3, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 5 (64-QAM, R = 2/3)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs5-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs6",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [6]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -62, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 3/4, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 6 (64-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs6-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs7",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [7]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -61, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 5/6, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 7 (64-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs7-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs8",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [8]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -56, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 256-QAM 3/4, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs8-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs9",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [9]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -54, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 256-QAM 5/6, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs9-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs10",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [10]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -51, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 1024-QAM 3/4, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 10 (1024-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs10-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 10（1024-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs11",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [11]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -49, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 1024-QAM 5/6, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 11 (1024-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs11-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 11（1024-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs12",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [12]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -46, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 4096-QAM 3/4, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 12 (4096-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs12-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 12（4096-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs13",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [13]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -43, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 4096-QAM 5/6, column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 13 (4096-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs13-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 13（4096-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs14",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [14]},
+  "status": "not_applicable",
+  "source_refs": [
+   {"role": "not_applicable_basis", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK-DCM 1/2 (EHT-MCS 14), column 40 MHz PPDU: N/A; NOTE (not supported by the PPDU format)", "pdf_pages": [873], "printed_pages": ["872"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs14-1",
+  "summary": "EHT-MCS 14（EHT DUP）不支援 40 MHz（表中 N/A，NOTE：PPDU format 不支援），此組合沒有靈敏度要求。"
+ },
+ {
+  "id": "11be.sens.bw40.mcs15",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [40], "puncturing": false, "mcs": [15]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -79, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK-DCM 1/2 (EHT-MCS 15), column 40 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 15 (BPSK-DCM, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw40.mcs15-1",
+  "summary": "EHT MU PPDU 40 MHz、EHT-MCS 15（BPSK-DCM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs0",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [0]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -76, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK 1/2, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 0 (BPSK, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs0-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs1",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [1]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row QPSK 1/2, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 1 (QPSK, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs1-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs2",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [2]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -71, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row QPSK 3/4, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 2 (QPSK, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs2-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs3",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [3]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -68, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 16-QAM 1/2, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 3 (16-QAM, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs3-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs4",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [4]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -64, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 16-QAM 3/4, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 4 (16-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs4-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs5",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [5]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -60, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 2/3, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 5 (64-QAM, R = 2/3)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs5-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs6",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [6]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -59, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 3/4, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 6 (64-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs6-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs7",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [7]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -58, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 5/6, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 7 (64-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs7-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs8",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [8]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -53, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 256-QAM 3/4, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs8-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs9",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [9]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -51, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 256-QAM 5/6, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs9-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs10",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [10]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -48, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 1024-QAM 3/4, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 10 (1024-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs10-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 10（1024-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs11",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [11]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -46, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 1024-QAM 5/6, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 11 (1024-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs11-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 11（1024-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs12",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [12]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -43, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 4096-QAM 3/4, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 12 (4096-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs12-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 12（4096-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs13",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [13]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -40, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 4096-QAM 5/6, column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 13 (4096-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs13-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 13（4096-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs14",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [14]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -78, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK-DCM 1/2 (EHT-MCS 14), column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.5", "locator": "EHT DUP: EHT SU only, rate-1/2 LDPC, 6 GHz, 80 / 160 / 320 MHz without puncturing, NSS 1", "pdf_pages": [723], "printed_pages": ["722"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs14-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 14（BPSK-DCM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）；EHT DUP 只限 6 GHz、NSS 1（見 invalid_combinations）。"
+ },
+ {
+  "id": "11be.sens.bw80.mcs15",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [80], "puncturing": false, "mcs": [15]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -76, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK-DCM 1/2 (EHT-MCS 15), column 80 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 15 (BPSK-DCM, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw80.mcs15-1",
+  "summary": "EHT MU PPDU 80 MHz、EHT-MCS 15（BPSK-DCM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs0",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [0]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK 1/2, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 0 (BPSK, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs0-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs1",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [1]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row QPSK 1/2, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 1 (QPSK, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs1-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs2",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [2]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -68, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row QPSK 3/4, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 2 (QPSK, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs2-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs3",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [3]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -65, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 16-QAM 1/2, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 3 (16-QAM, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs3-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs4",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [4]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -61, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 16-QAM 3/4, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 4 (16-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs4-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs5",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [5]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -57, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 2/3, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 5 (64-QAM, R = 2/3)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs5-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs6",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [6]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -56, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 3/4, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 6 (64-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs6-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs7",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [7]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -55, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 5/6, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 7 (64-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs7-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs8",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [8]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -50, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 256-QAM 3/4, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs8-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs9",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [9]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -48, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 256-QAM 5/6, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs9-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs10",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [10]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -45, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 1024-QAM 3/4, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 10 (1024-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs10-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 10（1024-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs11",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [11]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -43, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 1024-QAM 5/6, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 11 (1024-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs11-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 11（1024-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs12",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [12]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -40, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 4096-QAM 3/4, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 12 (4096-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs12-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 12（4096-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs13",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [13]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -37, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 4096-QAM 5/6, column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 13 (4096-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs13-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 13（4096-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs14",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [14]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -75, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK-DCM 1/2 (EHT-MCS 14), column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.5", "locator": "EHT DUP: EHT SU only, rate-1/2 LDPC, 6 GHz, 80 / 160 / 320 MHz without puncturing, NSS 1", "pdf_pages": [723], "printed_pages": ["722"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs14-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 14（BPSK-DCM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）；EHT DUP 只限 6 GHz、NSS 1（見 invalid_combinations）。"
+ },
+ {
+  "id": "11be.sens.bw160.mcs15",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [160], "puncturing": false, "mcs": [15]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK-DCM 1/2 (EHT-MCS 15), column 160 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 15 (BPSK-DCM, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw160.mcs15-1",
+  "summary": "EHT MU PPDU 160 MHz、EHT-MCS 15（BPSK-DCM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs0",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [0]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK 1/2, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 0 (BPSK, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs0-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs1",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [1]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -67, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row QPSK 1/2, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 1 (QPSK, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs1-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs2",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [2]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -65, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row QPSK 3/4, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 2 (QPSK, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs2-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs3",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [3]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -62, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 16-QAM 1/2, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 3 (16-QAM, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs3-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs4",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [4]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -58, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 16-QAM 3/4, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 4 (16-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs4-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs5",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [5]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -54, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 2/3, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 5 (64-QAM, R = 2/3)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs5-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs6",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [6]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -53, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 3/4, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 6 (64-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs6-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs7",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [7]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -52, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 64-QAM 5/6, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 7 (64-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs7-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs8",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [8]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -47, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 256-QAM 3/4, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs8-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs9",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [9]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -45, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 256-QAM 5/6, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs9-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs10",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [10]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -42, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 1024-QAM 3/4, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 10 (1024-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs10-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 10（1024-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs11",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [11]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -40, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 1024-QAM 5/6, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 11 (1024-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs11-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 11（1024-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs12",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [12]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -37, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 4096-QAM 3/4, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 12 (4096-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs12-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 12（4096-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs13",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [13]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -34, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row 4096-QAM 5/6, column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 13 (4096-QAM, R = 5/6)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs13-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 13（4096-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs14",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [14]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -72, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK-DCM 1/2 (EHT-MCS 14), column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.5", "locator": "EHT DUP: EHT SU only, rate-1/2 LDPC, 6 GHz, 80 / 160 / 320 MHz without puncturing, NSS 1", "pdf_pages": [723], "printed_pages": ["722"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs14-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 14（BPSK-DCM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）；EHT DUP 只限 6 GHz、NSS 1（見 invalid_combinations）。"
+ },
+ {
+  "id": "11be.sens.bw320.mcs15",
+  "standard": "11be",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["EHT_MU"], "bandwidth_mhz": [320], "puncturing": false, "mcs": [15]},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "LDPC", "gi_us": 0.8, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "table": "36-67", "locator": "row BPSK-DCM 1/2 (EHT-MCS 15), column 320 MHz PPDU", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2", "locator": "paragraph before Table 36-67: PER < 10 %; PSDU 2048 octets for EHT-MCS 14 / 15, 4096 octets otherwise", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "condition list: 0.8 µs GI; BCC when 20 MHz and EHT-MCS < 10 or = 15, otherwise LDPC; EHT MU PPDU without puncturing, PPDU Type And Compression Mode 1", "pdf_pages": [873], "printed_pages": ["872"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.1", "locator": "input level at the antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [872], "printed_pages": ["871"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 15 (BPSK-DCM, R = 1/2)", "pdf_pages": [893], "printed_pages": ["892"]}
+  ],
+  "verification_id": "v-11be.sens.bw320.mcs15-1",
+  "summary": "EHT MU PPDU 320 MHz、EHT-MCS 15（BPSK-DCM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、LDPC；PPDU 不打洞且PPDU Type And Compression Mode = 1（此前提無結構化欄位）。"
+ }
+]

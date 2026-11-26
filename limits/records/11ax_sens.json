@@ -1,0 +1,1602 @@
+[
+ {
+  "id": "11ax.sens.bw20.mcs0",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [0], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -82, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 0 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs0-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs0_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [0], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -82, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM N/A / with DCM BPSK, R 1/2, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 1 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs0_dcm-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 0（BPSK 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs1",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [1], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -79, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 0 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs1-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs1_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [1], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -82, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 1 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs1_dcm-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 1（QPSK 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs2",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [2], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -77, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 2, DCM N/A (QPSK, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs2-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs3",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [3], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -74, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 16-QAM, R 1/2, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 0 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs3-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs3_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [3], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -79, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 1 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs3_dcm-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 3（16-QAM 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs4",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [4], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 16-QAM, R 3/4, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 0 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs4-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs4_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [4], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -77, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 1 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs4_dcm-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 4（16-QAM 3/4，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs5",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [5], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -66, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 2/3, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 5, DCM N/A (64-QAM, R = 2/3)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs5-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs6",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [6], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -65, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 3/4, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 6, DCM N/A (64-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs6-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs7",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [7], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -64, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 5/6, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 7, DCM N/A (64-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs7-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs8",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [8], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -59, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 256-QAM, R 3/4, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 8, DCM N/A (256-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs8-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs9",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [9], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "BCC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -57, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 256-QAM, R 5/6, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 9, DCM N/A (256-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs9-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、BCC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs10",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [10], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -54, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 1024-QAM, R 3/4, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 10, DCM N/A (1024-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs10-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 10（1024-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw20.mcs11",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [20], "segments": "contiguous", "mcs": [11], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -52, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 1024-QAM, R 5/6, column 20 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 11, DCM N/A (1024-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw20.mcs11-1",
+  "summary": "HE SU PPDU 20 MHz、HE-MCS 11（1024-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs0",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [0], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -79, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 0 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs0-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs0_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [0], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -79, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM N/A / with DCM BPSK, R 1/2, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 1 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs0_dcm-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 0（BPSK 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs1",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [1], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -76, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 0 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs1-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs1_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [1], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -79, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 1 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs1_dcm-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 1（QPSK 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs2",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [2], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -74, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 2, DCM N/A (QPSK, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs2-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs3",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [3], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -71, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 16-QAM, R 1/2, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 0 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs3-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs3_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [3], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -76, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 1 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs3_dcm-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 3（16-QAM 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs4",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [4], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -67, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 16-QAM, R 3/4, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 0 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs4-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs4_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [4], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -74, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 1 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs4_dcm-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 4（16-QAM 3/4，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs5",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [5], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -63, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 2/3, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 5, DCM N/A (64-QAM, R = 2/3)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs5-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs6",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [6], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -62, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 3/4, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 6, DCM N/A (64-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs6-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs7",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [7], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -61, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 5/6, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 7, DCM N/A (64-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs7-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs8",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [8], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -56, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 256-QAM, R 3/4, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 8, DCM N/A (256-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs8-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs9",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [9], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -54, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 256-QAM, R 5/6, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 9, DCM N/A (256-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs9-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs10",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [10], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -51, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 1024-QAM, R 3/4, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 10, DCM N/A (1024-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs10-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 10（1024-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw40.mcs11",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [40], "segments": "contiguous", "mcs": [11], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -49, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 1024-QAM, R 5/6, column 40 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 11, DCM N/A (1024-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw40.mcs11-1",
+  "summary": "HE SU PPDU 40 MHz、HE-MCS 11（1024-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs0",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [0], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -76, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 0 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs0-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs0_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [0], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -76, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM N/A / with DCM BPSK, R 1/2, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 1 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs0_dcm-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 0（BPSK 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs1",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [1], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 0 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs1-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs1_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [1], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -76, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 1 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs1_dcm-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 1（QPSK 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs2",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [2], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -71, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 2, DCM N/A (QPSK, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs2-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs3",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [3], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -68, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 16-QAM, R 1/2, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 0 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs3-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs3_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [3], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 1 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs3_dcm-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 3（16-QAM 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs4",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [4], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -64, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 16-QAM, R 3/4, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 0 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs4-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs4_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [4], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -71, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 1 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs4_dcm-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 4（16-QAM 3/4，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs5",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [5], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -60, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 2/3, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 5, DCM N/A (64-QAM, R = 2/3)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs5-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs6",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [6], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -59, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 3/4, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 6, DCM N/A (64-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs6-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs7",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [7], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -58, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 5/6, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 7, DCM N/A (64-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs7-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs8",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [8], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -53, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 256-QAM, R 3/4, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 8, DCM N/A (256-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs8-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs9",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [9], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -51, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 256-QAM, R 5/6, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 9, DCM N/A (256-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs9-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs10",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [10], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -48, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 1024-QAM, R 3/4, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 10, DCM N/A (1024-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs10-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 10（1024-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80.mcs11",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [80], "segments": "contiguous", "mcs": [11], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -46, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 1024-QAM, R 5/6, column 80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 11, DCM N/A (1024-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80.mcs11-1",
+  "summary": "HE SU PPDU 80 MHz、HE-MCS 11（1024-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs0",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [0], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 0 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs0-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs0_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [0], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM N/A / with DCM BPSK, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 1 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs0_dcm-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 0（BPSK 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs1",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [1], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 0 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs1-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs1_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [1], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 1 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs1_dcm-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 1（QPSK 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs2",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [2], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -68, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 2, DCM N/A (QPSK, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs2-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs3",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [3], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -65, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 16-QAM, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 0 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs3-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs3_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [3], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 1 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs3_dcm-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 3（16-QAM 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs4",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [4], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -61, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 16-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 0 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs4-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs4_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [4], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -68, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 1 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs4_dcm-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 4（16-QAM 3/4，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs5",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [5], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -57, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 2/3, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 5, DCM N/A (64-QAM, R = 2/3)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs5-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs6",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [6], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -56, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 6, DCM N/A (64-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs6-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs7",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [7], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -55, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 5/6, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 7, DCM N/A (64-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs7-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs8",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [8], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -50, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 256-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 8, DCM N/A (256-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs8-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs9",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [9], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -48, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 256-QAM, R 5/6, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 9, DCM N/A (256-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs9-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs10",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [10], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -45, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 1024-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 10, DCM N/A (1024-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs10-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 10（1024-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw160.mcs11",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "bandwidth_mhz": [160], "segments": "contiguous", "mcs": [11], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -43, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 1024-QAM, R 5/6, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 11, DCM N/A (1024-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw160.mcs11-1",
+  "summary": "HE SU PPDU 160 MHz、HE-MCS 11（1024-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs0",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [0], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 0 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs0-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 0（BPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs0_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [0], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 2048, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM N/A / with DCM BPSK, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 1 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs0_dcm-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 0（BPSK 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；2048 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs1",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [1], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 0 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs1-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 1（QPSK 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs1_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [1], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -73, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 1 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs1_dcm-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 1（QPSK 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs2",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [2], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -68, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 2, DCM N/A (QPSK, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs2-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 2（QPSK 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs3",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [3], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -65, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 16-QAM, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 0 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs3-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 3（16-QAM 1/2）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs3_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [3], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -70, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 1 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs3_dcm-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 3（16-QAM 1/2，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs4",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [4], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -61, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 16-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 0 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs4-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 4（16-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs4_dcm",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [4], "dcm": true},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -68, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 1 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs4_dcm-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 4（16-QAM 3/4，DCM）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs5",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [5], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -57, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 2/3, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 5, DCM N/A (64-QAM, R = 2/3)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs5-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 5（64-QAM 2/3）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs6",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [6], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -56, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 6, DCM N/A (64-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs6-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 6（64-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs7",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [7], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -55, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 64-QAM, R 5/6, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 7, DCM N/A (64-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs7-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 7（64-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs8",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [8], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -50, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 256-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 8, DCM N/A (256-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs8-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 8（256-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs9",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [9], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -48, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 256-QAM, R 5/6, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 9, DCM N/A (256-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs9-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 9（256-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs10",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [10], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -45, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 1024-QAM, R 3/4, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 10, DCM N/A (1024-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs10-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 10（1024-QAM 3/4）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ },
+ {
+  "id": "11ax.sens.bw80p80.mcs11",
+  "standard": "11ax",
+  "metric": "min_sensitivity",
+  "applies_to": {"ppdu_format": ["HE_SU"], "segments": "80+80", "mcs": [11], "dcm": false},
+  "test_conditions": {"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}, "psdu_octets": 4096, "coding": "LDPC", "gi_us": 0.8, "stbc": false, "measured_at": "per_receive_antenna"},
+  "limit": {"id": "r1", "kind": "max", "value": -43, "unit": "dBm"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "table": "27-58", "locator": "row without DCM 1024-QAM, R 5/6, column 160 MHz or 80+80 MHz PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.2", "locator": "paragraph before Table 27-58: PER < 10 %; PSDU 2048 octets for BPSK with DCM, 4096 octets otherwise", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "condition list: no STBC, 0.8 µs GI, BCC when 20 MHz and HE-MCS < 10 otherwise LDPC, HE SU PPDU", "pdf_pages": [4333], "printed_pages": ["4332"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.22.1", "locator": "input level measured at the (as printed: transmit) antenna connector as average power per receive antenna; NSS = transmitter ports = receiver ports, one cable per port", "pdf_pages": [4332], "printed_pages": ["4331"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 11, DCM N/A (1024-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.sens.bw80p80.mcs11-1",
+  "summary": "HE SU PPDU 80+80 MHz、HE-MCS 11（1024-QAM 5/6）的最小輸入靈敏度：在此輸入位準（每接收天線平均功率）PER < 10 %；4096 octets、0.8 µs GI、LDPC、不用 STBC。"
+ }
+]

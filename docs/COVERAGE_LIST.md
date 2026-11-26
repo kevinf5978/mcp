@@ -85,6 +85,10 @@ AP 端在 27.3.15 / 36.3.16 沒有可量測限值。
 共同 `test_conditions`：PER < 10 %（嚴格小於）；PSDU 長度（VHT 4096；HE BPSK+DCM 2048、其他 4096；EHT MCS 14 / 15 2048、
 其他 4096）；GI 與 BCC / LDPC 條件依各 PHY 條文；輸入位準以每個接收天線的平均功率計。
 
+`applies_to` 結構：`ppdu_format` 依條文的測試 PPDU（VHT = `VHT`、HE = `HE_SU`、EHT = `EHT_MU`）；VHT / HE 的 20 / 40 / 80 / 160 MHz 記錄帶
+`segments: contiguous`，80+80 記錄只帶 `segments: "80+80"`（不寫頻寬）；EHT 記錄帶 `puncturing: false`（條文限不打洞），讓 EHT-MCS 14 的
+合法性規則與 20 / 40 MHz 的 N/A 記錄都能正確選到。VHT-MCS 表的 Not valid 規則限 `ppdu_format: VHT`（non-HT duplicate EVM 查詢沒有 VHT-MCS）。
+
 ## 6. MCS 對應與 `invalid_combinations`
 
 - 11ac：MCS 0–9（Table 21-29 起）；Not valid：20 MHz MCS 9 在 NSS 1/2/4/5/7/8、80 MHz MCS 6 在 NSS 3/7 與 MCS 9 在 NSS 6、
@@ -101,4 +105,4 @@ AP 端在 27.3.15 / 36.3.16 沒有可量測限值。
 ## 7. 未決
 
 - HE non-HT duplicate 遮罩的跨章引用調查；HE 打洞允許的頻寬核對。
-- `invalid_combinations` 的 VHT 部分（MCS 表 Not valid）隨 RX 批次核對加入；HE ER SU 的頻寬限制隨遮罩批次決定。
+- HE ER SU 的頻寬限制隨遮罩批次決定（VHT MCS 表 Not valid 已隨 RX 批次加入 `invalid_combinations`）。
