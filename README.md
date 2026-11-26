@@ -5,7 +5,7 @@ It plays the role SpecAssist plays for 3GPP: an AI agent (or you, from the comma
 imported standards, browse the clause list, read a clause or a table with its page numbers, and search.
 
 Status: Phase 2 (retrieval core and CLI). The MCP server and the limits-table export come later
-(see `docs/LIMITS_JSON_SCHEMA_0_1.md` for the limits contract draft).
+(see `docs/LIMITS_JSON_SCHEMA_0_2.md` for the limits contract draft).
 
 ## Licence and data handling
 

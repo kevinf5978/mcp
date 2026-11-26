@@ -1,4 +1,4 @@
-"""Spectral mask geometry of schema 0.1 (docs/LIMITS_JSON_SCHEMA_0_1.md section 5), in decimal arithmetic.
+"""Spectral mask geometry of schema 0.2 (docs/LIMITS_JSON_SCHEMA_0_2.md section 5), in decimal arithmetic.
 
 The functions take inputs already validated by evaluate.py (Decimal frequencies, merged punctured segments) and
 return dBr, relative to the signal's maximum spectral density. Frequencies are in MHz:

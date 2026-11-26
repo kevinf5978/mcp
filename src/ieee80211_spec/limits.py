@@ -1,4 +1,4 @@
-"""Validate and export the IEEE 802.11 limits dataset (schema 0.1, see docs/LIMITS_JSON_SCHEMA_0_1.md).
+"""Validate and export the IEEE 802.11 limits dataset (schema 0.2, see docs/LIMITS_JSON_SCHEMA_0_2.md).
 
 Source layout (in the repository, numbers and references only, no standard text):
 - ``limits/dataset.json``: file-level fields except ``records`` and ``release_status``.
@@ -30,12 +30,16 @@ from typing import Any
 
 from ieee80211_spec.store import SpecError
 
-SCHEMA_VERSION = "0.1"
+SCHEMA_VERSION = "0.2"
 STANDARDS = ("11ac", "11ax", "11be")
 REASONS = ("source_row_missing", "dependency_unavailable", "not_yet_verified", "source_ambiguous")
 ROLES = ("limit", "condition", "exception", "not_applicable_basis")
 BANDWIDTHS_MHZ = (20, 40, 80, 160, 320)
 PPDU_FORMATS = ("VHT", "NON_HT_DUP", "HE_SU", "HE_ER_SU", "HE_MU", "HE_TB", "EHT_MU", "EHT_TB", "NON_HT_TB_RESPONSE")
+NON_HT_RATES_MBPS = (6, 9, 12, 18, 24, 36, 48, 54)
+# Query ru_tones per standard: HE RUs (27.3.2.2); EHT RUs incl. 4x996 + MRUs (11be 36.3.2.1-36.3.2.2.3); VHT none
+RU_TONES = {"11ax": (26, 52, 106, 242, 484, 996, 1992),
+            "11be": (26, 52, 78, 106, 132, 242, 484, 726, 996, 1480, 1722, 1992, 2476, 2988, 3472, 3984)}
 POWER_INPUTS = ("p_max_mcs0_dbm", "p_max_mcs7_dbm", "tb_min_tx_power_threshold")
 RECORD_FIELDS = {"id", "standard", "metric", "applies_to", "test_conditions", "limit", "status", "reason", "evaluation",
                  "requirement_level", "interpretation", "source_refs", "verification_id", "summary"}
@@ -144,6 +148,7 @@ APPLIES_TO: dict[str, Check] = {
     "segment_peaks": _one_of("equal", "unequal"),
     "ppdu_format": _list_of(_one_of(*PPDU_FORMATS)),
     "mcs": _list_of(lambda item: _is_int(item) and 0 <= item <= 15),
+    "non_ht_rate_mbps": _list_of(_one_of(*NON_HT_RATES_MBPS)),
     "dcm": _is_bool,
     "nss": _list_of(lambda item: _is_int(item) and 1 <= item <= 16),
     "tx_power_case": _one_of("above_mcs7_max", "at_or_below_mcs7_max"),
@@ -202,7 +207,7 @@ def _check_object(problems: _Problems, where: str, name: str, value: Any, allowe
         return
     for key, item in value.items():
         if key not in allowed:
-            problems.add(where, f"{name}.{key} is not a schema 0.1 field")
+            problems.add(where, f"{name}.{key} is not a schema {SCHEMA_VERSION} field")
         elif not allowed[key](item):
             problems.add(where, f"{name}.{key} has an invalid value {item!r}")
 
@@ -584,11 +589,11 @@ def _check_record(problems: _Problems, record: Any, doc_ids: set[str]) -> None:
     if not isinstance(record_id, str) or not RECORD_ID.match(record_id):
         problems.add(where, "id must be lowercase text such as 11ax.evm.su_mu.mcs9")
     for key in sorted(set(record) - RECORD_FIELDS):
-        problems.add(where, f"{key} is not a schema 0.1 record field")
+        problems.add(where, f"{key} is not a schema {SCHEMA_VERSION} record field")
     if not _one_of(*STANDARDS)(record.get("standard")):
         problems.add(where, f"standard {record.get('standard')!r} is not one of {list(STANDARDS)}")
     if not (isinstance(record.get("metric"), str) and record["metric"] in METRIC_RULES):
-        problems.add(where, f"metric {record.get('metric')!r} is not a schema 0.1 metric")
+        problems.add(where, f"metric {record.get('metric')!r} is not a schema {SCHEMA_VERSION} metric")
     if not _is_text(record.get("summary")):
         problems.add(where, "summary is required")
     if "verification_id" in record and not _is_text(record["verification_id"]):
@@ -616,7 +621,7 @@ def _check_file_level(problems: _Problems, dataset: dict[str, Any]) -> set[str]:
     """Check the dataset's top-level fields and return the doc_ids listed in ``sources``."""
     allowed = {"schema_version", "dataset_version", "release_status", "sources", "invalid_combinations", "records"}
     for key in sorted(set(dataset) - allowed):
-        problems.add("dataset", f"{key} is not a schema 0.1 field")
+        problems.add("dataset", f"{key} is not a schema {SCHEMA_VERSION} field")
     if dataset.get("schema_version") != SCHEMA_VERSION:
         problems.add("dataset", f"schema_version must be {SCHEMA_VERSION!r}")
     if not _is_text(dataset.get("dataset_version")):
@@ -641,14 +646,22 @@ def _check_file_level(problems: _Problems, dataset: dict[str, Any]) -> set[str]:
 
 
 def _check_invalid_combinations(problems: _Problems, entries: Any, doc_ids: set[str], ids: set[str]) -> None:
-    """Check ``invalid_combinations`` entries; their ids join ``ids``."""
+    """Check ``invalid_combinations`` entries; their ids join ``ids``.
+
+    Args:
+        problems: Problem collector.
+        entries: The dataset's invalid_combinations value.
+        doc_ids: Designations listed in the dataset's ``sources``.
+        ids: Ids seen so far (entry ids are added).
+    """
     if not isinstance(entries, list):
         problems.add("dataset", "invalid_combinations must be a list")
         return
     for entry in entries:
-        if not _closed(entry, {"id", "standard", "applies_to", "source_refs"}) or not isinstance(entry["id"], str):
+        if not _closed(entry, {"id", "standard", "metrics", "applies_to", "source_refs"}) \
+                or not isinstance(entry["id"], str):
             problems.add("invalid_combinations",
-                         f"entries need exactly id, standard, applies_to, source_refs; got {entry!r}")
+                         f"entries need exactly id, standard, metrics, applies_to, source_refs; got {entry!r}")
             continue
         where = entry["id"]
         if not RECORD_ID.match(where) or where in ids:
@@ -656,12 +669,15 @@ def _check_invalid_combinations(problems: _Problems, entries: Any, doc_ids: set[
         ids.add(where)
         if not _one_of(*STANDARDS)(entry["standard"]):
             problems.add(where, "unknown standard")
+        metrics = entry["metrics"]
+        if not _list_of(_one_of(*METRIC_RULES))(metrics) or len(set(metrics)) != len(metrics):
+            problems.add(where, f"metrics must be a non-empty list of distinct metric names: {sorted(METRIC_RULES)}")
         _check_object(problems, where, "applies_to", entry["applies_to"], APPLIES_TO)
         _check_source_refs(problems, where, entry["source_refs"], doc_ids)
 
 
 def validate_dataset(dataset: Any) -> list[str]:
-    """Return every schema 0.1 structure and contract problem in an assembled dataset (empty list = valid).
+    """Return every schema 0.2 structure and contract problem in an assembled dataset (empty list = valid).
 
     Args:
         dataset: The parsed dataset JSON.

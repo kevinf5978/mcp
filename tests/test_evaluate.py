@@ -61,8 +61,8 @@ def test_plain_mask_anchor_points() -> None:
 
 def test_invalid_combinations_and_ambiguity() -> None:
     """A fully matching invalid combination wins; a partial one needs the missing field; two records are ambiguous."""
-    combo = {"id": "11ax.combo.dcm_nss3", "standard": "11ax", "applies_to": {"dcm": True, "nss": [3, 4]},
-             "source_refs": [verified_record()["source_refs"][0]]}
+    combo = {"id": "11ax.combo.dcm_nss3", "standard": "11ax", "metrics": ["evm"],
+             "applies_to": {"dcm": True, "nss": [3, 4]}, "source_refs": [verified_record()["source_refs"][0]]}
     data = dataset(verified_record(), verified_record("11ax.evm.su_mu.mcs9b"), invalid_combinations=[combo])
     query: dict[str, Any] = {"standard": "11ax", "metric": "evm",
                              "conditions": {"ppdu_format": "HE_SU", "mcs": 9, "dcm": True}}
@@ -132,14 +132,89 @@ def run_one(record: dict[str, Any], conditions: dict[str, Any], evidence: list[A
 def test_invalid_combination_order_does_not_matter() -> None:
     """A full match wins over a partial one in either order."""
     ref = verified_record()["source_refs"][0]
-    partial = {"id": "a.needs_nss", "standard": "11be", "applies_to": {"mcs": [14], "nss": [2, 3]},
+    partial = {"id": "a.needs_nss", "standard": "11be", "metrics": ["evm"], "applies_to": {"mcs": [14], "nss": [2, 3]},
                "source_refs": [ref]}
-    full = {"id": "b.tb", "standard": "11be", "applies_to": {"mcs": [14], "ppdu_format": ["EHT_TB"]},
-            "source_refs": [ref]}
+    full = {"id": "b.tb", "standard": "11be", "metrics": ["evm"],
+            "applies_to": {"mcs": [14], "ppdu_format": ["EHT_TB"]}, "source_refs": [ref]}
     record = verified_record("x", standard="11be", applies_to={"mcs": [14]})
     for order in ([partial, full], [full, partial]):
         assert run_one(record, {"mcs": 14, "ppdu_format": "EHT_TB"}, [], invalid_combinations=order) == \
             "invalid_combination"
+
+
+def test_invalid_combinations_only_apply_to_their_metrics() -> None:
+    """Entries outside the query metric are ignored entirely; one entry can cover two metrics."""
+    ref = verified_record()["source_refs"][0]
+    dcm_nss = {"id": "c.dcm_nss", "standard": "11ax", "metrics": ["evm", "min_sensitivity"],
+               "applies_to": {"dcm": True, "nss": [3, 4]}, "source_refs": [ref]}
+    evm = verified_record("e", applies_to={"mcs": [1], "dcm": True})
+    sens = verified_record("s", metric="min_sensitivity", applies_to={"mcs": [1], "dcm": True},
+                           limit={"id": "r1", "kind": "max", "value": -82, "unit": "dBm"},
+                           test_conditions={"per_threshold": {"value": 10, "unit": "%", "operator": "lt"}})
+    tolerance = verified_record("t", metric="center_freq_tolerance", applies_to={"band_ghz": [5]},
+                                limit={"id": "r1", "kind": "abs_max", "value": 20, "unit": "ppm", "reference": 0},
+                                test_conditions={})
+    data = dataset(evm, sens, tolerance, invalid_combinations=[dcm_nss])
+    for metric in ("evm", "min_sensitivity"):
+        conditions: dict[str, Any] = {"mcs": 1, "dcm": True}
+        query = {"standard": "11ax", "metric": metric, "conditions": conditions}
+        assert evaluate(data, query, []).missing == ["nss"]
+        conditions["nss"] = 3
+        assert evaluate(data, query, []).result == "invalid_combination"
+    query = {"standard": "11ax", "metric": "center_freq_tolerance", "conditions": {"band_ghz": 5}}
+    assert evaluate(data, query, [{"settings": {}, "value": 3}]).result == "pass"
+    assert evaluate(data, {"standard": "11ax", "conditions": {"dcm": True}}, []).result == "no_record"
+
+
+def test_eht_mcs14_sensitivity_reaches_not_applicable(repo_dataset: dict[str, Any]) -> None:
+    """With the repository's invalid combinations, 20 MHz EHT-MCS 14 sensitivity still reaches its N/A record."""
+    applies = {"ppdu_format": ["EHT_MU"], "puncturing": False, "mcs": [14]}
+    basis = {"role": "not_applicable_basis", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.21.2",
+             "table": "36-67", "locator": "row EHT-MCS 14: N/A", "pdf_pages": [873], "printed_pages": ["872"]}
+    not_applicable = verified_record("na", standard="11be", metric="min_sensitivity",
+                                     applies_to=dict(applies, bandwidth_mhz=[20]), status="not_applicable",
+                                     limit=None, evaluation=None, requirement_level=None, source_refs=[basis])
+    at_80 = verified_record("s80", standard="11be", metric="min_sensitivity",
+                            applies_to=dict(applies, bandwidth_mhz=[80]),
+                            limit={"id": "r1", "kind": "max", "value": -78, "unit": "dBm"})
+    data = dict(repo_dataset, records=[not_applicable, at_80])
+    conditions: dict[str, Any] = {"ppdu_format": "EHT_MU", "puncturing": False, "mcs": 14, "bandwidth_mhz": 20}
+    query = {"standard": "11be", "metric": "min_sensitivity", "conditions": conditions}
+    assert evaluate(data, query, []).result == "not_applicable"
+    conditions["bandwidth_mhz"] = 80
+    assert evaluate(data, query, []).missing == ["band_ghz", "nss"]
+    conditions.update(band_ghz=5, nss=1)
+    assert evaluate(data, query, []).result == "invalid_combination"
+
+
+@pytest.mark.parametrize(("changes", "bad_field"), [
+    ({"ppdu_format": "HE_ER_SU", "nss": 1, "ru_tones": 3984}, "ru_tones"),
+    ({"ppdu_format": "HE_ER_SU", "nss": 1, "ru_tones": 0}, "ru_tones"),
+    ({"ppdu_format": "HE_ER_SU", "nss": 1, "ru_tones": 106.5}, "ru_tones"),
+    ({"ppdu_format": "HE_ER_SU", "nss": 1, "ru_tones": 242.5}, "ru_tones"),
+    ({"dcm": "no"}, "dcm"),
+    ({"mcs": 0.5}, "mcs"),
+    ({"bandwdith_mhz": 20}, "bandwdith_mhz"),
+])
+def test_invalid_query_values_are_refused(repo_dataset: dict[str, Any], changes: dict[str, Any],
+                                          bad_field: str) -> None:
+    """Unknown condition names and values outside a field's domain are refused before any matching."""
+    conditions = dict({"ppdu_format": "HE_SU", "mcs": 0, "dcm": False}, **changes)
+    result = evaluate(repo_dataset, {"standard": "11ax", "metric": "evm", "conditions": conditions},
+                      [{"settings": {"stbc": False}, "value": -40}])
+    assert result.result == "missing_condition", result.details
+    assert result.missing == [bad_field]
+
+
+def test_integral_floats_and_eht_ru_sizes_are_valid(repo_dataset: dict[str, Any]) -> None:
+    """5.0 / 9.0 count as 5 / 9; a 4x996-tone RU is a valid EHT size but not an HE one."""
+    he_query = {"standard": "11ax", "metric": "evm", "conditions": {"ppdu_format": "HE_SU", "mcs": 9.0, "dcm": False}}
+    assert evaluate(repo_dataset, he_query, [{"settings": {"stbc": False}, "value": -40}]).result == "pass"
+    eht_query = {"standard": "11be", "metric": "evm",
+                 "conditions": {"ppdu_format": "EHT_MU", "mcs": 0, "ru_tones": 3984}}
+    assert evaluate(repo_dataset, eht_query, [{"settings": {}, "value": -40}]).result == "pass"
+    tolerance = {"standard": "11ax", "metric": "center_freq_tolerance", "conditions": {"band_ghz": 5.0}}
+    assert evaluate(repo_dataset, tolerance, [{"settings": {}, "value": 3}]).result == "pass"
 
 
 def test_stricter_candidate_is_not_skipped() -> None:

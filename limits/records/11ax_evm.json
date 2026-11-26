@@ -1,5 +1,256 @@
 [
  {
+  "id": "11ax.evm.su_mu.mcs0",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [0], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -5, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 0 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs0-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 0（BPSK 1/2）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs0_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [0], "dcm": true},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -5, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM N/A / with DCM BPSK, R 1/2, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 1 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs0_dcm-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 0（BPSK 1/2，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs1",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [1], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -10, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 0 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs1-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 1（QPSK 1/2）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs1_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [1], "dcm": true},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -5, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 1 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs1_dcm-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 1（QPSK 1/2，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs2",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [2], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -13, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 2, DCM N/A (QPSK, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs2-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 2（QPSK 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs3",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [3], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -16, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 16-QAM, R 1/2, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 0 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs3-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 3（16-QAM 1/2）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs3_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [3], "dcm": true},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -10, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 1 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs3_dcm-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 3（16-QAM 1/2，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs4",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [4], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -19, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 16-QAM, R 3/4, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 0 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs4-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 4（16-QAM 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs4_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [4], "dcm": true},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -13, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 1 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs4_dcm-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 4（16-QAM 3/4，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs5",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [5], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -22, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 64-QAM, R 2/3, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 5, DCM N/A (64-QAM, R = 2/3)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs5-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 5（64-QAM 2/3）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs6",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [6], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -25, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 64-QAM, R 3/4, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 6, DCM N/A (64-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs6-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 6（64-QAM 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs7",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [7], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 64-QAM, R 5/6, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 7, DCM N/A (64-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs7-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 7（64-QAM 5/6）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs8",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [8], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -30, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 256-QAM, R 3/4, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 8, DCM N/A (256-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs8-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 8（256-QAM 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
+ },
+ {
   "id": "11ax.evm.su_mu.mcs9",
   "standard": "11ax",
   "metric": "evm",
@@ -10,16 +261,33 @@
   "evaluation": "automatic",
   "requirement_level": "shall",
   "source_refs": [
-   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56",
-    "locator": "row 256-QAM 5/6 (without DCM), column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
-   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3",
-    "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port",
-    "pdf_pages": [4326], "printed_pages": ["4325"]},
-   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62",
-    "locator": "row HE-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 256-QAM, R 5/6, column HE SU / HE ER SU / HE MU PPDU", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 9, DCM N/A (256-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
   ],
-  "verification_id": "v-11ax.evm.su_mu.mcs9-2",
-  "summary": "HE SU / ER SU / MU PPDU 的 HE-MCS 9（256-QAM 5/6）EVM 上限；與儀器 amplitude drift compensation 設定無關；測試時 NSS = NSTS（不用 STBC）、不用 beamforming steering matrix。"
+  "verification_id": "v-11ax.evm.su_mu.mcs9-4",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 9（256-QAM 5/6）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
+ },
+ {
+  "id": "11ax.evm.su_mu.mcs10",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [10], "dcm": false},
+  "test_conditions": {"stbc": false},
+  "limit": {"kind": "any_of", "options": [{"all_of": [{"id": "r1", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}, {"all_of": [{"id": "r2", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": true}}, {"id": "r3", "kind": "max", "value": -32, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}]},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 1024-QAM, R 3/4, column HE SU / HE ER SU / HE MU PPDU (–35/–32)", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph after Table 27-56: the two alternative 1024-QAM requirements", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 10, DCM N/A (1024-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.su_mu.mcs10-2",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 10（1024-QAM 3/4）的 補償關閉時 ≤ –35 dB，或補償開啟 ≤ –35 dB 且關閉 ≤ –32 dB，兩條路徑任一成立即可；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
  },
  {
   "id": "11ax.evm.su_mu.mcs11",
@@ -27,26 +295,670 @@
   "metric": "evm",
   "applies_to": {"ppdu_format": ["HE_SU", "HE_ER_SU", "HE_MU"], "mcs": [11], "dcm": false},
   "test_conditions": {"stbc": false},
-  "limit": {"kind": "any_of", "options": [
-   {"all_of": [{"id": "r1", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]},
-   {"all_of": [{"id": "r2", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": true}},
-               {"id": "r3", "kind": "max", "value": -32, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}
-  ]},
+  "limit": {"kind": "any_of", "options": [{"all_of": [{"id": "r1", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}, {"all_of": [{"id": "r2", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": true}}, {"id": "r3", "kind": "max", "value": -32, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}]},
   "status": "verified",
   "evaluation": "automatic",
   "requirement_level": "shall",
   "source_refs": [
-   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56",
-    "locator": "row 1024-QAM 5/6, column HE SU / HE ER SU / HE MU PPDU (–35/–32)", "pdf_pages": [4326], "printed_pages": ["4325"]},
-   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3",
-    "locator": "paragraph after Table 27-56: the two alternative 1024-QAM requirements", "pdf_pages": [4327], "printed_pages": ["4326"]},
-   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3",
-    "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port",
-    "pdf_pages": [4326], "printed_pages": ["4325"]},
-   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62",
-    "locator": "row HE-MCS 11 (1024-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 1024-QAM, R 5/6, column HE SU / HE ER SU / HE MU PPDU (–35/–32)", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph after Table 27-56: the two alternative 1024-QAM requirements", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 11, DCM N/A (1024-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
   ],
-  "verification_id": "v-11ax.evm.su_mu.mcs11-2",
-  "summary": "HE-MCS 11（1024-QAM 5/6）的 EVM：補償關閉時 ≤ –35 dB，或補償開啟 ≤ –35 dB 且關閉 ≤ –32 dB，兩條路徑任一成立即可；測試時不用 STBC、不用 beamforming steering matrix。"
+  "verification_id": "v-11ax.evm.su_mu.mcs11-4",
+  "summary": "HE SU / ER SU / MU PPDU，HE-MCS 11（1024-QAM 5/6）的 補償關閉時 ≤ –35 dB，或補償開啟 ≤ –35 dB 且關閉 ≤ –32 dB，兩條路徑任一成立即可；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs0",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [0], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -13, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 0 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs0-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 0（BPSK 1/2）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs0_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [0], "dcm": true, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -13, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM N/A / with DCM BPSK, R 1/2, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 1 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs0_dcm-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 0（BPSK 1/2，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs1",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [1], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -13, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 0 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs1-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 1（QPSK 1/2）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs1_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [1], "dcm": true, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -13, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 1 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs1_dcm-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 1（QPSK 1/2，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs2",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [2], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -13, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 2, DCM N/A (QPSK, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs2-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 2（QPSK 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs3",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [3], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -16, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 16-QAM, R 1/2, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 0 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs3-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 3（16-QAM 1/2）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs3_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [3], "dcm": true, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -13, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 1 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs3_dcm-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 3（16-QAM 1/2，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs4",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [4], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -19, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 16-QAM, R 3/4, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 0 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs4-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 4（16-QAM 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs4_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [4], "dcm": true, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -13, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 1 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs4_dcm-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 4（16-QAM 3/4，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs5",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [5], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -22, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 64-QAM, R 2/3, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 5, DCM N/A (64-QAM, R = 2/3)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs5-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 5（64-QAM 2/3）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs6",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [6], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -25, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 64-QAM, R 3/4, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 6, DCM N/A (64-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs6-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 6（64-QAM 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs7",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [7], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 64-QAM, R 5/6, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 7, DCM N/A (64-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs7-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 7（64-QAM 5/6）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs8",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [8], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -30, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 256-QAM, R 3/4, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 8, DCM N/A (256-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs8-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 8（256-QAM 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs9",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [9], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -32, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 256-QAM, R 5/6, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 9, DCM N/A (256-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs9-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 9（256-QAM 5/6）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs10",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [10], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"kind": "any_of", "options": [{"all_of": [{"id": "r1", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}, {"all_of": [{"id": "r2", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": true}}, {"id": "r3", "kind": "max", "value": -32, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}]},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 1024-QAM, R 3/4, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7 (–35/–32)", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph after Table 27-56: the two alternative 1024-QAM requirements", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 10, DCM N/A (1024-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs10-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 10（1024-QAM 3/4）的 補償關閉時 ≤ –35 dB，或補償開啟 ≤ –35 dB 且關閉 ≤ –32 dB，兩條路徑任一成立即可；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_above.mcs11",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [11], "dcm": false, "tx_power_case": "above_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"kind": "any_of", "options": [{"all_of": [{"id": "r1", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}, {"all_of": [{"id": "r2", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": true}}, {"id": "r3", "kind": "max", "value": -32, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}]},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 1024-QAM, R 5/6, column HE TB PPDU, transmit power above the maximum power of HE-MCS 7 (–35/–32)", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph after Table 27-56: the two alternative 1024-QAM requirements", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 11, DCM N/A (1024-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_above.mcs11-2",
+  "summary": "HE TB PPDU 發射功率高於 HE-MCS 7 最大功率時，HE-MCS 11（1024-QAM 5/6）的 補償關閉時 ≤ –35 dB，或補償開啟 ≤ –35 dB 且關閉 ≤ –32 dB，兩條路徑任一成立即可；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs0",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [0], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 0 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs0-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 0（BPSK 1/2）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs0_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [0], "dcm": true, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM N/A / with DCM BPSK, R 1/2, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 0, DCM 1 (BPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs0_dcm-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 0（BPSK 1/2，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs1",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [1], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 0 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs1-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 1（QPSK 1/2）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs1_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [1], "dcm": true, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM BPSK / with DCM QPSK, R 1/2, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 1, DCM 1 (QPSK, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs1_dcm-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 1（QPSK 1/2，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs2",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [2], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 2, DCM N/A (QPSK, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs2-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 2（QPSK 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs3",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [3], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 16-QAM, R 1/2, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 0 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs3-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 3（16-QAM 1/2）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs3_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [3], "dcm": true, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 1/2, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 3, DCM 1 (16-QAM, R = 1/2)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs3_dcm-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 3（16-QAM 1/2，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs4",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [4], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 16-QAM, R 3/4, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 0 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs4-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 4（16-QAM 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs4_dcm",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [4], "dcm": true, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM QPSK / with DCM 16-QAM, R 3/4, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.12.9", "locator": "DCM paragraph: not with MU-MIMO or STBC; NSS 1 or 2 only", "pdf_pages": [4281], "printed_pages": ["4280"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 4, DCM 1 (16-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs4_dcm-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 4（16-QAM 3/4，DCM）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得；DCM 不可配 MU-MIMO / STBC。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs5",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [5], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 64-QAM, R 2/3, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 5, DCM N/A (64-QAM, R = 2/3)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs5-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 5（64-QAM 2/3）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs6",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [6], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 64-QAM, R 3/4, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 6, DCM N/A (64-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs6-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 6（64-QAM 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs7",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [7], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 64-QAM, R 5/6, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 7, DCM N/A (64-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs7-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 7（64-QAM 5/6）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs8",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [8], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -30, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 256-QAM, R 3/4, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 8, DCM N/A (256-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs8-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 8（256-QAM 3/4）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs9",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [9], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -32, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 256-QAM, R 5/6, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 9, DCM N/A (256-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs9-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 9（256-QAM 5/6）的 EVM 上限，與儀器 amplitude drift compensation 設定無關；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs10",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [10], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"kind": "any_of", "options": [{"all_of": [{"id": "r1", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}, {"all_of": [{"id": "r2", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": true}}, {"id": "r3", "kind": "max", "value": -32, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}]},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 1024-QAM, R 3/4, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7 (–35/–32)", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph after Table 27-56: the two alternative 1024-QAM requirements", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 10, DCM N/A (1024-QAM, R = 3/4)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs10-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 10（1024-QAM 3/4）的 補償關閉時 ≤ –35 dB，或補償開啟 ≤ –35 dB 且關閉 ≤ –32 dB，兩條路徑任一成立即可；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
+ },
+ {
+  "id": "11ax.evm.tb_at_or_below.mcs11",
+  "standard": "11ax",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["HE_TB"], "mcs": [11], "dcm": false, "tx_power_case": "at_or_below_mcs7_max"},
+  "test_conditions": {"stbc": false},
+  "limit": {"kind": "any_of", "options": [{"all_of": [{"id": "r1", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}, {"all_of": [{"id": "r2", "kind": "max", "value": -35, "unit": "dB", "when": {"amplitude_drift_compensation": true}}, {"id": "r3", "kind": "max", "value": -32, "unit": "dB", "when": {"amplitude_drift_compensation": false}}]}]},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row without DCM 1024-QAM, R 5/6, column HE TB PPDU, transmit power at or below the maximum power of HE-MCS 7 (–35/–32)", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph after Table 27-56: the two alternative 1024-QAM requirements", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "locator": "paragraph before Table 27-56: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.4", "locator": "test method: occupied data subcarriers only, LO leakage at the tone-plan center and ±3 subcarriers excluded, 80+80 MHz segments may be tested separately", "pdf_pages": [4327], "printed_pages": ["4326"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "Table 27-56 NOTE: the maximum power of HE-MCS 7 is obtained with UL Target Receive Power 127 for the RU under EVM test", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "27.5.2", "table": "27-62", "locator": "row HE-MCS 11, DCM N/A (1024-QAM, R = 5/6)", "pdf_pages": [4362], "printed_pages": ["4361"]}
+  ],
+  "verification_id": "v-11ax.evm.tb_at_or_below.mcs11-2",
+  "summary": "HE TB PPDU 發射功率不高於 HE-MCS 7 最大功率時，HE-MCS 11（1024-QAM 5/6）的 補償關閉時 ≤ –35 dB，或補償開啟 ≤ –35 dB 且關閉 ≤ –32 dB，兩條路徑任一成立即可；測試時不用 STBC、不用 beamforming steering matrix，只用 occupied data subcarrier 並排除 LO leakage 中心 ±3 子載波，80+80 可兩段分開量；MCS 7 最大功率以受測 RU 的 UL Target Receive Power = 127 取得。"
  }
 ]

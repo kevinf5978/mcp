@@ -1,6 +1,6 @@
 """Hand-anchored tests of the stage-2 mask algorithms (masks.py) and their use through evaluate.py.
 
-Each expected value was computed by hand from docs/LIMITS_JSON_SCHEMA_0_1.md section 5 and the numbers of the
+Each expected value was computed by hand from docs/LIMITS_JSON_SCHEMA_0_2.md section 5 and the numbers of the
 original example figures (802.11-2024 Figure 27-62, 802.11be-2024 Figures 36-66 / 36-68 / 36-70); the comment next to
 each value shows the arithmetic. Levels are dBr unless the test says dBm/MHz.
 """

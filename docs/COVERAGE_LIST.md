@@ -1,12 +1,13 @@
-# 限值表覆蓋清單（2026-11-25，rev 4；配合 schema 0.1）
+# 限值表覆蓋清單（2026-11-26，rev 5；配合 schema 0.2）
 
 給實作匯出與核對的工程師。正式匯出（`release_status: "released"`）依這份清單逐項檢查：清單內每一項都要有記錄，且核對狀態是
-`verified` 或 `not_applicable`（見 `LIMITS_JSON_SCHEMA_0_1.md` 第 1 節）。定案後轉成機器可讀的清單檔
+`verified` 或 `not_applicable`（見 `LIMITS_JSON_SCHEMA_0_2.md` 第 1 節）。定案後轉成機器可讀的清單檔
 （每列：`id`、條件、來源、核對 / 發布 / 判定能力狀態），由匯出程式讀取；這份文件說明範圍、ID 規則與理由。
 
 依據版本（使用者 2026-11-25 裁決）：VHT / HE = IEEE Std 802.11-2024 第 21 / 27 章；EHT = IEEE Std 802.11be-2024 第 36 章。
 範圍裁決（同日）：頻譜遮罩含 80+80、preamble puncturing、non-HT duplicate；TB PPDU 要求全收；EHT-MCS 8 EVM 缺列等勘誤再發布。
 原文歧義的解讀（同日）：見契約第 10 節；下表的狀態已依裁定填寫。
+rev 5（2026-11-26）：VHT non-HT duplicate EVM 依第 17 章建記錄（使用者：WLAN spec 工具要給通用回答，章節範圍與 schema 不是不答的理由）；`invalid_combinations` 每項標 `metrics`（schema 0.2）；機器可讀清單為 `limits/coverage.json`。
 
 ## 0. 計數與 ID 規則
 
@@ -24,7 +25,7 @@
 | standard | 記錄（MCS × 欄位） | 筆數 | 狀態備註 |
 |---|---|---:|---|
 | 11ac | MCS 0–9（Table 21-24） | 10 | |
-| 11ac | non-HT duplicate（依 17.3.9.7.4，第 17 章不在依據範圍） | 1 | `missing_source` / `dependency_unavailable` |
+| 11ac | non-HT duplicate：每個 20 MHz 子通道依 17.3.9.7.4 Table 17-20，以 `non_ht_rate_mbps` 6–54 Mb/s 區分（Table 17-4） | 8 | |
 | 11ax | MCS 0–11 無 DCM、MCS 0/1/3/4 有 DCM，× SU/ER SU/MU、TB above、TB at_or_below（Table 27-56） | 16 × 3 = 48 | MCS 10/11 為 `any_of` + compensation 條件；DCM 與上一級 MCS 同列共用限值 |
 | 11be | MCS 0–13、14、15 × MU、TB above、TB at_or_below（Table 36-65） | 16 × 3 = 48 | MCS 8 三欄 `missing_source` / `source_row_missing`（等勘誤）；MCS 14 TB 兩欄 `not_applicable`（表中 N/A） |
 
@@ -88,11 +89,16 @@ AP 端在 27.3.15 / 36.3.16 沒有可量測限值。
 
 - 11ac：MCS 0–9（Table 21-29 起）；Not valid：20 MHz MCS 9 在 NSS 1/2/4/5/7/8、80 MHz MCS 6 在 NSS 3/7 與 MCS 9 在 NSS 6、
   160 MHz MCS 9 在 NSS 3。
-- 11ax：MCS 0–11（Table 27-62 起）；DCM 只在 MCS 0/1/3/4、NSS 1/2（只核對過 26-tone RU 表，其餘 RU 表待核對）。
-- 11be：MCS 0–13、15（Table 36-71）；MCS 14 = EHT DUP（選配、6 GHz、80 / 160 / 320 MHz、SU、NSS 1）；MCS 14 / 15 只能 NSS 1。
+- 11ax：MCS 0–11（Table 27-62 起）；DCM 只在 MCS 0/1/3/4、NSS 1/2（27.3.12.9 通則，不必逐張 RU 表）；HE ER SU 只有
+  <MCS 0–2, NSS 1>，106-tone RU 只有 <MCS 0, NSS 1>（27.3.7）。
+- 11be：MCS 0–13、15（Table 36-71）；MCS 14 = EHT DUP（選配、6 GHz、80 / 160 / 320 MHz、不打洞、SU、LDPC、NSS 1；36.3.5）；
+  MCS 15 只能 NSS 1、非 MU-MIMO（36.1.1）。
+- 每項 `invalid_combinations` 只列判定會受影響的 metric（目前 MCS / NSS / DCM 類是 `evm` + `min_sensitivity`）；表格已標 N/A 的
+  組合（EHT-MCS 14 的 TB EVM、20 / 40 MHz 靈敏度）維持 `not_applicable` 記錄，不另加會命中的項目：EHT-MCS 14 的 EVM 與靈敏度
+  規則分開列，靈敏度規則只在 80 / 160 / 320 MHz。HE ER SU 只能用 106 / 242-tone RU（其他 RU 大小以三段 `ru_tones` 範圍排除）。SU / LDPC / MU-MIMO / STBC
+  等無法用 `applies_to` 表達的前提寫在記錄 `summary`。
 
 ## 7. 未決
 
 - HE non-HT duplicate 遮罩的跨章引用調查；HE 打洞允許的頻寬核對。
-- HE DCM 在其他 RU 大小的 MCS 表核對；`invalid_combinations` 的完整清單。
-- 清單檔的機器可讀格式（Phase 3 實作時與匯出程式一起定）。
+- `invalid_combinations` 的 VHT 部分（MCS 表 Not valid）隨 RX 批次核對加入；HE ER SU 的頻寬限制隨遮罩批次決定。

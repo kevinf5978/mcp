@@ -1,6 +1,6 @@
-"""Reference evaluation of a limits dataset (schema 0.1): legality, record selection and three-valued judgement.
+"""Reference evaluation of a limits dataset (schema 0.2): legality, record selection and three-valued judgement.
 
-This is the executable form of docs/LIMITS_JSON_SCHEMA_0_1.md sections 3-8, used to produce and check the
+This is the executable form of docs/LIMITS_JSON_SCHEMA_0_2.md sections 3-8, used to produce and check the
 validation samples. It reads only the dataset JSON; it does not talk to instruments. It covers max, abs_max, max_of,
 the min_sensitivity single-point rule, any_of / all_of with ``when``, and the four mask algorithms (masks.py).
 
@@ -33,9 +33,11 @@ from decimal import Decimal
 from typing import Any
 
 from ieee80211_spec import masks
-from ieee80211_spec.limits import BANDWIDTHS_MHZ
+from ieee80211_spec.limits import APPLIES_TO, BANDWIDTHS_MHZ, RU_TONES
 
 PASS, FAIL, UNKNOWN = "pass", "fail", "unknown"
+# applies_to fields that hold a list in records; a query gives one element of it
+LIST_CONDITIONS = frozenset({"band_ghz", "bandwidth_mhz", "ppdu_format", "mcs", "nss", "non_ht_rate_mbps"})
 
 
 @dataclass
@@ -108,21 +110,60 @@ def _match(applies_to: dict[str, Any], conditions: dict[str, Any]) -> tuple[bool
     return True, missing
 
 
-def _check_legality(dataset: dict[str, Any], standard: Any, conditions: dict[str, Any]) -> Evaluation | None:
-    """Compare the query with every invalid combination of its standard.
+def _invalid_condition(standard: Any, conditions: dict[str, Any]) -> tuple[str, str] | None:
+    """Find the first query condition that is unknown or outside its allowed values.
+
+    Numbers compare as values (5.0 is 5), as everywhere else in the evaluation. ru_tones must be an RU / MRU size of
+    the query's standard (limits.RU_TONES), so open-ended or fractional sizes cannot slip past invalid combinations.
 
     Args:
-        dataset: The dataset.
         standard: The query's standard.
         conditions: The query's conditions.
 
     Returns:
-        invalid_combination when any entry matches fully (whatever the order), missing_condition when entries could
-        match but need conditions the query does not give, or None when the combination is legal.
+        (field, reason) for the first bad condition, or None when all are valid.
     """
+    for name, value in conditions.items():
+        if name not in APPLIES_TO:
+            return name, f"{name} is not a query condition; use the applies_to field names"
+        if isinstance(value, float) and math.isfinite(value) and value.is_integer():
+            value = int(value)
+        if name == "ru_tones":
+            valid = isinstance(value, int) and not isinstance(value, bool) and value in RU_TONES.get(standard, ())
+        elif name in LIST_CONDITIONS:
+            valid = APPLIES_TO[name]([value])
+        else:
+            valid = APPLIES_TO[name](value)
+        if not valid:
+            return name, f"{name} value {conditions[name]!r} is not allowed for {standard}"
+    return None
+
+
+def _check_legality(dataset: dict[str, Any], standard: Any, metric: Any,
+                    conditions: dict[str, Any]) -> Evaluation | None:
+    """Check the query's condition values, then compare it with the invalid combinations that list its metric.
+
+    Entries whose ``metrics`` do not include the query metric are ignored entirely (they neither make the query
+    invalid nor ask for conditions); a missing or unknown metric therefore checks no entry.
+
+    Args:
+        dataset: The dataset.
+        standard: The query's standard.
+        metric: The query's metric.
+        conditions: The query's conditions.
+
+    Returns:
+        missing_condition naming the field when a condition is unknown or outside its values (see
+        _invalid_condition); invalid_combination when any entry matches fully (whatever the order);
+        missing_condition when entries could match but need conditions the query does not give; or None when the
+        combination is legal.
+    """
+    bad = _invalid_condition(standard, conditions)
+    if bad is not None:
+        return Evaluation("missing_condition", missing=[bad[0]], details=[bad[1]])
     full_combos, missing_fields = [], set()
     for entry in dataset.get("invalid_combinations", []):
-        if entry["standard"] != standard:
+        if entry["standard"] != standard or metric not in entry["metrics"]:
             continue
         possible, missing = _match(entry["applies_to"], conditions)
         if possible and not missing:
@@ -154,7 +195,7 @@ def select_record(dataset: dict[str, Any], query: dict[str, Any]) -> tuple[Evalu
     conditions = query.get("conditions", {})
     if not isinstance(conditions, dict):
         return Evaluation("missing_condition", details=["query conditions must be an object"]), None
-    legality = _check_legality(dataset, query.get("standard"), conditions)
+    legality = _check_legality(dataset, query.get("standard"), query.get("metric"), conditions)
     if legality is not None:
         return legality, None
     candidates = [record for record in dataset["records"]

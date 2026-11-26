@@ -60,7 +60,7 @@ def gap_record(record_id: str = "11ax.evm.su_mu.mcs8", **changes: Any) -> dict[s
 def dataset(*records: Any, **changes: Any) -> dict[str, Any]:
     """Return a dataset holding the records, with optional file-level changes."""
     data: dict[str, Any] = {
-        "schema_version": "0.1", "dataset_version": "2030-01-01.1", "release_status": "draft",
+        "schema_version": "0.2", "dataset_version": "2030-01-01.1", "release_status": "draft",
         "sources": [{"doc_id": DOC, "file_sha256": SHA, "pages": 20, "corrigenda": []},
                     {"doc_id": DOC2, "file_sha256": SHA2, "pages": 10, "corrigenda": []}],
         "invalid_combinations": [], "records": list(records),
@@ -96,8 +96,8 @@ def test_valid_records_have_no_problems() -> None:
         ({"standard": "11n"}, "standard"),
         ({"standard": []}, "standard"),
         ({"metric": "power"}, "metric"),
-        ({"extra": 1}, "extra is not a schema 0.1 record field"),
-        ({"applies_to": {"mcs": [9], "bandwidth": [20]}}, "applies_to.bandwidth is not a schema 0.1 field"),
+        ({"extra": 1}, "extra is not a schema 0.2 record field"),
+        ({"applies_to": {"mcs": [9], "bandwidth": [20]}}, "applies_to.bandwidth is not a schema 0.2 field"),
         ({"applies_to": {"mcs": [16]}}, "applies_to.mcs has an invalid value"),
         ({"evaluation": None}, "verified record needs evaluation"),
         ({"requirement_level": "may"}, "requirement_level"),
@@ -263,18 +263,37 @@ def test_contract_rules(record: Any, message: str) -> None:
 
 def test_file_level_and_invalid_combinations() -> None:
     """File-level fields, sources and invalid_combinations are checked; ids are unique across both."""
-    combo = {"id": "11ax.combo.dcm_nss3", "standard": "11ax", "applies_to": {"dcm": True, "nss": [3, 4]},
-             "source_refs": [dict(REF)]}
+    combo = {"id": "11ax.combo.dcm_nss3", "standard": "11ax", "metrics": ["evm", "min_sensitivity"],
+             "applies_to": {"dcm": True, "nss": [3, 4]}, "source_refs": [dict(REF)]}
     assert not problems_for(verified_record(), invalid_combinations=[combo])
     problems = problems_for(
         verified_record("11ax.combo.dcm_nss3"), verified_record("11ax.combo.dcm_nss3"), None,
-        invalid_combinations=[combo, {"id": "x"}], schema_version="0.2", release_status="final", extra=True,
+        invalid_combinations=[combo, {"id": "x"}], schema_version="0.1", release_status="final", extra=True,
         sources=[{"doc_id": DOC, "file_sha256": "short", "pages": 1, "corrigenda": []},
                  {"doc_id": DOC2, "file_sha256": SHA2, "pages": 1, "corrigenda": []},
                  {"doc_id": DOC2, "file_sha256": SHA2, "pages": 1, "corrigenda": []}])
     for message in ("schema_version", "release_status", "invalid source entry", "duplicate doc_id", "extra is not",
                     "duplicate id", "entries need exactly", "a record must be an object"):
         assert has(problems, message), (message, problems)
+
+
+@pytest.mark.parametrize("metrics", [None, [], ["evm", "evm"], ["mask"], "evm", [1]])
+def test_invalid_combination_metrics_are_checked(metrics: Any) -> None:
+    """metrics is required: a non-empty list of distinct schema metric names (no wildcard, no default)."""
+    combo: dict[str, Any] = {"id": "11ax.combo.x", "standard": "11ax", "applies_to": {"dcm": True, "nss": [3]},
+                             "source_refs": [dict(REF)]}
+    if metrics is not None:
+        combo["metrics"] = metrics
+    problems = problems_for(verified_record(), invalid_combinations=[combo])
+    expected = "entries need exactly" if metrics is None else "metrics must be a non-empty list"
+    assert has(problems, expected), problems
+
+
+@pytest.mark.parametrize(("rates", "valid"), [([6, 54], True), ([5], False), ([6.0], False), ([], False)])
+def test_non_ht_rate_values(rates: Any, valid: bool) -> None:
+    """non_ht_rate_mbps only takes the 20 MHz OFDM data rates as integers."""
+    problems = problems_for(verified_record(applies_to={"ppdu_format": ["NON_HT_DUP"], "non_ht_rate_mbps": rates}))
+    assert (not problems) is valid, problems
 
 
 def write_verification(folder: Path, record: dict[str, Any], **changes: Any) -> None:

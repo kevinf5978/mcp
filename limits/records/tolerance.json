@@ -1,0 +1,214 @@
+[
+ {
+  "id": "11ac.center_freq_tolerance.5g",
+  "standard": "11ac",
+  "metric": "center_freq_tolerance",
+  "applies_to": {"band_ghz": [5]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 20, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.3", "locator": "sentence giving the tolerance per band (5 GHz: ±20 ppm); same reference oscillator for all antennas", "pdf_pages": [3642], "printed_pages": ["3641"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]}
+  ],
+  "verification_id": "v-11ac.center_freq_tolerance.5g-1",
+  "summary": "VHT PHY 在 5 GHz 的發射中心頻率容差 ±20 ppm（量測值是相對頻道中心頻率的有號 ppm 誤差）；VHT PHY 只在 5 GHz 頻段。"
+ },
+ {
+  "id": "11ac.symbol_clock_tolerance.5g",
+  "standard": "11ac",
+  "metric": "symbol_clock_tolerance",
+  "applies_to": {"band_ghz": [5]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 20, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.3", "locator": "sentence giving the tolerance per band (5 GHz: ±20 ppm); same reference oscillator for all antennas", "pdf_pages": [3642], "printed_pages": ["3641"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.1.1", "locator": "first paragraph: the VHT PHY operates in the 5 GHz band", "pdf_pages": [3551], "printed_pages": ["3550"]}
+  ],
+  "verification_id": "v-11ac.symbol_clock_tolerance.5g-1",
+  "summary": "VHT PHY 在 5 GHz 的symbol clock 頻率容差 ±20 ppm（量測值是相對該 PHY 的標稱 symbol clock的有號 ppm 誤差）；VHT PHY 只在 5 GHz 頻段。"
+ },
+ {
+  "id": "11ax.center_freq_tolerance.2g4",
+  "standard": "11ax",
+  "metric": "center_freq_tolerance",
+  "applies_to": {"band_ghz": [2.4]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 25, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.3", "locator": "sentence giving the tolerance per band (2.4 GHz: ±25 ppm); same reference oscillator for all antennas", "pdf_pages": [4325], "printed_pages": ["4324"]}
+  ],
+  "verification_id": "v-11ax.center_freq_tolerance.2g4-1",
+  "summary": "HE PHY 在 2.4 GHz 的發射中心頻率容差 ±25 ppm（量測值是相對頻道中心頻率的有號 ppm 誤差）；HE TB PPDU 另有 27.3.15 的追加要求（殘差 CFO 等，另建記錄）。"
+ },
+ {
+  "id": "11ax.center_freq_tolerance.5g",
+  "standard": "11ax",
+  "metric": "center_freq_tolerance",
+  "applies_to": {"band_ghz": [5]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 20, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.3", "locator": "sentence giving the tolerance per band (5 GHz: ±20 ppm); same reference oscillator for all antennas", "pdf_pages": [4325], "printed_pages": ["4324"]}
+  ],
+  "verification_id": "v-11ax.center_freq_tolerance.5g-1",
+  "summary": "HE PHY 在 5 GHz 的發射中心頻率容差 ±20 ppm（量測值是相對頻道中心頻率的有號 ppm 誤差）；HE TB PPDU 另有 27.3.15 的追加要求（殘差 CFO 等，另建記錄）。"
+ },
+ {
+  "id": "11ax.center_freq_tolerance.6g",
+  "standard": "11ax",
+  "metric": "center_freq_tolerance",
+  "applies_to": {"band_ghz": [6]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 20, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.3", "locator": "sentence giving the tolerance per band (6 GHz: ±20 ppm); same reference oscillator for all antennas", "pdf_pages": [4325], "printed_pages": ["4324"]}
+  ],
+  "verification_id": "v-11ax.center_freq_tolerance.6g-1",
+  "summary": "HE PHY 在 6 GHz 的發射中心頻率容差 ±20 ppm（量測值是相對頻道中心頻率的有號 ppm 誤差）；HE TB PPDU 另有 27.3.15 的追加要求（殘差 CFO 等，另建記錄）。"
+ },
+ {
+  "id": "11ax.symbol_clock_tolerance.2g4",
+  "standard": "11ax",
+  "metric": "symbol_clock_tolerance",
+  "applies_to": {"band_ghz": [2.4]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 25, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.3", "locator": "sentence giving the tolerance per band (2.4 GHz: ±25 ppm); same reference oscillator for all antennas", "pdf_pages": [4325], "printed_pages": ["4324"]}
+  ],
+  "verification_id": "v-11ax.symbol_clock_tolerance.2g4-1",
+  "summary": "HE PHY 在 2.4 GHz 的symbol clock 頻率容差 ±25 ppm（量測值是相對該 PHY 的標稱 symbol clock的有號 ppm 誤差）；HE TB PPDU 另有 27.3.15 的追加要求（殘差 CFO 等，另建記錄）。"
+ },
+ {
+  "id": "11ax.symbol_clock_tolerance.5g",
+  "standard": "11ax",
+  "metric": "symbol_clock_tolerance",
+  "applies_to": {"band_ghz": [5]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 20, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.3", "locator": "sentence giving the tolerance per band (5 GHz: ±20 ppm); same reference oscillator for all antennas", "pdf_pages": [4325], "printed_pages": ["4324"]}
+  ],
+  "verification_id": "v-11ax.symbol_clock_tolerance.5g-1",
+  "summary": "HE PHY 在 5 GHz 的symbol clock 頻率容差 ±20 ppm（量測值是相對該 PHY 的標稱 symbol clock的有號 ppm 誤差）；HE TB PPDU 另有 27.3.15 的追加要求（殘差 CFO 等，另建記錄）。"
+ },
+ {
+  "id": "11ax.symbol_clock_tolerance.6g",
+  "standard": "11ax",
+  "metric": "symbol_clock_tolerance",
+  "applies_to": {"band_ghz": [6]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 20, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.3", "locator": "sentence giving the tolerance per band (6 GHz: ±20 ppm); same reference oscillator for all antennas", "pdf_pages": [4325], "printed_pages": ["4324"]}
+  ],
+  "verification_id": "v-11ax.symbol_clock_tolerance.6g-1",
+  "summary": "HE PHY 在 6 GHz 的symbol clock 頻率容差 ±20 ppm（量測值是相對該 PHY 的標稱 symbol clock的有號 ppm 誤差）；HE TB PPDU 另有 27.3.15 的追加要求（殘差 CFO 等，另建記錄）。"
+ },
+ {
+  "id": "11be.center_freq_tolerance.2g4",
+  "standard": "11be",
+  "metric": "center_freq_tolerance",
+  "applies_to": {"band_ghz": [2.4]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 25, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.3", "locator": "sentence giving the tolerance per band (2.4 GHz: ±25 ppm); same reference oscillator for all antennas", "pdf_pages": [864], "printed_pages": ["863"]}
+  ],
+  "verification_id": "v-11be.center_freq_tolerance.2g4-1",
+  "summary": "EHT PHY 在 2.4 GHz 的發射中心頻率容差 ±25 ppm（量測值是相對頻道中心頻率的有號 ppm 誤差）；EHT TB PPDU 另有 36.3.16 的追加要求（殘差 CFO 等，另建記錄）。"
+ },
+ {
+  "id": "11be.center_freq_tolerance.5g",
+  "standard": "11be",
+  "metric": "center_freq_tolerance",
+  "applies_to": {"band_ghz": [5]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 20, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.3", "locator": "sentence giving the tolerance per band (5 GHz: ±20 ppm); same reference oscillator for all antennas", "pdf_pages": [864], "printed_pages": ["863"]}
+  ],
+  "verification_id": "v-11be.center_freq_tolerance.5g-1",
+  "summary": "EHT PHY 在 5 GHz 的發射中心頻率容差 ±20 ppm（量測值是相對頻道中心頻率的有號 ppm 誤差）；EHT TB PPDU 另有 36.3.16 的追加要求（殘差 CFO 等，另建記錄）。"
+ },
+ {
+  "id": "11be.center_freq_tolerance.6g",
+  "standard": "11be",
+  "metric": "center_freq_tolerance",
+  "applies_to": {"band_ghz": [6]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 20, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.3", "locator": "sentence giving the tolerance per band (6 GHz: ±20 ppm); same reference oscillator for all antennas", "pdf_pages": [864], "printed_pages": ["863"]}
+  ],
+  "verification_id": "v-11be.center_freq_tolerance.6g-1",
+  "summary": "EHT PHY 在 6 GHz 的發射中心頻率容差 ±20 ppm（量測值是相對頻道中心頻率的有號 ppm 誤差）；EHT TB PPDU 另有 36.3.16 的追加要求（殘差 CFO 等，另建記錄）。"
+ },
+ {
+  "id": "11be.symbol_clock_tolerance.2g4",
+  "standard": "11be",
+  "metric": "symbol_clock_tolerance",
+  "applies_to": {"band_ghz": [2.4]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 25, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.3", "locator": "sentence giving the tolerance per band (2.4 GHz: ±25 ppm); same reference oscillator for all antennas", "pdf_pages": [864], "printed_pages": ["863"]}
+  ],
+  "verification_id": "v-11be.symbol_clock_tolerance.2g4-1",
+  "summary": "EHT PHY 在 2.4 GHz 的symbol clock 頻率容差 ±25 ppm（量測值是相對該 PHY 的標稱 symbol clock的有號 ppm 誤差）；EHT TB PPDU 另有 36.3.16 的追加要求（殘差 CFO 等，另建記錄）。"
+ },
+ {
+  "id": "11be.symbol_clock_tolerance.5g",
+  "standard": "11be",
+  "metric": "symbol_clock_tolerance",
+  "applies_to": {"band_ghz": [5]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 20, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.3", "locator": "sentence giving the tolerance per band (5 GHz: ±20 ppm); same reference oscillator for all antennas", "pdf_pages": [864], "printed_pages": ["863"]}
+  ],
+  "verification_id": "v-11be.symbol_clock_tolerance.5g-1",
+  "summary": "EHT PHY 在 5 GHz 的symbol clock 頻率容差 ±20 ppm（量測值是相對該 PHY 的標稱 symbol clock的有號 ppm 誤差）；EHT TB PPDU 另有 36.3.16 的追加要求（殘差 CFO 等，另建記錄）。"
+ },
+ {
+  "id": "11be.symbol_clock_tolerance.6g",
+  "standard": "11be",
+  "metric": "symbol_clock_tolerance",
+  "applies_to": {"band_ghz": [6]},
+  "limit": {"id": "r1", "kind": "abs_max", "value": 20, "unit": "ppm", "reference": 0},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.3", "locator": "sentence giving the tolerance per band (6 GHz: ±20 ppm); same reference oscillator for all antennas", "pdf_pages": [864], "printed_pages": ["863"]}
+  ],
+  "verification_id": "v-11be.symbol_clock_tolerance.6g-1",
+  "summary": "EHT PHY 在 6 GHz 的symbol clock 頻率容差 ±20 ppm（量測值是相對該 PHY 的標稱 symbol clock的有號 ppm 誤差）；EHT TB PPDU 另有 36.3.16 的追加要求（殘差 CFO 等，另建記錄）。"
+ }
+]

@@ -1,6 +1,6 @@
 # 限值資料的檔案格式與建表流程（2026-11-25）
 
-給維護 `limits/` 限值資料的工程師。資料格式本身見 `LIMITS_JSON_SCHEMA_0_1.md`，範圍見 `COVERAGE_LIST.md`；
+給維護 `limits/` 限值資料的工程師。資料格式本身見 `LIMITS_JSON_SCHEMA_0_2.md`，範圍見 `COVERAGE_LIST.md`；
 這份文件說明檔案放哪裡、核對紀錄怎麼寫、用哪些指令檢查與匯出。程式在 `src/ieee80211_spec/limits.py`。
 
 ## 1. 檔案位置

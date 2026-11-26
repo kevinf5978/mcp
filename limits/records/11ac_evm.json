@@ -1,0 +1,336 @@
+[
+ {
+  "id": "11ac.evm.vht.mcs0",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["VHT"], "mcs": [0]},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -5, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "table": "21-24", "locator": "row BPSK 1/2", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "paragraph before Table 21-24: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port; 20 / 40 / 80 / 160 MHz contiguous and 80+80 MHz", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 80+80 MHz segment may be tested on its own subcarriers while both are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 0 (BPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.evm.vht.mcs0-2",
+  "summary": "VHT PPDU 的 VHT-MCS 0（BPSK 1/2）EVM 上限；20 / 40 / 80 / 160 / 80+80 MHz 都適用（80+80 可兩段分開量，各段只用段內子載波）；測試時不用 STBC、不用 beamforming steering matrix。"
+ },
+ {
+  "id": "11ac.evm.vht.mcs1",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["VHT"], "mcs": [1]},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -10, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "table": "21-24", "locator": "row QPSK 1/2", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "paragraph before Table 21-24: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port; 20 / 40 / 80 / 160 MHz contiguous and 80+80 MHz", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 80+80 MHz segment may be tested on its own subcarriers while both are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 1 (QPSK, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.evm.vht.mcs1-2",
+  "summary": "VHT PPDU 的 VHT-MCS 1（QPSK 1/2）EVM 上限；20 / 40 / 80 / 160 / 80+80 MHz 都適用（80+80 可兩段分開量，各段只用段內子載波）；測試時不用 STBC、不用 beamforming steering matrix。"
+ },
+ {
+  "id": "11ac.evm.vht.mcs2",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["VHT"], "mcs": [2]},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -13, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "table": "21-24", "locator": "row QPSK 3/4", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "paragraph before Table 21-24: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port; 20 / 40 / 80 / 160 MHz contiguous and 80+80 MHz", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 80+80 MHz segment may be tested on its own subcarriers while both are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 2 (QPSK, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.evm.vht.mcs2-2",
+  "summary": "VHT PPDU 的 VHT-MCS 2（QPSK 3/4）EVM 上限；20 / 40 / 80 / 160 / 80+80 MHz 都適用（80+80 可兩段分開量，各段只用段內子載波）；測試時不用 STBC、不用 beamforming steering matrix。"
+ },
+ {
+  "id": "11ac.evm.vht.mcs3",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["VHT"], "mcs": [3]},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -16, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "table": "21-24", "locator": "row 16-QAM 1/2", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "paragraph before Table 21-24: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port; 20 / 40 / 80 / 160 MHz contiguous and 80+80 MHz", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 80+80 MHz segment may be tested on its own subcarriers while both are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 3 (16-QAM, R = 1/2)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.evm.vht.mcs3-2",
+  "summary": "VHT PPDU 的 VHT-MCS 3（16-QAM 1/2）EVM 上限；20 / 40 / 80 / 160 / 80+80 MHz 都適用（80+80 可兩段分開量，各段只用段內子載波）；測試時不用 STBC、不用 beamforming steering matrix。"
+ },
+ {
+  "id": "11ac.evm.vht.mcs4",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["VHT"], "mcs": [4]},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -19, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "table": "21-24", "locator": "row 16-QAM 3/4", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "paragraph before Table 21-24: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port; 20 / 40 / 80 / 160 MHz contiguous and 80+80 MHz", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 80+80 MHz segment may be tested on its own subcarriers while both are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 4 (16-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.evm.vht.mcs4-2",
+  "summary": "VHT PPDU 的 VHT-MCS 4（16-QAM 3/4）EVM 上限；20 / 40 / 80 / 160 / 80+80 MHz 都適用（80+80 可兩段分開量，各段只用段內子載波）；測試時不用 STBC、不用 beamforming steering matrix。"
+ },
+ {
+  "id": "11ac.evm.vht.mcs5",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["VHT"], "mcs": [5]},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -22, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "table": "21-24", "locator": "row 64-QAM 2/3", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "paragraph before Table 21-24: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port; 20 / 40 / 80 / 160 MHz contiguous and 80+80 MHz", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 80+80 MHz segment may be tested on its own subcarriers while both are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 5 (64-QAM, R = 2/3)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.evm.vht.mcs5-2",
+  "summary": "VHT PPDU 的 VHT-MCS 5（64-QAM 2/3）EVM 上限；20 / 40 / 80 / 160 / 80+80 MHz 都適用（80+80 可兩段分開量，各段只用段內子載波）；測試時不用 STBC、不用 beamforming steering matrix。"
+ },
+ {
+  "id": "11ac.evm.vht.mcs6",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["VHT"], "mcs": [6]},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -25, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "table": "21-24", "locator": "row 64-QAM 3/4", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "paragraph before Table 21-24: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port; 20 / 40 / 80 / 160 MHz contiguous and 80+80 MHz", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 80+80 MHz segment may be tested on its own subcarriers while both are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 6 (64-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.evm.vht.mcs6-2",
+  "summary": "VHT PPDU 的 VHT-MCS 6（64-QAM 3/4）EVM 上限；20 / 40 / 80 / 160 / 80+80 MHz 都適用（80+80 可兩段分開量，各段只用段內子載波）；測試時不用 STBC、不用 beamforming steering matrix。"
+ },
+ {
+  "id": "11ac.evm.vht.mcs7",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["VHT"], "mcs": [7]},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -27, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "table": "21-24", "locator": "row 64-QAM 5/6", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "paragraph before Table 21-24: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port; 20 / 40 / 80 / 160 MHz contiguous and 80+80 MHz", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 80+80 MHz segment may be tested on its own subcarriers while both are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 7 (64-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.evm.vht.mcs7-2",
+  "summary": "VHT PPDU 的 VHT-MCS 7（64-QAM 5/6）EVM 上限；20 / 40 / 80 / 160 / 80+80 MHz 都適用（80+80 可兩段分開量，各段只用段內子載波）；測試時不用 STBC、不用 beamforming steering matrix。"
+ },
+ {
+  "id": "11ac.evm.vht.mcs8",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["VHT"], "mcs": [8]},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -30, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "table": "21-24", "locator": "row 256-QAM 3/4", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "paragraph before Table 21-24: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port; 20 / 40 / 80 / 160 MHz contiguous and 80+80 MHz", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 80+80 MHz segment may be tested on its own subcarriers while both are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.evm.vht.mcs8-2",
+  "summary": "VHT PPDU 的 VHT-MCS 8（256-QAM 3/4）EVM 上限；20 / 40 / 80 / 160 / 80+80 MHz 都適用（80+80 可兩段分開量，各段只用段內子載波）；測試時不用 STBC、不用 beamforming steering matrix。"
+ },
+ {
+  "id": "11ac.evm.vht.mcs9",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["VHT"], "mcs": [9]},
+  "test_conditions": {"stbc": false},
+  "limit": {"id": "r1", "kind": "max", "value": -32, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "table": "21-24", "locator": "row 256-QAM 5/6", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "paragraph before Table 21-24: NSS = NSTS (no STBC), no beamforming steering matrix, one cable per port; 20 / 40 / 80 / 160 MHz contiguous and 80+80 MHz", "pdf_pages": [3643], "printed_pages": ["3642"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 80+80 MHz segment may be tested on its own subcarriers while both are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-45", "locator": "row VHT-MCS 9 (256-QAM, R = 5/6)", "pdf_pages": [3672], "printed_pages": ["3671"]}
+  ],
+  "verification_id": "v-11ac.evm.vht.mcs9-2",
+  "summary": "VHT PPDU 的 VHT-MCS 9（256-QAM 5/6）EVM 上限；20 / 40 / 80 / 160 / 80+80 MHz 都適用（80+80 可兩段分開量，各段只用段內子載波）；測試時不用 STBC、不用 beamforming steering matrix。"
+ },
+ {
+  "id": "11ac.evm.non_ht_dup.rate6",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["NON_HT_DUP"], "non_ht_rate_mbps": [6]},
+  "limit": {"id": "r1", "kind": "max", "value": -5, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.9.7.4", "table": "17-20", "locator": "row BPSK 1/2", "pdf_pages": [3374], "printed_pages": ["3373"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "sentence after Table 21-24: non-HT duplicate follows 17.3.9.7.4 for each 20 MHz subchannel", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 20 MHz subchannel of a non-HT duplicate transmission may be tested on its own while all are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.2.3", "table": "17-4", "locator": "row BPSK 1/2: 6 Mb/s at 20 MHz channel spacing", "pdf_pages": [3347], "printed_pages": ["3346"]}
+  ],
+  "verification_id": "v-11ac.evm.non_ht_dup.rate6-1",
+  "summary": "VHT STA 發 non-HT duplicate 時，每個 20 MHz 子通道依第 17 章判定：6 Mb/s（BPSK 1/2）的 EVM 上限；各子通道可在全部子通道同時發送時分開量測。"
+ },
+ {
+  "id": "11ac.evm.non_ht_dup.rate9",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["NON_HT_DUP"], "non_ht_rate_mbps": [9]},
+  "limit": {"id": "r1", "kind": "max", "value": -8, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.9.7.4", "table": "17-20", "locator": "row BPSK 3/4", "pdf_pages": [3374], "printed_pages": ["3373"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "sentence after Table 21-24: non-HT duplicate follows 17.3.9.7.4 for each 20 MHz subchannel", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 20 MHz subchannel of a non-HT duplicate transmission may be tested on its own while all are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.2.3", "table": "17-4", "locator": "row BPSK 3/4: 9 Mb/s at 20 MHz channel spacing", "pdf_pages": [3347], "printed_pages": ["3346"]}
+  ],
+  "verification_id": "v-11ac.evm.non_ht_dup.rate9-1",
+  "summary": "VHT STA 發 non-HT duplicate 時，每個 20 MHz 子通道依第 17 章判定：9 Mb/s（BPSK 3/4）的 EVM 上限；各子通道可在全部子通道同時發送時分開量測。"
+ },
+ {
+  "id": "11ac.evm.non_ht_dup.rate12",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["NON_HT_DUP"], "non_ht_rate_mbps": [12]},
+  "limit": {"id": "r1", "kind": "max", "value": -10, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.9.7.4", "table": "17-20", "locator": "row QPSK 1/2", "pdf_pages": [3374], "printed_pages": ["3373"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "sentence after Table 21-24: non-HT duplicate follows 17.3.9.7.4 for each 20 MHz subchannel", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 20 MHz subchannel of a non-HT duplicate transmission may be tested on its own while all are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.2.3", "table": "17-4", "locator": "row QPSK 1/2: 12 Mb/s at 20 MHz channel spacing", "pdf_pages": [3347], "printed_pages": ["3346"]}
+  ],
+  "verification_id": "v-11ac.evm.non_ht_dup.rate12-1",
+  "summary": "VHT STA 發 non-HT duplicate 時，每個 20 MHz 子通道依第 17 章判定：12 Mb/s（QPSK 1/2）的 EVM 上限；各子通道可在全部子通道同時發送時分開量測。"
+ },
+ {
+  "id": "11ac.evm.non_ht_dup.rate18",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["NON_HT_DUP"], "non_ht_rate_mbps": [18]},
+  "limit": {"id": "r1", "kind": "max", "value": -13, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.9.7.4", "table": "17-20", "locator": "row QPSK 3/4", "pdf_pages": [3374], "printed_pages": ["3373"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "sentence after Table 21-24: non-HT duplicate follows 17.3.9.7.4 for each 20 MHz subchannel", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 20 MHz subchannel of a non-HT duplicate transmission may be tested on its own while all are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.2.3", "table": "17-4", "locator": "row QPSK 3/4: 18 Mb/s at 20 MHz channel spacing", "pdf_pages": [3347], "printed_pages": ["3346"]}
+  ],
+  "verification_id": "v-11ac.evm.non_ht_dup.rate18-1",
+  "summary": "VHT STA 發 non-HT duplicate 時，每個 20 MHz 子通道依第 17 章判定：18 Mb/s（QPSK 3/4）的 EVM 上限；各子通道可在全部子通道同時發送時分開量測。"
+ },
+ {
+  "id": "11ac.evm.non_ht_dup.rate24",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["NON_HT_DUP"], "non_ht_rate_mbps": [24]},
+  "limit": {"id": "r1", "kind": "max", "value": -16, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.9.7.4", "table": "17-20", "locator": "row 16-QAM 1/2", "pdf_pages": [3374], "printed_pages": ["3373"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "sentence after Table 21-24: non-HT duplicate follows 17.3.9.7.4 for each 20 MHz subchannel", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 20 MHz subchannel of a non-HT duplicate transmission may be tested on its own while all are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.2.3", "table": "17-4", "locator": "row 16-QAM 1/2: 24 Mb/s at 20 MHz channel spacing", "pdf_pages": [3347], "printed_pages": ["3346"]}
+  ],
+  "verification_id": "v-11ac.evm.non_ht_dup.rate24-1",
+  "summary": "VHT STA 發 non-HT duplicate 時，每個 20 MHz 子通道依第 17 章判定：24 Mb/s（16-QAM 1/2）的 EVM 上限；各子通道可在全部子通道同時發送時分開量測。"
+ },
+ {
+  "id": "11ac.evm.non_ht_dup.rate36",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["NON_HT_DUP"], "non_ht_rate_mbps": [36]},
+  "limit": {"id": "r1", "kind": "max", "value": -19, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.9.7.4", "table": "17-20", "locator": "row 16-QAM 3/4", "pdf_pages": [3374], "printed_pages": ["3373"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "sentence after Table 21-24: non-HT duplicate follows 17.3.9.7.4 for each 20 MHz subchannel", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 20 MHz subchannel of a non-HT duplicate transmission may be tested on its own while all are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.2.3", "table": "17-4", "locator": "row 16-QAM 3/4: 36 Mb/s at 20 MHz channel spacing", "pdf_pages": [3347], "printed_pages": ["3346"]}
+  ],
+  "verification_id": "v-11ac.evm.non_ht_dup.rate36-1",
+  "summary": "VHT STA 發 non-HT duplicate 時，每個 20 MHz 子通道依第 17 章判定：36 Mb/s（16-QAM 3/4）的 EVM 上限；各子通道可在全部子通道同時發送時分開量測。"
+ },
+ {
+  "id": "11ac.evm.non_ht_dup.rate48",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["NON_HT_DUP"], "non_ht_rate_mbps": [48]},
+  "limit": {"id": "r1", "kind": "max", "value": -22, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.9.7.4", "table": "17-20", "locator": "row 64-QAM 2/3", "pdf_pages": [3374], "printed_pages": ["3373"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "sentence after Table 21-24: non-HT duplicate follows 17.3.9.7.4 for each 20 MHz subchannel", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 20 MHz subchannel of a non-HT duplicate transmission may be tested on its own while all are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.2.3", "table": "17-4", "locator": "row 64-QAM 2/3: 48 Mb/s at 20 MHz channel spacing", "pdf_pages": [3347], "printed_pages": ["3346"]}
+  ],
+  "verification_id": "v-11ac.evm.non_ht_dup.rate48-1",
+  "summary": "VHT STA 發 non-HT duplicate 時，每個 20 MHz 子通道依第 17 章判定：48 Mb/s（64-QAM 2/3）的 EVM 上限；各子通道可在全部子通道同時發送時分開量測。"
+ },
+ {
+  "id": "11ac.evm.non_ht_dup.rate54",
+  "standard": "11ac",
+  "metric": "evm",
+  "applies_to": {"ppdu_format": ["NON_HT_DUP"], "non_ht_rate_mbps": [54]},
+  "limit": {"id": "r1", "kind": "max", "value": -25, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "source_refs": [
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.9.7.4", "table": "17-20", "locator": "row 64-QAM 3/4", "pdf_pages": [3374], "printed_pages": ["3373"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.3", "locator": "sentence after Table 21-24: non-HT duplicate follows 17.3.9.7.4 for each 20 MHz subchannel", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.3.17.4.4", "locator": "test method: each 20 MHz subchannel of a non-HT duplicate transmission may be tested on its own while all are transmitted", "pdf_pages": [3644], "printed_pages": ["3643"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "17.3.2.3", "table": "17-4", "locator": "row 64-QAM 3/4: 54 Mb/s at 20 MHz channel spacing", "pdf_pages": [3347], "printed_pages": ["3346"]}
+  ],
+  "verification_id": "v-11ac.evm.non_ht_dup.rate54-1",
+  "summary": "VHT STA 發 non-HT duplicate 時，每個 20 MHz 子通道依第 17 章判定：54 Mb/s（64-QAM 3/4）的 EVM 上限；各子通道可在全部子通道同時發送時分開量測。"
+ }
+]

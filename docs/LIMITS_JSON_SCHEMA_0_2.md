@@ -1,7 +1,10 @@
-# IEEE 802.11 限值 JSON 契約：schema 0.1（2026-11-25 定案，rev 7）
+# IEEE 802.11 限值 JSON 契約：schema 0.2（2026-11-26，rev 8）
 
 給實作本工具（建表與匯出）與 qcom-cmp180-mcp 載入端的工程師。rev 2 / 4 / 5 / 6 依 Codex 第 5 / 7 / 10 / 11 輪審查修訂；rev 7 加入使用者對 HE 打洞邊界的裁定（Codex 第 22 輪提出）。
-這份文件定義 schema 0.1 的欄位型別與判定語意（Codex 第 12 輪確認可定版）；之後改格式要升 `schema_version`。
+rev 8 升 schema 0.2（使用者 2026-11-26 裁定，Codex 第 26 輪建議）：`invalid_combinations` 每項加必填 `metrics`，只對列出的 metric 比對
+（0.1 的規則不分 metric，查頻率容差也會被要求 MCS / NSS）；`applies_to` 加 `non_ht_rate_mbps`（VHT non-HT duplicate EVM 依第 17 章，
+使用者 2026-11-26：WLAN spec 工具要給通用回答，不因 schema 或第一版章節範圍不答）。
+這份文件定義 schema 0.2 的欄位型別與判定語意（schema 0.1 由 Codex 第 12 輪確認定版）；之後改格式要升 `schema_version`。
 實際數值與逐筆出處在 Phase 3 建表時填入，範例數值只示範結構。
 範圍與筆數見 `COVERAGE_LIST.md`。
 
@@ -28,8 +31,8 @@
 
 ```json
 {
-  "schema_version": "0.1",
-  "dataset_version": "2026-11-25.1",
+  "schema_version": "0.2",
+  "dataset_version": "2026-11-26.1",
   "release_status": "draft",
   "sources": [
     {"doc_id": "IEEE Std 802.11-2024", "file_sha256": "<sha256>", "pages": 5956, "corrigenda": []},
@@ -40,13 +43,24 @@
 }
 ```
 
-- 客戶載入端拒絕 `release_status: "draft"`，也拒絕不在支援清單上的 `schema_version`（0.x 期間只收 `"0.1"`）。
+- 客戶載入端拒絕 `release_status: "draft"`，也拒絕不在支援清單上的 `schema_version`（0.x 期間只收 `"0.2"`；0.1 不再支援，不做相容層）。
 - 重新下載會改變 `file_sha256`（浮水印日期）；雜湊不同要確認內容差異後才沿用核對狀態。`corrigenda` 空陣列 = 確認未納入勘誤。
 - `invalid_combinations`：標準 MCS 表標為不合法的組合，以及條文限制（例：EHT-MCS 14 / 15 只能 NSS 1、HE DCM 開啟時只能 NSS ≤ 2）。
-  每項 = `{"id", "standard", "applies_to", "source_refs"}`，`applies_to` 用第 3.1 節同一套欄位與比對規則（例：
-  `{"mcs": [0, 1, 3, 4], "dcm": true, "nss": [3, 4, 5, 6, 7, 8]}`）。載入端查詢前先比對：
-  - 查詢的已知欄位完全命中某一項 → 「組合不合法」，不是「缺記錄」。
-  - 某一項只差查詢沒提供的欄位就可能命中（例：查詢沒給 NSS）→ 「缺條件」，不得因為無法命中而繼續選記錄判定通過。
+  每項 = `{"id", "standard", "metrics", "applies_to", "source_refs"}`（欄位封閉）：
+  - `metrics`：必填、非空、不重複的第 4 節 metric 名稱陣列；沒有萬用值，也沒有省略時的預設。
+  - `applies_to` 用第 3.1 節同一套欄位與比對規則；一項只表達一種「全部命中才不合法」的組合（AND）。「頻寬、MCS、NSS 任一違反
+    即不合法」要拆成多項，不得寫進同一項。
+  - 例：`{"id": "11ax.invalid.dcm_nss", "standard": "11ax", "metrics": ["evm", "min_sensitivity"],
+    "applies_to": {"dcm": true, "nss": [3, 4, 5, 6, 7, 8]}, "source_refs": [...]}`。
+
+  載入端選記錄前先比對：只看 `standard` 相同、且查詢的 metric 在 `metrics` 內的項目（範圍外的項目既不回報不合法，也不貢獻缺少的
+  欄位；查詢缺 metric 或 metric 未知時不比對任何項目，沿用查無記錄的處理）。在這些項目內：
+  - 查詢的已知欄位完全命中某一項 → 「組合不合法」，不是「缺記錄」；完全命中優先於其他只差缺欄位的項目，與項目順序無關。
+  - 否則，某一項只差查詢沒提供的欄位就可能命中（例：查詢沒給 NSS）→ 「缺條件」（合併所有缺少的欄位），不得因為無法命中而
+    繼續選記錄判定通過。
+  - 某個 metric 判定 pass 只表示該 metric 的限值成立，不代表整個發射 / 接收配置合法（未列入 `metrics` 的限制不檢查）。
+  - 表格中標為 N/A 的組合（例：EHT-MCS 14 的 TB EVM、20 / 40 MHz 靈敏度）用 `not_applicable` 記錄表達，不再另加會命中同一組合的
+    不合法項目（否則會先回「組合不合法」）。
 
 ## 3. 每筆記錄
 
@@ -75,6 +89,7 @@
 | `segment_peaks` | `"equal"` / `"unequal"` | 80+80 兩段的最大頻譜密度是否相同；查詢必須提供，未知 → 缺條件，不得預設相同 |
 | `ppdu_format` | 陣列，元素 `VHT` / `NON_HT_DUP` / `HE_SU` / `HE_ER_SU` / `HE_MU` / `HE_TB` / `EHT_MU` / `EHT_TB` / `NON_HT_TB_RESPONSE` | |
 | `mcs` | 整數陣列 | 建表端依標準 MCS 表核對調變 / 碼率 / DCM 後直接列出 |
+| `non_ht_rate_mbps` | 陣列，元素 `6` / `9` / `12` / `18` / `24` / `36` / `48` / `54` | non-HT（第 17 章 20 MHz 通道間隔）資料速率；用於 non-HT duplicate 每個 20 MHz 子通道依第 17 章判定的記錄 |
 | `dcm` | boolean | |
 | `nss` | 整數陣列 | 只在原文限值依 NSS 不同時使用 |
 | `tx_power_case` | `"above_mcs7_max"` / `"at_or_below_mcs7_max"` | TB EVM 的兩欄；載入端需要「MCS 7 最大功率」的量測證據 |
@@ -261,7 +276,11 @@ symbol clock 誤差「依 CFO 相同 ppm 補償」是非數值要求，列在覆
 
 - 只讀 JSON；不需要 PDF、索引或本工具程式。拒絕 `draft`、不支援的 `schema_version`、未知的 `kind` / `algorithm` / 欄位 / 列舉值 / 單位、
   重複 `id`，以及違反第 1 節狀態必填 / 禁止規則的記錄（整份拒絕，不忽略）。
-- 查詢：先比對 `invalid_combinations`（命中 → 組合不合法）；再依第 3.1 節找記錄。查詢缺少候選記錄要求的欄位 → 「缺條件」，不得跳過
+- 查詢條件先驗值：`conditions` 只能用第 3.1 節的欄位名（陣列欄位查詢時給單一值），值必須在該欄位允許值內（數值以值比較，5.0 = 5）；
+  `ru_tones` 必須是該 standard 定義的 RU / MRU 大小（11ax：26 / 52 / 106 / 242 / 484 / 996 / 1992，27.3.2.2；11be 另加 MRU
+  78 / 132 / 726 / 1480 / 1722 / 2476 / 2988 / 3472 與 4×996 = 3984，36.3.2.1–36.3.2.2.3；11ac 沒有 RU）。不符 → 「缺條件」並指出
+  無效的欄位，不比對任何不合法組合或記錄（否則開放區間外的值會繞過不合法組合）。
+- 查詢：先比對 `invalid_combinations`（只看 `metrics` 含查詢 metric 的項目，規則見第 2 節；命中 → 組合不合法）；再依第 3.1 節找記錄。查詢缺少候選記錄要求的欄位 → 「缺條件」，不得跳過
   該候選而選到較寬鬆的記錄；零筆 → 「缺記錄」；多筆 → 錯誤（資料集問題）。
 - 判定依第 4–7 節；`missing_source` / `not_applicable` / `manual_required` / `unknown` / `should` 未符合，原樣回報，不當成通過。
 - 本案提供驗證樣本（Phase 3）：狀態組合與非法組合、HE 1024-QAM 證據重用、`max_of` 兩分支 / 恰等於 / 缺輸入 / 錯用發射功率、
@@ -308,5 +327,7 @@ symbol clock 誤差「依 CFO 相同 ppm 補償」是非數值要求，列在覆
 ## 11. 其他未決
 
 - HE non-HT duplicate 遮罩的跨章引用調查（目前 `missing_source` / `dependency_unavailable`）。
-- HE DCM 在 26-tone 以外 RU 大小的 MCS 表核對；`invalid_combinations` 的完整清單。
+- `invalid_combinations` 的完整清單（HE DCM 的 MCS / NSS 限制以 27.3.12.9 的通則為準，不必逐張 RU 表核對）。
+- 無法用 `applies_to` 表達的合法性前提（DCM 不可配 MU-MIMO / STBC、EHT DUP 只限 SU 且用 LDPC、EHT-MCS 15 不可 MU-MIMO）寫在相關記錄的
+  `summary`，載入端不自動檢查。
 - amplitude drift compensation 與 CMP180 設定的對應（TechAssist 查到 `...:COMPensation:TRACking:LEVel`，待查證；屬 qcom 專案）。
