@@ -3,12 +3,15 @@
 This is the only module that talks to pdfplumber. It removes the running header and footer
 (standard name, copyright, licence watermark) by position, keeps body lines in reading order,
 and returns table regions separately so that table text is not mixed into the clause body.
+Page footnotes (below the short separator rule at the page bottom) are flagged, and an amendment's
+change marks are kept as text: struck-through text becomes "[-old-]" and underlined text "[+new+]".
 """
 from __future__ import annotations
 
+import bisect
 import re
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +25,21 @@ FOOTER_ZONE = 0.94
 # drops the space between a number and its unit in these PDFs ("-53dBm/MHz").
 X_TOLERANCE = 1.5
 WATERMARK = re.compile(r"Authorized licensed use limited to", re.IGNORECASE)
+# Footnote text is 8 pt (its number a smaller superscript); body text is 10 pt and notes 9 pt.
+FOOTNOTE_MAX_SIZE = 8.5
+# The footnote separator is a short thin rule (about 36 pt) in the lower part of the page.
+SEPARATOR_WIDTH = (20.0, 80.0)
+THIN_RULE = 1.0
+# Where a thin rule crosses a character, as a fraction of the character's height from its top: a strikethrough
+# runs through the middle (about 0.53 in 802.11be-2024), an underline near the bottom (about 0.89).
+STRIKE_ZONE = (0.35, 0.7)
+UNDERLINE_ZONE = (0.75, 1.0)
+REVISION_MARKS = {"strike": ("[-", "-]"), "underline": ("[+", "+]")}
+# Change marks are black (gray 0, RGB 0 0 0 or CMYK 0 0 0 1); hyperlinks are underlined in blue, and figures use
+# white (CMYK 0 0 0 0) masking rules over their labels.
+BLACK = {(0,), (0, 0, 0), (0, 0, 0, 1)}
+# A rule over nothing but a dash is the dash glyph drawn as a line, not a deletion.
+DASHES = set("-–—−_")
 PRINTED_PAGE_PATTERNS = (
     re.compile(r"^(\d{1,5})$"),
     re.compile(r"^(\d{1,5})\s+Copyright"),
@@ -39,6 +57,11 @@ class TextLine:
         bold: True when the line starts with a bold font (clause, table and figure titles).
         x0: Left edge in points (None when unknown).
         x1: Right edge in points (None when unknown).
+        size: Font size of the line's first character in points (None when unknown).
+        footnote: True for a page footnote line (below the footnote separator rule).
+        italic: True when the line starts with an italic font (an amendment's editing instructions).
+        serif: True when the line starts with a serif (Times) font: body text, definitions and instructions;
+            headings and captions are set in Arial.
     """
 
     text: str
@@ -46,6 +69,10 @@ class TextLine:
     bold: bool
     x0: float | None = None
     x1: float | None = None
+    size: float | None = None
+    footnote: bool = False
+    italic: bool = False
+    serif: bool = False
 
 
 @dataclass(frozen=True)
@@ -218,15 +245,164 @@ def table_frame(edges: list[dict[str, Any]], bbox: tuple[float, float, float, fl
     return left, right
 
 
+def footnote_start(rules: list[dict[str, Any]], lines: list[TextLine], lower_limit: float) -> float | None:
+    """Find where the page footnotes start.
+
+    IEEE pages separate footnotes from the body with a short thin rule; every line below it is small footnote text.
+    The lowest such rule above the page's last body lines counts, and only when all lines below it are footnote-sized,
+    so a short rule inside a figure (whose caption and the following text are larger) is not taken for it.
+
+    Args:
+        rules: pdfplumber rect and line objects of the page (x0, x1, top, bottom).
+        lines: Body lines of the page, top to bottom, with their font sizes.
+        lower_limit: Rules above this height (points from the top) are never a separator.
+
+    Returns:
+        The separator's height, or None when the page has no footnotes.
+    """
+    separators = sorted(
+        (rule["top"] for rule in rules
+         if rule["bottom"] - rule["top"] <= THIN_RULE and rule["top"] >= lower_limit
+         and SEPARATOR_WIDTH[0] <= rule["x1"] - rule["x0"] <= SEPARATOR_WIDTH[1]),
+        reverse=True,
+    )
+    for separator in separators:
+        below = [line for line in lines if line.top > separator]
+        if below and all(line.size is not None and line.size <= FOOTNOTE_MAX_SIZE for line in below):
+            return float(separator)
+    return None
+
+
+def _is_black(rule: dict[str, Any]) -> bool:
+    """Tell whether a rule is drawn in black (a rect by its fill colour, a line by its stroke colour).
+
+    Args:
+        rule: pdfplumber rect or line object.
+
+    Returns:
+        True for gray 0, RGB 0 0 0, CMYK 0 0 0 1, or no colour given (the PDF default is black).
+    """
+    color = rule.get("stroking_color" if rule.get("object_type") == "line" else "non_stroking_color")
+    if color is None:
+        return True
+    values = tuple(color) if isinstance(color, (tuple, list)) else (color,)
+    return values in BLACK
+
+
+def _box_edge(rule: dict[str, Any], middle: float, uprights: list[dict[str, Any]]) -> bool:
+    """Tell whether a horizontal rule is the top or bottom edge of a drawn box (figure block, table cell).
+
+    Args:
+        rule: Horizontal thin rule.
+        middle: Height of the rule's centre line.
+        uprights: Vertical thin rules of the page.
+
+    Returns:
+        True when a vertical rule crossing the rule's height stands at either of its ends.
+    """
+    return any(upright["top"] - 1 <= middle <= upright["bottom"] + 1
+               and (abs(upright["x0"] - rule["x0"]) <= 1.5 or abs(upright["x1"] - rule["x1"]) <= 1.5)
+               for upright in uprights)
+
+
+def _meets_text(rule: dict[str, Any], crossed: list[dict[str, Any]], nearby: list[dict[str, Any]]) -> bool:
+    """Tell whether a rule's ends meet the crossed text: at a character edge, or run on only over blank space.
+
+    A word is often underlined together with the space before it, and a line can end in spaces; the rule may extend
+    past the text by at most one character height, but never over another character of the same line.
+
+    Args:
+        rule: Thin rule.
+        crossed: Visible characters whose centre lies within the rule, left to right.
+        nearby: Visible characters of the rule's text line height.
+
+    Returns:
+        True when both ends meet the text this way.
+    """
+    reach = crossed[0]["bottom"] - crossed[0]["top"]
+    left, right = crossed[0]["x0"], crossed[-1]["x1"]
+    if not (-1 <= left - rule["x0"] <= reach and -1 <= rule["x1"] - right <= reach):
+        return False
+    same_line = [char for char in nearby if abs(char["top"] - crossed[0]["top"]) < 1 and char not in crossed]
+    # glyph boxes include side bearings, so a neighbour's box may reach up to 1 pt into the rule's end
+    return not any(char["x1"] > rule["x0"] + 1 and char["x0"] < left - 1
+                   or char["x0"] < rule["x1"] - 1 and char["x1"] > right + 1 for char in same_line)
+
+
+def mark_revisions(chars: list[dict[str, Any]], rules: list[dict[str, Any]]) -> int:
+    """Wrap struck-through text in "[-...-]" and underlined text in "[+...+]" (an amendment's change marks).
+
+    A thin black rule marks the characters it crosses when it runs through their middle (strikethrough) or along
+    their bottom (underline) and its ends meet character edges or the space next to them. Table borders and
+    fraction bars sit outside the characters' boxes or do not meet their edges; the edge of a drawn box that runs
+    along a label meets a vertical rule at its end; blue hyperlink underlines and white figure masks are not black;
+    and a rule over a lone dash is the dash itself, so they mark nothing. Neighbouring runs of the same kind on one
+    line are merged. The marks are added to the characters' text in place, so every later extraction (lines and
+    table cells) carries them.
+
+    Args:
+        chars: pdfplumber character objects of the page (modified in place: "text" gains the marks).
+        rules: pdfplumber rect and line objects of the page.
+
+    Returns:
+        The number of marked runs.
+    """
+    visible = sorted((char for char in chars if char["text"].strip() and char["bottom"] > char["top"]),
+                     key=lambda char: char["top"])
+    tops = [char["top"] for char in visible]
+    tallest = max((char["bottom"] - char["top"] for char in visible), default=0.0)
+    uprights = [rule for rule in rules if rule["x1"] - rule["x0"] <= 1.5 and rule["bottom"] - rule["top"] > 2]
+    runs: list[tuple[str, list[dict[str, Any]]]] = []
+    for rule in rules:
+        if rule["bottom"] - rule["top"] > THIN_RULE or rule["x1"] - rule["x0"] < 2 or not _is_black(rule):
+            continue
+        middle = (rule["top"] + rule["bottom"]) / 2
+        if _box_edge(rule, middle, uprights):
+            continue
+        nearby = visible[bisect.bisect_left(tops, middle - tallest):bisect.bisect_left(tops, middle)]
+        crossed = sorted((char for char in nearby
+                          if rule["x0"] - 0.5 <= (char["x0"] + char["x1"]) / 2 <= rule["x1"] + 0.5
+                          and middle <= char["bottom"]),
+                         key=lambda char: char["x0"])
+        if not crossed or all(char["text"] in DASHES for char in crossed):
+            continue
+        if not _meets_text(rule, crossed, nearby):
+            continue
+        ratios = sorted((middle - char["top"]) / (char["bottom"] - char["top"]) for char in crossed)
+        ratio = ratios[len(ratios) // 2]
+        kind = ("strike" if STRIKE_ZONE[0] <= ratio <= STRIKE_ZONE[1]
+                else "underline" if UNDERLINE_ZONE[0] <= ratio <= UNDERLINE_ZONE[1] else None)
+        if kind and not any(kind == known and crossed[0] is chars_known[0] for known, chars_known in runs):
+            runs.append((kind, crossed))  # the same rule drawn twice marks once
+    merged: list[tuple[str, list[dict[str, Any]]]] = []
+    for kind, crossed in sorted(runs, key=lambda run: (round(run[1][0]["top"]), run[1][0]["x0"])):
+        if merged and merged[-1][0] == kind:
+            last_char = merged[-1][1][-1]
+            if abs(last_char["top"] - crossed[0]["top"]) < 1 and -0.5 <= crossed[0]["x0"] - last_char["x1"] <= 3:
+                merged[-1][1].extend(crossed)
+                continue
+        merged.append((kind, list(crossed)))
+    for kind, crossed in merged:
+        opening, closing = REVISION_MARKS[kind]
+        crossed[0]["text"] = opening + crossed[0]["text"]
+        crossed[-1]["text"] = crossed[-1]["text"] + closing
+    return len(merged)
+
+
 def read_page(page: Any) -> PageLayout:
     """Convert one pdfplumber page into a PageLayout.
 
     Args:
-        page: pdfplumber Page object (depends on pdfplumber's page API).
+        page: pdfplumber Page object (depends on pdfplumber's page API). Its characters gain the change marks
+            (see mark_revisions()).
 
     Returns:
         The page's body lines, tables, header lines and printed page number.
     """
+    rules = list(page.rects) + list(page.lines)
+    # Change marks are drawn as thin filled rectangles; stroked line objects are drawing lines (figures, equations)
+    # that can run along a label, so they never mark text.
+    mark_revisions(page.chars, list(page.rects))
     found_tables = page.find_tables()
     extra_lines = closing_lines(page.edges, [table.bbox for table in found_tables])
     if extra_lines:
@@ -258,9 +434,16 @@ def read_page(page: Any) -> PageLayout:
         elif line["top"] >= footer_limit:
             footer_lines.append(text)
         else:
-            first_font = line["chars"][0].get("fontname", "") if line["chars"] else ""
-            body_lines.append(TextLine(text=text, top=float(line["top"]), bold="Bold" in first_font,
-                                       x0=float(line["x0"]), x1=float(line["x1"])))
+            first = line["chars"][0] if line["chars"] else {}
+            font = first.get("fontname", "")
+            body_lines.append(TextLine(text=text, top=float(line["top"]), bold="Bold" in font,
+                                       x0=float(line["x0"]), x1=float(line["x1"]),
+                                       size=float(first["size"]) if "size" in first else None,
+                                       italic="Italic" in font or "Oblique" in font, serif="Times" in font))
+    outside_rules = [rule for rule in rules if not _inside_any(rule, boxes)]
+    separator = footnote_start(outside_rules, body_lines, page.height / 2)
+    if separator is not None:
+        body_lines = [replace(line, footnote=True) if line.top > separator else line for line in body_lines]
     return PageLayout(
         pdf_page=page.page_number,
         printed_page=find_printed_page(footer_lines),

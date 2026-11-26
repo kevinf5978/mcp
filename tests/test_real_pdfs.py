@@ -80,3 +80,135 @@ def test_merged_cell_text_does_not_split_a_table() -> None:
     tables = {table.table_id: table for table in document.tables}
     assert "36-31#2" not in tables
     assert tables["36-31"].pdf_pages == [764, 765, 766]
+
+
+def test_annex_table_number_and_empty_cells() -> None:
+    """Table E-1 (802.11-2024) is found by its annex number; row 3 keeps its empty cell in its column."""
+    document = parse_pages("80211-2024.pdf", 5649, 5651)
+    table = next(table for table in document.tables if table.table_id == "E-1")
+    assert table.width == 8
+    assert len(table.rows[3]) == 8
+    assert (table.rows[3][0], table.rows[3][4]) == ("3", "")
+
+
+@pytest.mark.parametrize(("file_name", "first", "last", "figure_page"),
+                         [("80211-2024.pdf", 2519, 2521, 2520), ("80211be-2024.pdf", 350, 352, 351)])
+def test_figure_labels_are_not_clause_headings(file_name: str, first: int, last: int, figure_page: int) -> None:
+    """Small bold labels inside Figure 11-23 ("1. ...") do not start clause 1; the caption gets a drawing marker."""
+    document = parse_pages(file_name, first, last)
+    assert "1" not in [clause.clause_id for clause in document.clauses]
+    marker = f"[Figure 11-23 on PDF page {figure_page}:"
+    assert any(line.startswith(marker) for clause in document.clauses for line in clause.body)
+
+
+def test_footnote_below_a_split_table_and_note_after_it() -> None:
+    """Table 10-10 (802.11be-2024) joins across a page footnote; the NOTE printed below it comes with the table."""
+    document = parse_pages("80211be-2024.pdf", 331, 333)
+    tables = {table.table_id: table for table in document.tables}
+    assert "10-10#2" not in tables
+    table = tables["10-10"]
+    assert table.pdf_pages == [332, 333]
+    assert len(table.rows) == 17
+    assert table.notes[0].startswith("NOTE 1")
+
+
+def test_amendment_change_marks_are_kept() -> None:
+    """Table E-4 (802.11be-2024): the deleted and the inserted value of a changed cell stay distinguishable."""
+    document = parse_pages("80211be-2024.pdf", 961, 961)
+    table = next(table for table in document.tables if table.table_id == "E-4")
+    assert table.rows[1][0] == "[+137+]"
+    assert table.rows[2][0].startswith("[-137-][+138+]")
+
+
+def test_wrapped_editing_instruction_is_not_a_heading() -> None:
+    """802.11be-2024 p170: an instruction line starting with "9.3.1.22.11" does not open that clause before p171."""
+    document = parse_pages("80211be-2024.pdf", 170, 171)
+    clause = next(clause for clause in document.clauses if clause.clause_id == "9.3.1.22.11")
+    assert clause.pdf_pages[0] == 171
+    assert document.duplicate_headings == 0
+
+
+def test_definition_terms_and_wrapped_heading_are_not_clauses() -> None:
+    """802.11-2024: bold definition terms (p280-282) and a wrapped heading line (p4491) start no clause."""
+    definitions = parse_pages("80211-2024.pdf", 279, 282)
+    wrapped = parse_pages("80211-2024.pdf", 4491, 4491)
+    for document in (definitions, wrapped):
+        assert not {"2.16", "4.32", "6.48", "8.64"} & {clause.clause_id for clause in document.clauses}
+    clause = next(clause for clause in wrapped.clauses if clause.clause_id == "28.4.7.3.3")
+    assert clause.title.endswith("4.32+4.32 GHz channel")
+
+
+def test_subclauses_numbered_alike_are_kept_apart() -> None:
+    """802.11-2024 numbers two subclauses 8.3.5.17 (p654-655) and two 9.6.7.20 (p1677); each keeps its own text."""
+    document = parse_pages("80211-2024.pdf", 654, 655)
+    ids = [clause.clause_id for clause in document.clauses]
+    assert {"8.3.5.17", "8.3.5.17#2", "8.3.5.17.1#2", "8.3.5.17.4"} <= set(ids)
+    assert parse_pages("80211-2024.pdf", 1677, 1677).duplicate_headings == 1
+
+
+def test_wrapped_captions_and_reprinted_pics_heading() -> None:
+    """802.11-2024: caption lines starting with "2.16 GHz" / "6.48 GHz" (p4510, p4616) and the B.4.14 heading
+    reprinted on p4928 start no clause."""
+    captions = parse_pages("80211-2024.pdf", 4509, 4510)
+    secure = parse_pages("80211-2024.pdf", 4615, 4616)
+    for document in (captions, secure):
+        assert not {"2.16", "6.48"} & {clause.clause_id for clause in document.clauses}
+    pics = parse_pages("80211-2024.pdf", 4927, 4928)
+    assert "B.4.14#2" not in [clause.clause_id for clause in pics.clauses]
+    assert next(clause for clause in pics.clauses if clause.clause_id == "B.4.14").pdf_pages == [4927, 4928]
+
+
+def test_inserted_lettered_subclause_in_amendment() -> None:
+    """802.11be-2024 inserts 4.3.16a (p67); it is its own clause, not text of 4.3.8."""
+    document = parse_pages("80211be-2024.pdf", 66, 67)
+    clause = next(clause for clause in document.clauses if clause.clause_id == "4.3.16a")
+    assert clause.pdf_pages[0] == 67
+
+
+def test_amendment_underlines_and_inserted_note() -> None:
+    """802.11be-2024: underlines ending in a space are marked (Table E-4 channel list, p961); the NOTE inserted
+    below Table 9-17 (p117) starts with a change mark and is still copied to the table."""
+    cells = [cell for table in parse_pages("80211be-2024.pdf", 961, 961).tables if table.table_id == "E-4"
+             for row in table.rows for cell in row]
+    assert any(cell.startswith("[+31,") and "[+191+]" in cell for cell in cells)
+    table = next(table for table in parse_pages("80211be-2024.pdf", 116, 117).tables if table.table_id == "9-17")
+    assert table.notes and table.notes[0].startswith("[+NOTE")
+
+
+def test_underlined_word_after_a_space_in_base_standard() -> None:
+    """802.11-2024 p2067: "that" is underlined together with the space before it."""
+    clause = next(clause for clause in parse_pages("80211-2024.pdf", 2067, 2067).clauses
+                  if clause.clause_id == "10.25.6.6.3.1")
+    assert any("[+that+]" in line for line in clause.body)
+
+
+def test_figure_lines_along_labels_mark_nothing() -> None:
+    """802.11-2024: drawing lines that run under or through figure labels (p2516 timing diagram, p3006 frame
+    figure) are not change marks; a real struck-out word (p1818) still is."""
+    for first, last in ((2515, 2516), (3005, 3006)):
+        document = parse_pages("80211-2024.pdf", first, last)
+        assert not any("[-" in line or "[+" in line for clause in document.clauses for line in clause.body
+                       if "doze" in line or "Plaintext" in line)
+    clause = next(clause for clause in parse_pages("80211-2024.pdf", 1817, 1818).clauses
+                  if clause.clause_id == "9.6.24.9")
+    assert any("[-is-]" in line for line in clause.body)
+
+
+def test_underline_starting_in_wide_space() -> None:
+    """802.11be-2024 p146: an underline that starts 3.9 pt before "for the following" marks the whole phrase."""
+    document = parse_pages("80211be-2024.pdf", 145, 146)
+    assert any("[+for the following" in line for clause in document.clauses for line in clause.body)
+
+
+def test_box_edge_in_figure_is_not_an_underline() -> None:
+    """802.11-2024 p3369 (Figure 17-x block diagram): the box edge under "Shaping" is not a change mark."""
+    document = parse_pages("80211-2024.pdf", 3368, 3369)
+    assert not any("[+" in line and "Shaping" in line for clause in document.clauses for line in clause.body)
+
+
+def test_underline_starting_inside_the_previous_glyph_box() -> None:
+    """802.11be-2024 p112: the underline of "nor an EHT STA" starts 0.5 pt inside the box of the preceding "A"."""
+    document = parse_pages("80211be-2024.pdf", 111, 112)
+    texts = [line for clause in document.clauses for line in clause.body]
+    texts += [cell for table in document.tables for row in table.rows for cell in row]
+    assert any("[+nor an EHT STA" in text for text in texts)

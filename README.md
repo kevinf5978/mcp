@@ -64,16 +64,40 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
 
 - Running header and footer (standard name, copyright, licence watermark) are removed by position.
 - A clause starts at a bold numbered heading ("27.3.21.1 ...", "36. ...", "B.4.1 ...", "AA.1 ..."); an annex
-  starts at "Annex B" and is stored as clause "B". Table-of-contents lines are skipped.
-- Tables are read as tables (not as body text) and attached to the nearest "Table x-y" title above them.
-  A table split across pages is joined only when the next part opens the following page; a repeated header row
-  is dropped. The same table number found elsewhere (for example in an amendment's editing instructions) is
-  stored separately as "x-y#2". A table region without a title that cannot be joined this way stays in the
-  clause text (in these standards mostly frame-format and timing figures); `list-specs` reports how many such
+  starts at "Annex B" and is stored as clause "B". Headings are 10-12 pt upright Arial, so small bold labels
+  inside figures ("1. Successful ..."), bold Times definition terms ("2.16 GHz mask PPDU: ...") and an amendment's
+  bold italic instructions stay body text; a heading wrapped onto a second line keeps its full title, and the
+  second line of a wrapped table title or figure caption stays with it. Subclauses an amendment inserts with a
+  letter suffix ("4.3.16a") are clauses of their own.
+  Table-of-contents lines are skipped.
+- A heading that repeats a number with "(continued)" continues that clause. Where the standard itself numbers two
+  subclauses alike (802.11-2024 has two 8.3.5.17 and two 9.6.7.20), the later one is stored as "8.3.5.17#2";
+  `get-clause` names the other one; `toc --clause 8.3.5.17` lists both occurrences, each with its own subclauses,
+  and `toc --clause 8.3.5.17#2` lists only that occurrence and its subclauses.
+- Tables are read as tables (not as body text) and attached to the nearest "Table x-y" title above them
+  (annex tables: "Table E-1"). A table split across pages is joined only when the next part opens the following
+  page; a repeated header row is dropped, and a page footnote below the first part does not stop the join.
+  The same table number found elsewhere (for example in an amendment's editing instructions) is stored
+  separately as "x-y#2"; `get-table` names the other parts with the same number. A table region without a title
+  that cannot be joined this way stays in the clause text with its empty cells kept ("7 |  | x"), so values keep
+  their columns (in these standards mostly frame-format and timing figures); `list-specs` reports how many such
   regions a standard has.
+- NOTE lines printed right below a table (small type, same page) are shown with the table by `get-table` and
+  also stay in the clause text.
 - A split table whose first part has no bottom border is closed where its own left and right borders end, so
   its last row is not lost. Text inside a table's frame that the PDF does not assign to a cell (merged cells)
   stays searchable and does not break the join.
+- Figures are drawings: only the text labels inside them are extracted (as clause text above the caption).
+  Each caption is preceded by a line "[Figure x-y on PDF page N: the drawing is not extracted ...]"; read that
+  page for curves, levels and arrows.
+- An amendment's change marks are kept: struck-through (deleted) text appears as `[-old-]` and underlined
+  (inserted) text as `[+new+]`, for example `[-137-][+138+]`. Read the editing instruction above the text
+  ("Change ... as follows") to know what the marks apply to. Only thin black filled rules count: blue
+  hyperlink underlines, white masks and the line drawings of
+  figures and equations do not. In a base standard the same marks only show text printed underlined or struck
+  through (802.11-2024 has a handful, for example a struck-out "is" in 9.6.24.9), not a change. Underlines drawn
+  as stroked lines are not shown either (a few figure labels in the base standard, for example 802.11-2024 p2514).
+  Text that the PDF itself writes with brackets ("PPDU[+SigExt]", "[+1, –1]") is kept as printed.
 - Text is stored as extracted. Minus signs in the standards are en dashes (U+2013). Equations and some
   Symbol-font characters (for example Greek letters in a few table titles) do not survive the PDF text layer;
   check the page given in the answer for those.
@@ -83,10 +107,14 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
 - A table's clause is the clause it is printed in. Tables float, so the clause that introduces it can differ
   (802.11-2024 Table 27-62 is printed under 27.5.8 but belongs to 27.5.2); search "Table x-y" to find the
   introducing clause before citing it.
-- A split table is not joined when a page footnote sits below its first part, or when rotated header text lies
-  above the detected table on the continuation page. The continuation is then stored as "x-y#2" (both parts are
-  kept and searchable; read both). Found in the 2026-11-25 import: 802.11-2024 Table 33-1, 802.11be-2024
-  Table 10-10.
+- A split table is not joined when text outside its detected frame lies between the parts. 802.11-2024
+  Table 33-1 is wider than the page: its outer columns are cut off at the page edges in the PDF itself, so
+  their text lies outside the table and the second part is stored as "33-1#2" (`get-table` points to it; read
+  both, and the PDF page for the cut-off columns).
+- The pages before clause 1 (title page, abstract, introduction) are not indexed. For an amendment, the
+  standard it amends is stated on its title page.
+- `search` lists only clauses and tables that contain every word. No match does not show that the standard
+  lacks the topic: try fewer or other words.
 
 ## Checks
 

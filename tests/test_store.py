@@ -9,6 +9,7 @@ import pytest
 
 from ieee80211_spec import store
 from ieee80211_spec.document import Clause, SpecDocument, SpecTable
+from ieee80211_spec.render import render_clause
 from ieee80211_spec.store import (
     ClauseRecord,
     ImportedSpec,
@@ -382,3 +383,56 @@ def test_search_cursor_is_bound_to_the_standard_filter(index_path: Path) -> None
     first = index.search("spectral mask", limit=1)
     with pytest.raises(SpecError, match="another request"):
         index.search("spectral mask", doc_id="11za", limit=1, cursor=first.next_cursor)
+
+
+def test_table_notes_and_other_occurrences(index_path: Path) -> None:
+    """Notes are stored with the table and searchable; each occurrence names the other parts with its number."""
+    spec = make_spec()
+    tables = [SpecTable("9-7", "Allowed values", "9.2", [12], ["11"], [("Kind", "Limit")], ["NOTE—Zeta level only."]),
+              SpecTable("9-8", "Other", "9.2", [12], ["11"], [("Kind",)]),
+              SpecTable("9-7#2", "Allowed values", "9.2", [14], ["13"], [("B", "–8")])]
+    document = SpecDocument(spec.document.doc_id, 20, spec.document.clauses, tables)
+    import_documents(index_path, [ImportedSpec(document, "zz.pdf", "ab" * 32)])
+    index = SpecIndex(index_path)
+    first = index.get_table("11zz", "9-7")
+    assert (first.notes, first.other_occurrences) == (["NOTE—Zeta level only."], ["9-7#2"])
+    assert index.get_table("11zz", "9-7#2").other_occurrences == ["9-7"]
+    assert not index.get_table("11zz", "9-8").other_occurrences
+    assert [hit.ref for hit in index.search("zeta").hits] == ["9-7"]
+
+
+def test_figure_marker_is_shown_but_not_searched(index_path: Path) -> None:
+    """The figure marker line stays in the clause text but its wording does not make the clause a search hit."""
+    marker = "[Figure 9-5 on PDF page 12: the drawing is not extracted; quokka]"
+    import_documents(index_path, [make_spec(body=f"{marker}\nFigure 9-5—Example mask")])
+    index = SpecIndex(index_path)
+    assert marker in index.get_clause("11zz", "9.2").body
+    assert not index.search("quokka").hits
+    assert [hit.ref for hit in index.search("example mask").hits] == ["9.2"]
+
+
+def test_clauses_numbered_alike_point_to_each_other(index_path: Path) -> None:
+    """get_clause names the other clauses with the same number; the rendered text says to read them."""
+    spec = make_spec()
+    clauses = [*spec.document.clauses, Clause("9.2#2", "Second part", [13], ["12"], ["other text"])]
+    document = SpecDocument(spec.document.doc_id, 20, clauses, spec.document.tables)
+    import_documents(index_path, [ImportedSpec(document, "zz.pdf", "ab" * 32)])
+    index = SpecIndex(index_path)
+    assert index.get_clause("11zz", "9.2").other_occurrences == ("9.2#2",)
+    assert index.get_clause("11zz", "9.2#2").other_occurrences == ("9.2",)
+    assert not index.get_clause("11zz", "9.2.1").other_occurrences
+    record = index.get_clause("11zz", "9.2#2")
+    assert "numbers another clause alike: 9.2 " in render_clause(record, record.body, None)
+
+
+def test_toc_keeps_each_occurrence_with_its_subclauses(index_path: Path) -> None:
+    """toc of a reused number lists every occurrence in order; toc of "x#2" lists that occurrence's subtree only."""
+    clauses = [Clause("9.2", "Trigger", [11], ["10"], []), Clause("9.2.1", "Function", [11], ["10"], []),
+               Clause("9.2#2", "Abort", [12], ["11"], []), Clause("9.2.1#2", "Function", [12], ["11"], []),
+               Clause("9.3", "Next", [13], ["12"], [])]
+    import_documents(index_path, [ImportedSpec(SpecDocument("IEEE Std 802.11zz-2030", 20, clauses, []), "zz.pdf",
+                                               "ab" * 32)])
+    index = SpecIndex(index_path)
+    assert [record.clause_id for record in index.toc("11zz", prefix="9.2")] == ["9.2", "9.2.1", "9.2#2", "9.2.1#2"]
+    assert [record.clause_id for record in index.toc("11zz", prefix="9.2#2")] == ["9.2#2", "9.2.1#2"]
+    assert [record.clause_id for record in index.toc("11zz", prefix="9.2.1")] == ["9.2.1", "9.2.1#2"]

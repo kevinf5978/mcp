@@ -9,6 +9,8 @@ import pytest
 from ieee80211_spec import cli
 from ieee80211_spec.limits import record_sha256
 from ieee80211_spec.pdf_layout import PageLayout
+from ieee80211_spec.render import render_table
+from ieee80211_spec.store import TableRecord
 from tests.conftest import make_page
 from tests.test_limits import make_sources, verified_record
 
@@ -169,3 +171,15 @@ def test_limits_check_reports_malformed_records(
                      "--verification-dir", str(verification_dir)]) == 2
     error = capsys.readouterr().err
     assert "a record must be an object" in error and "Traceback" not in error
+
+
+def test_table_output_shows_notes_and_other_parts() -> None:
+    """get-table output ends with the notes below the table and a pointer to tables with the same number."""
+    record = TableRecord("IEEE Std 802.11zz-2030", "9-7", "Values", "9.2", [12], ["11"], [["Kind"], ["A"]],
+                         ["NOTE—Applies to A."], ["9-7#2"])
+    text = render_table(record)
+    assert text.endswith("Read it too.")
+    assert "Printed right below the table:\nNOTE—Applies to A." in text
+    assert "also appears as Table 9-7#2" in text
+    plain = render_table(TableRecord("IEEE Std 802.11zz-2030", "9-8", "Other", "9.2", [12], ["11"], [["Kind"]], [], []))
+    assert "Printed right below" not in plain and "also appears" not in plain

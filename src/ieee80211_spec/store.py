@@ -22,10 +22,10 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ieee80211_spec.document import SpecDocument
+from ieee80211_spec.document import FIGURE_MARKER_START, SpecDocument
 
 LOGGER = logging.getLogger(__name__)
-SCHEMA_VERSION = "2"
+SCHEMA_VERSION = "3"
 DAMAGED_CODES = {sqlite3.SQLITE_CORRUPT, sqlite3.SQLITE_NOTADB}
 MAX_SEARCH_LIMIT = 50
 MIN_PAGE_CHARS = 200
@@ -39,7 +39,7 @@ CREATE TABLE clauses(doc_id TEXT NOT NULL, clause_id TEXT NOT NULL, seq INTEGER 
     PRIMARY KEY(doc_id, clause_id));
 CREATE TABLE spec_tables(doc_id TEXT NOT NULL, table_id TEXT NOT NULL, seq INTEGER NOT NULL, title TEXT NOT NULL,
     clause_id TEXT NOT NULL, pdf_pages TEXT NOT NULL, printed_pages TEXT NOT NULL, rows TEXT NOT NULL,
-    PRIMARY KEY(doc_id, table_id));
+    notes TEXT NOT NULL, PRIMARY KEY(doc_id, table_id));
 CREATE VIRTUAL TABLE search_fts USING fts5(doc_id UNINDEXED, kind UNINDEXED, ref UNINDEXED, title, body,
     tokenize='unicode61 remove_diacritics 2');
 """
@@ -85,6 +85,8 @@ class ClauseRecord:
 
     Attributes:
         index_version: Version of the index the record was read from.
+        other_occurrences: Other clauses the standard numbers alike ("8.3.5.17#2", ...), in document order
+            (filled by get_clause only).
     """
 
     doc_id: str
@@ -95,11 +97,17 @@ class ClauseRecord:
     printed_pages: list[str | None]
     body: str
     index_version: str
+    other_occurrences: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
 class TableRecord:
-    """One table as stored in the index."""
+    """One table as stored in the index.
+
+    Attributes:
+        notes: NOTE lines printed right below the table.
+        other_occurrences: Other tables of the standard with the same number ("27-56#2", ...), in document order.
+    """
 
     doc_id: str
     table_id: str
@@ -108,6 +116,8 @@ class TableRecord:
     pdf_pages: list[int]
     printed_pages: list[str | None]
     rows: list[list[str]]
+    notes: list[str]
+    other_occurrences: list[str]
 
 
 @dataclass(frozen=True)
@@ -324,20 +334,21 @@ def _replace_document(connection: sqlite3.Connection, item: ImportedSpec, import
             (document.doc_id, clause.clause_id, seq, clause.title, clause.level, json.dumps(clause.pdf_pages),
              json.dumps(clause.printed_pages), body),
         )
+        searchable = "\n".join(line for line in clause.body if not line.startswith(FIGURE_MARKER_START))
         connection.execute(
             "INSERT INTO search_fts VALUES(?, 'clause', ?, ?, ?)",
-            (document.doc_id, clause.clause_id, f"{clause.clause_id} {clause.title}", body),
+            (document.doc_id, clause.clause_id, f"{clause.clause_id} {clause.title}", searchable),
         )
     for seq, table in enumerate(document.tables):
         connection.execute(
-            "INSERT INTO spec_tables VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO spec_tables VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (document.doc_id, table.table_id, seq, table.title, table.clause_id, json.dumps(table.pdf_pages),
-             json.dumps(table.printed_pages), json.dumps([list(row) for row in table.rows])),
+             json.dumps(table.printed_pages), json.dumps([list(row) for row in table.rows]), json.dumps(table.notes)),
         )
         connection.execute(
             "INSERT INTO search_fts VALUES(?, 'table', ?, ?, ?)",
             (document.doc_id, table.table_id, f"Table {table.table_id} {table.title}",
-             "\n".join(" | ".join(row) for row in table.rows)),
+             "\n".join([" | ".join(row) for row in table.rows] + table.notes)),
         )
 
 
@@ -528,7 +539,9 @@ class SpecIndex:
 
         Args:
             doc_id: Standard designation (or a unique part of it).
-            prefix: Only clauses equal to or under this number, for example "27.3.21".
+            prefix: Only clauses equal to or under this number, for example "27.3.21" (every occurrence of a number
+                the standard uses twice, each followed by its own subclauses), or one occurrence such as "8.3.5.17#2"
+                (that clause and the subclauses printed after it, up to the next clause outside it).
             max_depth: Only clauses with at most this many number parts.
 
         Returns:
@@ -541,9 +554,20 @@ class SpecIndex:
                 "SELECT clause_id, title, level, pdf_pages, printed_pages FROM clauses WHERE doc_id = ? ORDER BY seq",
                 (resolved,),
             ).fetchall()
+        number = prefix.split("#")[0] if prefix else ""
+        inside = prefix is None or "#" not in prefix
         records = []
         for clause_id, title, level, pdf_pages, printed_pages in rows:
-            if prefix and clause_id != prefix and not clause_id.startswith(prefix + "."):
+            base = clause_id.split("#")[0]
+            if prefix and "#" in prefix:
+                # one occurrence: start at it, keep its subclauses, stop at the next clause outside it
+                if clause_id == prefix:
+                    inside = True
+                elif inside and not base.startswith(number + "."):
+                    break
+                if not inside:
+                    continue
+            elif prefix and base != number and not base.startswith(number + "."):
                 continue
             if max_depth is not None and level > max_depth:
                 continue
@@ -567,14 +591,22 @@ class SpecIndex:
         resolved = self.resolve_doc_id(doc_id)
         with self._connect() as connection:
             version = self._version(connection)
+            wanted = clause_id.strip()
             row = connection.execute(
                 "SELECT clause_id, title, level, pdf_pages, printed_pages, body FROM clauses "
                 "WHERE doc_id = ? AND clause_id = ?",
-                (resolved, clause_id.strip()),
+                (resolved, wanted),
             ).fetchone()
+            number = wanted.split("#")[0]
+            others = tuple(found for (found,) in connection.execute(
+                "SELECT clause_id FROM clauses WHERE doc_id = ? AND (clause_id = ? OR clause_id LIKE ?) "
+                "AND clause_id != ? ORDER BY seq",
+                (resolved, number, f"{number}#%", wanted),
+            ))
         if row is None:
             raise SpecError(f"Clause {clause_id} is not in {resolved}. Use toc or search to find the clause number.")
-        return ClauseRecord(resolved, row[0], row[1], row[2], json.loads(row[3]), json.loads(row[4]), row[5], version)
+        return ClauseRecord(resolved, row[0], row[1], row[2], json.loads(row[3]), json.loads(row[4]), row[5], version,
+                            others)
 
     def get_table(self, doc_id: str, table_id: str) -> TableRecord:
         """Return one table with all its rows.
@@ -593,14 +625,20 @@ class SpecIndex:
         wanted = re.sub(r"^table\s+", "", table_id.strip(), flags=re.IGNORECASE)
         with self._connect() as connection:
             row = connection.execute(
-                "SELECT table_id, title, clause_id, pdf_pages, printed_pages, rows FROM spec_tables "
+                "SELECT table_id, title, clause_id, pdf_pages, printed_pages, rows, notes FROM spec_tables "
                 "WHERE doc_id = ? AND table_id = ?",
                 (resolved, wanted),
             ).fetchone()
+            number = wanted.split("#")[0]
+            others = [found for (found,) in connection.execute(
+                "SELECT table_id FROM spec_tables WHERE doc_id = ? AND (table_id = ? OR table_id LIKE ?) "
+                "AND table_id != ? ORDER BY seq",
+                (resolved, number, f"{number}#%", wanted),
+            )]
         if row is None:
             raise SpecError(f"Table {wanted} is not in {resolved}. Use search to find the table number.")
         return TableRecord(resolved, row[0], row[1], row[2], json.loads(row[3]), json.loads(row[4]),
-                           json.loads(row[5]))
+                           json.loads(row[5]), json.loads(row[6]), others)
 
     def search(self, query: str, doc_id: str | None = None, limit: int = 10, cursor: str | None = None) -> SearchPage:
         """Full-text search over clause bodies and tables (BM25, titles weighted higher, stable tie order).

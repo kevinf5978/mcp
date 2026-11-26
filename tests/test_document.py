@@ -1,10 +1,21 @@
 """Tests for clause and table assembly (document.py) with synthetic layouts."""
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from ieee80211_spec.document import DocumentBuilder, SpecDocument, detect_doc_id
-from ieee80211_spec.pdf_layout import PageLayout, closing_lines, find_printed_page, join_cell_lines, table_frame
+from ieee80211_spec.pdf_layout import (
+    PageLayout,
+    TextLine,
+    closing_lines,
+    find_printed_page,
+    footnote_start,
+    join_cell_lines,
+    mark_revisions,
+    table_frame,
+)
 from tests.conftest import make_page
 
 HEADER_ROW = ["Kind", "Rate", "Limit (dB)"]
@@ -100,13 +111,17 @@ def test_continuation_without_header_or_title() -> None:
     assert document.tables[0].pdf_pages == [50, 51, 52]
 
 
-def test_duplicate_heading_appends_to_first_occurrence() -> None:
-    """A repeated clause number continues the first clause and is counted."""
+def test_repeated_clause_number_is_a_separate_occurrence() -> None:
+    """A number the standard uses twice is stored as "<number>#2"; a "(continued)" repeat continues the clause."""
     document = build(
-        make_page(60, [(70, "9.6 Part", True), (90, "first", False), (110, "9.6 Part", True), (130, "second", False)])
+        make_page(60, [(70, "9.6 Trigger request", True), (90, "first", False), (110, "9.6 Abort request", True),
+                       (130, "second", False)]),
+        make_page(61, [(70, "9.6 Abort request (continued)", True), (90, "third", False)]),
     )
-    assert len(document.clauses) == 1
-    assert document.clauses[0].body == ["first", "second"]
+    assert [(clause.clause_id, clause.title) for clause in document.clauses] == [
+        ("9.6", "Trigger request"), ("9.6#2", "Abort request")]
+    assert document.clauses[0].body == ["first"]
+    assert document.clauses[1].body == ["second", "third"]
     assert document.duplicate_headings == 1
 
 
@@ -322,3 +337,245 @@ def test_same_height_side_text_blocks_an_untitled_continuation() -> None:
     )
     assert len(document.tables[0].rows) == 2
     assert document.untitled_table_regions == 1
+
+
+def test_small_bold_figure_labels_are_not_headings() -> None:
+    """Bold figure labels (5.5-7.3 pt, e.g. "1. Successful ...") stay body text; 10-12 pt headings still count."""
+    document = build(
+        make_page(170, [TextLine("9.21 States", 70, True, size=10.0),
+                        TextLine("1. Successful association", 100, True, size=6.9),
+                        TextLine("2. Fast transition", 110, True, size=7.3),
+                        TextLine("10. Next clause", 200, True, size=12.0)]),
+    )
+    assert [clause.clause_id for clause in document.clauses] == ["9.21", "10"]
+    assert document.clauses[0].body == ["1. Successful association", "2. Fast transition"]
+
+
+def test_annex_table_number_and_empty_cells() -> None:
+    """Annex tables ("Table E-1") are tables; an untitled region keeps empty cells in their columns."""
+    document = build(
+        make_page(180, [(70, "E.1 Classes", True), (100, "Table E-1—Classes in a region", True)],
+                  tables=[(120, [["Class", "Start", "Limit"], ["3", "", "Nomadic"]])]),
+        make_page(190, [(70, "E.2 Other", True), (90, "body", False)], tables=[(120, [["7", "", "x"], ["", "", ""]])]),
+    )
+    assert [table.table_id for table in document.tables] == ["E-1"]
+    assert document.tables[0].rows[1] == ("3", "", "Nomadic")
+    assert document.clauses[1].body[-2:] == ["7 |  | x", ""]
+
+
+def test_page_footnote_does_not_break_a_continuation() -> None:
+    """A footnote below the first part of a split table is kept as text and the next page still continues it."""
+    document = build(
+        make_page(200, [(70, "9.22 Rates", True), (100, "Table 9-19—Rates", True),
+                        TextLine("9 For example, a footnote", 706, False, size=6.4, footnote=True)],
+                  tables=[(120, [HEADER_ROW, ["A", "1/2", "–5"]], 690)]),
+        make_page(201, [(70, "Table 9-19—Rates (continued)", True)], tables=[(90, [HEADER_ROW, ["B", "3/4", "–8"]])]),
+    )
+    assert [table.table_id for table in document.tables] == ["9-19"]
+    assert [row[0] for row in document.tables[0].rows] == ["Kind", "A", "B"]
+    assert "9 For example, a footnote" in document.clauses[0].body
+
+
+def test_notes_right_below_a_table_are_copied_to_it() -> None:
+    """Small-type NOTE lines directly below a table become its notes; later or larger text does not."""
+    document = build(
+        make_page(210, [(70, "9.23 Rates", True), (100, "Table 9-20—Rates", True),
+                        TextLine("NOTE 1—The selection is not", 300, False, size=9.0),
+                        TextLine("influenced by DCM.", 310, False, size=9.0),
+                        TextLine("Body text after the note.", 330, False, size=10.0),
+                        TextLine("NOTE—A later clause note.", 350, False, size=9.0),
+                        (380, "Table 9-21—Other", True)],
+                  tables=[(120, [HEADER_ROW], 290), (400, [HEADER_ROW], 500)]),
+        make_page(211, [TextLine("NOTE—On the next page.", 70, False, size=9.0)]),
+    )
+    first, second = document.tables
+    assert first.notes == ["NOTE 1—The selection is not", "influenced by DCM."]
+    assert not second.notes
+    assert "influenced by DCM." in document.clauses[0].body
+
+
+def test_figure_caption_gets_a_drawing_marker() -> None:
+    """A figure caption is preceded by a marker naming the figure and its PDF page."""
+    document = build(
+        make_page(220, [TextLine("9.24 Masks", 70, True, size=10.0), TextLine("–20 dBr", 200, False, size=7.0),
+                        TextLine("Figure 9-5—Example mask", 400, True, size=10.0)]),
+    )
+    body = document.clauses[0].body
+    assert body[0] == "–20 dBr"
+    assert body[1].startswith("[Figure 9-5 on PDF page 220: the drawing is not extracted")
+    assert body[2] == "Figure 9-5—Example mask"
+
+
+def make_chars(text: str, x0: float, top: float, width: float = 4.5, height: float = 9.0) -> list[dict[str, Any]]:
+    """Build pdfplumber-like character objects for one word.
+
+    Args:
+        text: Characters of the word.
+        x0: Left edge of the first character.
+        top: Top of the characters.
+        width: Width of each character.
+        height: Height of each character.
+
+    Returns:
+        One dict per character with text, x0, x1, top and bottom.
+    """
+    return [{"text": letter, "x0": x0 + index * width, "x1": x0 + (index + 1) * width, "top": top,
+             "bottom": top + height} for index, letter in enumerate(text)]
+
+
+def rule(x0: float, x1: float, top: float, thickness: float = 0.42) -> dict[str, float]:
+    """Build a thin horizontal rule object (x0, x1, top, bottom)."""
+    return {"x0": x0, "x1": x1, "top": top, "bottom": top + thickness}
+
+
+def test_strikethrough_and_underline_become_change_marks() -> None:
+    """A rule through the middle marks deleted text, one along the bottom inserted text (geometry of an amendment)."""
+    chars = make_chars("137138", 102.8, 360.0) + make_chars("–179", 129.8, 360.0)
+    marks = mark_revisions(chars, [rule(102.8, 116.3, 364.5), rule(116.3, 129.8, 367.8), rule(116.3, 129.8, 367.8)])
+    assert marks == 2
+    assert "".join(char["text"] for char in chars) == "[-137-][+138+]–179"
+
+
+def test_borders_and_misaligned_rules_mark_nothing() -> None:
+    """Table borders below the text, rules not meeting character edges and thick bars leave the text unchanged."""
+    chars = make_chars("5.950", 200.0, 100.0)
+    rules = [rule(195.0, 230.0, 111.0), rule(190.0, 240.0, 104.5), rule(200.0, 222.5, 104.5, thickness=3.0),
+             rule(200.0, 222.5, 100.5)]
+    assert mark_revisions(chars, rules) == 0
+    assert "".join(char["text"] for char in chars) == "5.950"
+
+
+def test_footnote_separator_needs_small_text_below() -> None:
+    """The short rule above footnote-sized text starts the footnotes; a rule above larger text or high up does not."""
+    body = TextLine("Body text", 650, False, size=10.0)
+    footnote = [TextLine("9 For example", 706, False, size=6.4), TextLine("continued", 715, False, size=8.0)]
+    separator = rule(91.0, 127.3, 701.8)
+    assert footnote_start([separator], [body, *footnote], 396.0) == pytest.approx(701.8)
+    assert footnote_start([separator], [body, *footnote, TextLine("Caption", 720, True, size=10.0)], 396.0) is None
+    assert footnote_start([rule(91.0, 127.3, 300.0)], [TextLine("small", 310, False, size=7.0)], 396.0) is None
+    assert footnote_start([rule(91.0, 400.0, 701.8)], [body, *footnote], 396.0) is None
+
+
+def test_wrapped_italic_instruction_is_not_a_heading() -> None:
+    """An amendment instruction (bold italic) wrapping to a line that starts with a clause number stays body text."""
+    document = build(
+        make_page(230, [TextLine("9.25 Frames", 70, True, size=10.0),
+                        TextLine("Change the subclause number from 9.25.4 to", 100, True, size=11.0, italic=True),
+                        TextLine("9.25.5 as follows:", 113, True, size=11.0, italic=True)]),
+        make_page(231, [TextLine("9.25.5 Moved frame format", 70, True, size=10.0)]),
+    )
+    assert [clause.clause_id for clause in document.clauses] == ["9.25", "9.25.5"]
+    assert document.clauses[1].pdf_pages == [231]
+    assert document.duplicate_headings == 0
+
+
+def test_coloured_rules_and_lone_dashes_mark_nothing() -> None:
+    """Blue hyperlink underlines, white figure masks and a rule drawn over a dash are not change marks."""
+    link = make_chars("http", 100.0, 200.0)
+    blue = dict(rule(100.0, 118.0, 207.8), object_type="rect", non_stroking_color=(0.0, 0.0, 1.0))
+    label = make_chars("t2", 200.0, 200.0)
+    white = dict(rule(200.0, 209.0, 207.8), object_type="rect", non_stroking_color=(0.0, 0.0, 0.0, 0.0))
+    dash = make_chars("2–255", 300.0, 200.0)
+    over_dash = dict(rule(304.5, 309.0, 204.5), object_type="rect", non_stroking_color=(0.0,))
+    black_line = dict(rule(100.0, 118.0, 207.8), object_type="line", stroking_color=(0.0, 0.0, 0.0, 1.0))
+    assert mark_revisions(link + label + dash, [blue, white, over_dash]) == 0
+    assert "".join(char["text"] for char in link + label + dash) == "httpt22–255"
+    assert mark_revisions(link, [black_line]) == 1
+    assert "".join(char["text"] for char in link) == "[+http+]"
+
+
+def test_serif_definition_terms_and_wrapped_headings() -> None:
+    """Bold Times definition terms are body text; a bold line right below a heading continues its title."""
+    document = build(
+        make_page(240, [TextLine("3.2 Definitions", 70, True, size=11.0),
+                        TextLine("2.16 GHz mask PPDU: a defined term.", 100, True, size=10.0, serif=True),
+                        TextLine("9.26.3 Duplicate transmission over a 2.16 GHz, 4.32 GHz,", 185, True, size=10.0),
+                        TextLine("8.64 GHz, and 4.32+4.32 GHz channel", 197, True, size=10.0),
+                        TextLine("9.26.3.1 General", 221, True, size=10.0), (245, "body", False)]),
+    )
+    assert [clause.clause_id for clause in document.clauses] == ["3.2", "9.26.3", "9.26.3.1"]
+    assert document.clauses[1].title.endswith("4.32 GHz, 8.64 GHz, and 4.32+4.32 GHz channel")
+    assert document.clauses[0].body == ["2.16 GHz mask PPDU: a defined term."]
+    assert document.clauses[2].body == ["body"]
+
+
+def test_wrapped_caption_line_and_reprinted_heading() -> None:
+    """A figure caption's second line starting with a number is not a heading; a reprinted heading continues."""
+    document = build(
+        make_page(250, [TextLine("B.4.14 Channel access features", 70, True, size=11.0),
+                        TextLine("Figure 9-6—Structure over a", 300, True, size=10.0),
+                        TextLine("2.16 GHz or 2.16+2.16 GHz channel", 312, True, size=10.0)]),
+        make_page(251, [TextLine("B.4.14 Channel access features", 70, True, size=11.0), (95, "more rows", False),
+                        TextLine("9.27 Abort request", 120, True, size=10.0),
+                        TextLine("9.27.1 Function", 150, True, size=10.0)]),
+        make_page(252, [TextLine("9.27 Trigger request", 70, True, size=10.0),
+                        TextLine("9.27.1 Function", 100, True, size=10.0), (125, "second function", False),
+                        TextLine("9.28 Next", 150, True, size=10.0)]),
+    )
+    ids = [clause.clause_id for clause in document.clauses]
+    assert ids == ["B.4.14", "9.27", "9.27.1", "9.27#2", "9.27.1#2", "9.28"]
+    assert document.clauses[0].body[1:3] == ["Figure 9-6—Structure over a", "2.16 GHz or 2.16+2.16 GHz channel"]
+    assert "more rows" in document.clauses[0].body
+    assert document.clauses[4].body == ["second function"]
+    assert document.duplicate_headings == 2
+
+
+def test_inserted_lettered_subclause_is_a_heading() -> None:
+    """An amendment's inserted subclause ("4.3.16a ...") starts its own clause."""
+    document = build(make_page(260, [TextLine("4.3.16 HE STA", 70, True, size=10.0), (95, "he text", False),
+                                     TextLine("4.3.16a EHT STA", 120, True, size=10.0), (145, "eht text", False)]))
+    assert [(clause.clause_id, clause.body) for clause in document.clauses] == [
+        ("4.3.16", ["he text"]), ("4.3.16a", ["eht text"])]
+
+
+def test_underline_running_into_spaces_is_marked() -> None:
+    """An underline that starts at the space before a word or ends in the space after the text still marks it."""
+    trailing = make_chars("127,", 100.0, 300.0)
+    leading = make_chars("that", 200.0, 300.0)
+    rules = [rule(100.0, 118.0 + 2.3, 307.8), rule(200.0 - 2.25, 218.0, 307.8)]
+    assert mark_revisions(trailing + leading, rules) == 2
+    assert "".join(char["text"] for char in trailing) == "[+127,+]"
+    assert "".join(char["text"] for char in leading) == "[+that+]"
+    wide_gap = make_chars("for", 300.0, 300.0)
+    assert mark_revisions(wide_gap, [rule(300.0 - 3.9, 313.5, 307.8)]) == 1  # 3.9 pt of space before the word
+    touching = make_chars("STA", 380.0, 400.0) + make_chars("nor", 396.0, 400.0)
+    assert mark_revisions(touching, [rule(393.0, 409.5, 407.8)]) == 1  # the "A" box reaches 0.5 pt into the rule
+    assert "".join(char["text"] for char in touching) == "STA[+nor+]"
+    covered = make_chars("x", 280.0, 330.0) + make_chars("word", 290.0, 330.0)
+    assert mark_revisions(covered, [rule(283.0, 308.0, 337.8)]) == 0  # would run over "x", which is not underlined
+    too_far = make_chars("word", 300.0, 360.0)
+    assert mark_revisions(too_far, [rule(300.0 - 9.5, 318.0, 367.8)]) == 0  # more than one character height
+
+
+def test_inserted_note_below_a_table_is_copied() -> None:
+    """A NOTE an amendment inserts (fully underlined, "[+NOTE ...") is still recognised as the table's note."""
+    document = build(
+        make_page(270, [(70, "9.30 Fields", True), (100, "Table 9-22—Fields", True),
+                        TextLine("[+NOTE 3—Inserted note text.+]", 300, False, size=9.0),
+                        TextLine("[+9.31 Inserted subclause+]", 330, True, size=10.0)],
+                  tables=[(120, [HEADER_ROW], 290)]),
+    )
+    assert document.tables[0].notes == ["[+NOTE 3—Inserted note text.+]"]
+    assert [(clause.clause_id, clause.title) for clause in document.clauses] == [
+        ("9.30", "Fields"), ("9.31", "Inserted subclause")]
+
+
+def test_continued_heading_inside_a_restarted_subtree() -> None:
+    """A "(continued)" heading under a number the standard reused continues that occurrence, not a third one."""
+    document = build(
+        make_page(280, [(70, "9.1 First", True), (90, "9.1.1 Function", True), (110, "one", False)]),
+        make_page(281, [(70, "9.1 Second", True), (90, "9.1.1 Function", True), (110, "two", False)]),
+        make_page(282, [(70, "9.1.1 Function (continued)", True), (90, "three", False)]),
+    )
+    assert [(clause.clause_id, clause.body) for clause in document.clauses] == [
+        ("9.1", []), ("9.1.1", ["one"]), ("9.1#2", []), ("9.1.1#2", ["two", "three"])]
+
+
+def test_box_edge_along_a_label_marks_nothing() -> None:
+    """The bottom edge of a drawn box that runs just under a label meets the box's vertical sides: not an underline."""
+    label = make_chars("Shaping", 322.8, 158.0, width=3.6, height=7.0)
+    bottom = rule(319.6, 351.8, 164.5, thickness=0.48)
+    sides = [{"x0": 319.56, "x1": 320.04, "top": 140.5, "bottom": 164.8},
+             {"x0": 351.6, "x1": 352.08, "top": 140.8, "bottom": 165.0}]
+    assert mark_revisions(label, [bottom, *sides]) == 0
+    assert mark_revisions(label, [bottom]) == 1

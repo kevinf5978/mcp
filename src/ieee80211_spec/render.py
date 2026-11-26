@@ -77,7 +77,11 @@ def render_clause(record: ClauseRecord, body_page: str, next_cursor: str | None)
         Source line, title and text, plus a continuation hint when truncated.
     """
     pages = page_span(record.pdf_pages, record.printed_pages)
-    text = f"{record.doc_id}, clause {record.clause_id} {record.title} [{pages}]\n\n{body_page.rstrip()}"
+    text = f"{record.doc_id}, clause {record.clause_id} {record.title} [{pages}]"
+    if record.other_occurrences:
+        text += (f"\nThe standard numbers another clause alike: {', '.join(record.other_occurrences)} "
+                 "(a different subclause; read it too).")
+    text += f"\n\n{body_page.rstrip()}"
     if next_cursor:
         text += f"\n\n[Truncated. Request the next part with cursor {next_cursor}]"
     return text
@@ -90,20 +94,29 @@ def render_table(record: TableRecord) -> str:
         record: Table from SpecIndex.get_table().
 
     Returns:
-        Source line and a Markdown table (cells kept as extracted; "|" escaped).
+        Source line, a Markdown table (cells kept as extracted; "|" escaped), the NOTE lines printed right below
+        the table, and the other tables with the same number.
     """
     header = (f"{record.doc_id}, Table {record.table_id} {record.title} (clause {record.clause_id}) "
               f"[{page_span(record.pdf_pages, record.printed_pages)}]")
     if not record.rows:
-        return f"{header}\n\n(no rows extracted)"
-    width = max(len(row) for row in record.rows)
-    lines = []
-    for index, row in enumerate(record.rows):
-        cells = [cell.replace("|", "\\|") for cell in row] + [""] * (width - len(row))
-        lines.append("| " + " | ".join(cells) + " |")
-        if index == 0:
-            lines.append("|" + " --- |" * width)
-    return f"{header}\n\n" + "\n".join(lines)
+        text = f"{header}\n\n(no rows extracted)"
+    else:
+        width = max(len(row) for row in record.rows)
+        lines = []
+        for index, row in enumerate(record.rows):
+            cells = [cell.replace("|", "\\|") for cell in row] + [""] * (width - len(row))
+            lines.append("| " + " | ".join(cells) + " |")
+            if index == 0:
+                lines.append("|" + " --- |" * width)
+        text = f"{header}\n\n" + "\n".join(lines)
+    if record.notes:
+        text += "\n\nPrinted right below the table:\n" + "\n".join(record.notes)
+    if record.other_occurrences:
+        others = ", ".join(f"Table {table_id}" for table_id in record.other_occurrences)
+        text += (f"\n\nThe same table number also appears as {others}: a part not joined to this one, or a copy "
+                 "in an amendment's instructions. Read it too.")
+    return text
 
 
 def render_hits(page: SearchPage) -> str:
@@ -116,7 +129,8 @@ def render_hits(page: SearchPage) -> str:
         Numbered hits with snippets and a continuation hint, or a hint when nothing matched.
     """
     if not page.hits:
-        return "No match. Use 2-5 English keywords (every word must occur), for example: spectral mask 2.4 GHz."
+        return ("No match: no clause or table contains every word. This does not show the standard lacks the topic; "
+                "try fewer or other English keywords (2-5), for example: spectral mask 2.4 GHz.")
     blocks = []
     for number, hit in enumerate(page.hits, start=page.first_number):
         label = "clause" if hit.kind == "clause" else "Table"
