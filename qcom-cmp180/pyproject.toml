@@ -1,0 +1,19 @@
+# Tool settings only. Package versions are pinned in requirements.txt (runtime) and requirements-dev.txt.
+# Checks (run with the project venv): see CLAUDE.md.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["qcom_cmp180_mcp", "tests"]
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_return_any = true
+
+[tool.pylint.main]
+py-version = "3.12"
+
+[tool.pylint.format]
+max-line-length = 120

@@ -1,0 +1,142 @@
+# ieee80211-spec
+
+Local, read-only retrieval of IEEE 802.11 standard text, imported from PDFs you are licensed to use.
+It plays the role SpecAssist plays for 3GPP: an AI agent (or you, from the command line) can list the
+imported standards, browse the clause list, read a clause or a table with its page numbers, and search.
+
+Status: Phase 2 (retrieval core and CLI). The MCP server and the limits-table export come later
+(see `docs/LIMITS_JSON_SCHEMA_0_2.md` for the limits contract draft).
+
+## Licence and data handling
+
+- IEEE standards are copyrighted. Import only PDFs you are licensed to use, for the purposes your licence
+  allows. IEEE SA restricts the use of standards content with AI systems; check your licence before using the
+  index with an AI agent.
+- Nothing from the standards is stored in this repository. PDFs, the index and any notes live in a **data
+  folder outside the repository**; `.gitignore` only acts as a safety net.
+- Text returned by queries is sent to whatever AI agent you use with this tool.
+
+## Install
+
+Python 3.12 (64-bit) and a virtual environment:
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install pdfplumber==0.11.11 mcp==2.3.0          # runtime
+.venv\Scripts\python.exe -m pip install pytest==9.2.0 pylint==4.1.4 mypy==2.4.1  # development checks
+```
+
+The package is run from the source tree (no install step): set `PYTHONPATH=src` and call
+`python -m ieee80211_spec.cli`. Below, `ieee80211-spec` stands for
+`.venv\Scripts\python.exe -X utf8 -m ieee80211_spec.cli` with `$env:PYTHONPATH = "src"`.
+
+## Data folder
+
+Every command needs a data folder, given by `--data-dir <folder>` or the `IEEE80211_SPEC_DATA` environment
+variable. The index is `<data folder>\index\ieee80211_spec.sqlite`.
+
+```powershell
+$env:IEEE80211_SPEC_DATA = "C:\path\to\ieee80211-spec-data"
+```
+
+## Commands
+
+```powershell
+ieee80211-spec import 80211-2024.pdf 80211be-2024.pdf    # (re)import; ~0.1 s per page
+ieee80211-spec list-specs
+ieee80211-spec toc 802.11-2024 --clause 27.3.21 --depth 5
+ieee80211-spec get-clause 802.11-2024 27.3.21.4.3          # long clauses: --max-chars / --cursor
+ieee80211-spec get-table 11be 36-65
+ieee80211-spec search spectral mask 2.4 GHz --spec 11be      # 2-5 English keywords, all must occur
+ieee80211-spec get-clause 11be B                              # an annex by its letter
+```
+
+- A standard can be named by its full designation (`"IEEE Std 802.11-2024"`) or any unique part (`11be`).
+- Every answer starts with the standard, clause / table number and the PDF page plus printed page.
+- Long answers end with a cursor (`get-clause --cursor`, `search --cursor`). A cursor only works for the same
+  clause or search and the same index; after a re-import, repeat the request without it.
+- Re-importing a standard replaces it. The new index is built in a temporary file and swapped in only when
+  complete, so a failed import (unreadable PDF, no clause found, disk error) keeps the previous index.
+  A lock file (`ieee80211_spec.sqlite.lock`) keeps a second import out; delete it only if no import is running.
+  Close programs using the index before importing.
+
+## How a PDF is read
+
+- Running header and footer (standard name, copyright, licence watermark) are removed by position.
+- A clause starts at a bold numbered heading ("27.3.21.1 ...", "36. ...", "B.4.1 ...", "AA.1 ..."); an annex
+  starts at "Annex B" and is stored as clause "B". Headings are 10-12 pt upright Arial, so small bold labels
+  inside figures ("1. Successful ..."), bold Times definition terms ("2.16 GHz mask PPDU: ...") and an amendment's
+  bold italic instructions stay body text; a heading wrapped onto a second line keeps its full title, and the
+  second line of a wrapped table title or figure caption stays with it. Subclauses an amendment inserts with a
+  letter suffix ("4.3.16a") are clauses of their own.
+  Table-of-contents lines are skipped.
+- A heading that repeats a number with "(continued)" continues that clause. Where the standard itself numbers two
+  subclauses alike (802.11-2024 has two 8.3.5.17 and two 9.6.7.20), the later one is stored as "8.3.5.17#2";
+  `get-clause` names the other one; `toc --clause 8.3.5.17` lists both occurrences, each with its own subclauses,
+  and `toc --clause 8.3.5.17#2` lists only that occurrence and its subclauses.
+- Tables are read as tables (not as body text) and attached to the nearest "Table x-y" title above them
+  (annex tables: "Table E-1"). A table split across pages is joined only when the next part opens the following
+  page; a repeated header row is dropped, and a page footnote below the first part does not stop the join.
+  The same table number found elsewhere (for example in an amendment's editing instructions) is stored
+  separately as "x-y#2"; `get-table` names the other parts with the same number. A table region without a title
+  that cannot be joined this way stays in the clause text with its empty cells kept ("7 |  | x"), so values keep
+  their columns (in these standards mostly frame-format and timing figures); `list-specs` reports how many such
+  regions a standard has.
+- NOTE lines and lettered table footnotes ("^(a) ...") printed right below a table (small type, same page) are
+  shown with the table by `get-table` and also stay in the clause text.
+- A split table whose first part has no bottom border is closed where its own left and right borders end, so
+  its last row is not lost. Text inside a table's frame that the PDF does not assign to a cell (merged cells)
+  stays searchable and does not break the join.
+- Figures are drawings: only the text labels inside them are extracted (as clause text above the caption).
+  Each caption is preceded by a line "[Figure x-y on PDF page N: the drawing is not extracted ...]"; read that
+  page for curves, levels and arrows.
+- An amendment's change marks are kept: struck-through (deleted) text appears as `[-old-]` and underlined
+  (inserted) text as `[+new+]`, for example `[-137-][+138+]`. Read the editing instruction above the text
+  ("Change ... as follows") to know what the marks apply to. Only thin black filled rules count: blue
+  hyperlink underlines, white masks and the line drawings of
+  figures and equations do not. In a base standard the same marks only show text printed underlined or struck
+  through (802.11-2024 has a handful, for example a struck-out "is" in 9.6.24.9), not a change. Underlines drawn
+  as stroked lines are not shown either (a few figure labels in the base standard, for example 802.11-2024 p2514).
+  Text that the PDF itself writes with brackets ("PPDU[+SigExt]", "[+1, –1]") is kept as printed.
+- Superscripts are kept apart as `^(...)`: an exponent (Table 16-4 "2^(12) – 1 octets"), a footnote reference
+  ("Table 10-10.^(9)") and a footnote letter ("16^(a)" in Table E-1 is operating class 16 with footnote a; the
+  footnote itself starts with "^(a)"). Subscripts stay as plain text after their base (N_SS reads "N SS").
+  The same notation marks exponents and footnote letters: "1/2^(a)" in Table 20-10 is the code rate 1/2 with
+  footnote a, so check the table's footnotes before reading a cell as a power. Inside equations a superscript set
+  in several fonts can come out in pieces ("x^(()j)"), a superscript wrapped onto the next line is closed at the
+  line end, and fraction and equation lines (already interleaved by the PDF text layer) can carry many "^("
+  marks with unbalanced parentheses; read the PDF page for equations.
+- Text is stored as extracted. Minus signs in the standards are en dashes (U+2013). Equations and some
+  Symbol-font characters (for example Greek letters in a few table titles) do not survive the PDF text layer;
+  check the page given in the answer for those.
+
+### Known limitations
+
+- A table's clause is the clause it is printed in. Tables float, so the clause that introduces it can differ
+  (802.11-2024 Table 27-62 is printed under 27.5.8 but belongs to 27.5.2); search "Table x-y" to find the
+  introducing clause before citing it.
+- A split table is not joined when text outside its detected frame lies between the parts. 802.11-2024
+  Table 33-1 is wider than the page: its outer columns are cut off at the page edges in the PDF itself, so
+  their text lies outside the table and the second part is stored as "33-1#2" (`get-table` points to it; read
+  both, and the PDF page for the cut-off columns).
+- The pages before clause 1 (title page, abstract, introduction) are not indexed. For an amendment, the
+  standard it amends is stated on its title page.
+- `search` lists only clauses and tables that contain every word. No match does not show that the standard
+  lacks the topic: try fewer or other words, in the standard's own terms (it writes "transmitter constellation
+  error", rarely "EVM"; "punctured", not "preamble puncturing"). Chinese words never match. Type units as printed
+  ("µs", not "us").
+
+## Checks
+
+```powershell
+.venv\Scripts\python.exe -m pytest -q
+.venv\Scripts\python.exe -m pylint src tests
+.venv\Scripts\python.exe -m mypy src tests
+```
+
+`tests/test_real_pdfs.py` also checks page-split tables in your own PDFs when `IEEE80211_SPEC_PDF_DIR` points
+to the folder holding `80211-2024.pdf` and `80211be-2024.pdf`; otherwise it is skipped.
+`tests/test_golden_retrieval.py` runs the fixed retrieval questions (`tests/golden/retrieval_set.json`, see
+`docs/RETRIEVAL_GOLDEN_SET.md`) against your index when `IEEE80211_SPEC_DATA` points to a data folder whose index
+holds the same PDFs; otherwise only the file format is checked. After changing how PDFs are read or imported,
+re-import with the current code first: the questions compare file hashes, not the code that built the index.
