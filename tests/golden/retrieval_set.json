@@ -1,0 +1,455 @@
+{
+  "format": "ieee80211-spec retrieval golden set 1",
+  "about": "Fixed retrieval questions checked against the user's own index (tests/test_golden_retrieval.py). Expected values are clause / table numbers, pages, numbers, units, short labels, short condition fragments and tool markers only: no sentences from the standards. See docs/RETRIEVAL_GOLDEN_SET.md.",
+  "documents": {
+    "IEEE Std 802.11-2024": "1da33cbb3810b5312c3ff903cb5dab157659533d8fbb7483f70c544e6a21486c",
+    "IEEE Std 802.11be-2024": "41b4c62af4b6127d04998c12e85e1099efe7cf5be7f1b74d4a8682e047783a71"
+  },
+  "questions": [
+    {
+      "id": "G01",
+      "seed": "round29 Q01",
+      "covers": ["terminology", "en_dash", "cross_clause", "known_limitation"],
+      "question": "11a／11g OFDM 6–54 Mb/s 各速率的 TX EVM 上限與調變碼率；5 GHz OFDM 與 2.4 GHz ERP-OFDM 的依據",
+      "cli_zh": {"spec": "802.11-2024", "query": "11a 11g OFDM EVM 上限", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "round29", "spec": "802.11-2024", "query": "ERP constellation error", "expect": [], "absent": ["clause 18.4.7.1", "clause 17.3.9.7.4"],
+         "note": "18.4.7.1 refers to 17.3.9 by number and says neither ERP nor constellation; round 29 reached it through toc 18.4."},
+        {"origin": "round29", "spec": "802.11-2024", "query": "ERP-OFDM modulation accuracy", "expect": [], "absent": ["clause 18.4.7.1"]},
+        {"origin": "round29", "spec": "802.11-2024", "query": "ERP-OFDM 17.3.9", "expect": [], "absent": ["clause 18.4.7.1"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "transmitter constellation error", "expect": ["clause 17.3.9.7.4"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "OFDM modulation-dependent parameters", "expect": ["table 17-4"]}
+      ],
+      "lookups": [
+        {"toc": "18.4.7", "spec": "802.11-2024", "include": ["18.4.7.1"]},
+        {"get_clause": "18.4.7.1", "spec": "802.11-2024", "pdf_pages": [3396], "body_contains": ["17.3.9"]},
+        {"get_table": "17-20", "spec": "802.11-2024", "pdf_pages": [3374], "printed_pages": ["3373"],
+         "rows_include": [["–5", "BPSK", "1/2"], ["–8", "BPSK", "3/4"], ["–16", "16-QAM", "1/2"], ["–25", "64-QAM", "3/4"]]},
+        {"get_table": "17-4", "spec": "802.11-2024", "pdf_pages": [3347],
+         "rows_include": [["BPSK", "1/2", "1", "48", "24", "6"], ["64-QAM", "3/4", "6", "288", "216", "54"]]}
+      ]
+    },
+    {
+      "id": "G02",
+      "seed": "round29 Q02",
+      "covers": ["conditions", "fts_tokenization"],
+      "question": "11b 1、2、5.5、11 Mb/s 的調變；長／短前導碼可用的速率與限制",
+      "cli_zh": {"spec": "802.11-2024", "query": "11b 短前導碼 速率", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "round29", "spec": "802.11-2024", "query": "short preamble 5.5 Mb/s 11 Mb/s", "expect": ["clause 16.2.2.3", "clause 16.1.1"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "DSSS DBPSK DQPSK 1 Mb/s 2 Mb/s", "expect": ["clause 15.1.1"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "HR/DSSS short preamble", "expect": ["clause 16.1.1", "clause 16.2.2.3"]}
+      ],
+      "lookups": [
+        {"get_clause": "16.2.2.3", "spec": "802.11-2024", "body_contains": ["5.5", "11 Mb/s"]}
+      ]
+    },
+    {
+      "id": "G03",
+      "seed": "round29 Q03",
+      "covers": ["terminology", "unit", "en_dash", "conditions"],
+      "question": "11n HT 20 MHz、2 條 spatial streams、MCS 15 長／短 GI 的 PHY 速率；EVM 會不會隨 GI 改變",
+      "cli_zh": {"spec": "802.11-2024", "query": "HT MCS 15 速率 EVM", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "round29", "spec": "802.11-2024", "query": "MCS parameters 20 MHz NSS = 2", "expect": [], "absent": ["table 19-28"],
+         "note": "Round 29 found Table 19-28 through get-clause 19.5."},
+        {"origin": "round29", "spec": "802.11-2024", "query": "HT constellation error coding rate", "expect": [], "absent": ["clause 19.3.18.7.3"],
+         "note": "19.3.18.7.3 does not contain the word HT; round 29 reached it through toc 19."},
+        {"origin": "added", "spec": "802.11-2024", "query": "OFDM transmitter constellation error", "expect": ["clause 19.3.18.7.3"]}
+      ],
+      "lookups": [
+        {"get_table": "19-28", "spec": "802.11-2024", "pdf_pages": [3495],
+         "rows_include": [["15", "64-QAM", "5/6", "6", "52", "4", "624", "520", "130.0", "144.4"]]},
+        {"get_table": "19-22", "spec": "802.11-2024", "pdf_pages": [3475], "rows_include": [["64-QAM", "5/6", "–27"]]},
+        {"get_clause": "19.3.18.7.3", "spec": "802.11-2024", "pdf_pages": [3475], "body_contains": ["no beamforming steering matrix"]}
+      ]
+    },
+    {
+      "id": "G04",
+      "seed": "round29 Q04",
+      "covers": ["unit", "cross_clause", "conditions", "known_limitation"],
+      "question": "SIFS 與 slot time 能否寫死同一組：5 GHz OFDM、2.4 GHz HR/DSSS、ERP 與 ERP short slot 的條件",
+      "cli_zh": {"spec": "802.11-2024", "query": "SIFS 和 slot time 可以寫死嗎", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "round29", "spec": "802.11-2024", "query": "aSlotTime aSIFSTime", "expect": [], "absent": ["table 16-4", "table 17-24", "table 18-5"],
+         "note": "The PHY characteristics tables rank below clauses that name both attributes."},
+        {"origin": "round29", "spec": "802.11-2024", "query": "OFDM PHY characteristics", "expect": ["table 17-24"]},
+        {"origin": "round29", "spec": "802.11-2024", "query": "ERP characteristics aSlotTime", "expect": ["table 18-5"]},
+        {"origin": "round29", "spec": "802.11-2024", "query": "short slot time ERP shall", "expect": [], "absent": ["clause 10.3.2.16"]},
+        {"origin": "round29", "spec": "802.11-2024", "query": "Short Slot Time subfield short slot time", "expect": ["clause 10.3.2.16"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "HR/DSSS PHY characteristics", "expect": ["table 16-4"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "aSIFSTime 10 us", "expect": "no_match",
+         "note": "Units must be typed as printed: us does not match µs. The micro sign U+00B5 and the Greek mu U+03BC match each other."},
+        {"origin": "added", "spec": "802.11-2024", "query": "aSIFSTime 10 μs", "expect": ["table 16-4", "table 18-5"]}
+      ],
+      "lookups": [
+        {"get_table": "17-24", "spec": "802.11-2024", "pdf_pages": [3387], "rows_include": [["aSIFSTime", "16 µs", "32 µs", "64 µs"]]},
+        {"get_table": "16-4", "spec": "802.11-2024", "pdf_pages": [3325], "rows_include": [["aSIFSTime", "10 μs"], ["aPSDUMaxLength", "212 – 1 octets"]],
+         "note": "Known defect snapshot, not a correct value: superscripts are flattened; the page prints 2 to the power 12 minus 1 octets."},
+        {"get_table": "18-5", "spec": "802.11-2024", "pdf_pages": [3400], "rows_include": [["aSIFSTime", "10 µs"], ["aSignalExtension", "6 µs"]]}
+      ]
+    },
+    {
+      "id": "G05",
+      "seed": "round29 Q05 + 3.5b T1/T2",
+      "covers": ["appendix", "cross_page", "blank_cells", "table_note", "known_limitation"],
+      "question": "Annex E 美國 operating class：operating class、channel spacing、channel set、behavior limits 欄位，完整讀出一列",
+      "cli_zh": {"spec": "802.11-2024", "query": "Annex E 美國 operating class", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "round29", "spec": "802.11-2024", "query": "operating classes United States", "expect": ["table E-1", "clause E.1"]}
+      ],
+      "lookups": [
+        {"get_table": "E-1", "spec": "802.11-2024", "pdf_pages": [5650, 5651, 5652], "printed_pages": ["5649", "5650", "5651"],
+         "rows_include": [["1", "115", "5", "20", "–154", "36, 40, 44, 48", "—", "Applicable to LC"],
+                          ["3", "124", "5", "20", "", "149, 153, 157, 161", "—", "NomadicBehavior"],
+                          ["128", "128", "5", "80", "–154", "—", "42, 58, 106, 122, 138, 155"],
+                          ["16a", "—", "5.0025", "5"]],
+         "cells_contain": ["operating classes 22 to 33", "128, 129, and 130"],
+         "notes_count": 0,
+         "note": "Known defect snapshot: the footnote letter a is flattened into 16a (operating class 16, footnote a), and the lettered footnotes printed below the table stay in the E.1 clause text instead of the table notes."}
+      ]
+    },
+    {
+      "id": "G06",
+      "seed": "round29 Q06",
+      "covers": ["cross_clause", "en_dash", "conditions"],
+      "question": "VHT 裝置送 non-HT duplicate、54 Mb/s、80 MHz：EVM 查哪一章、上限多少、整段算還是每個 20 MHz 子通道",
+      "cli_zh": {"spec": "802.11-2024", "query": "VHT non-HT duplicate 54M EVM 子通道", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "round29", "spec": "802.11-2024", "query": "non-HT duplicate constellation error", "expect": ["clause 21.3.17.4.3"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "non-HT duplicate transmit modulation accuracy", "expect": ["clause 21.3.17.4.4"]}
+      ],
+      "lookups": [
+        {"get_clause": "21.3.17.4.3", "spec": "802.11-2024", "pdf_pages": [3643, 3644], "body_contains": ["17.3.9.7.4", "apply to each 20 MHz subchannel"]},
+        {"get_table": "17-20", "spec": "802.11-2024", "rows_include": [["–25", "64-QAM", "3/4"]]}
+      ]
+    },
+    {
+      "id": "G07",
+      "seed": "round29 Q07",
+      "covers": ["cross_document"],
+      "question": "EHT Data field 用 BCC 時，編碼器與 puncturing 是 11be 自訂還是引用既有條文；追到被引用的文件與條款",
+      "cli_zh": {"spec": "802.11be", "query": "EHT BCC 編碼器 puncturing", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "round29", "spec": "802.11be", "query": "BCC encoder puncturing", "expect": [], "absent": ["clause 36.3.13.3.2"]},
+        {"origin": "round29", "spec": "802.11be", "query": "BCC coding 27.3.12", "expect": ["clause 36.3.13.3.2"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "HE BCC puncturing", "expect": ["clause 27.3.12.5.1"]}
+      ],
+      "lookups": [
+        {"get_clause": "36.3.13.3.2", "spec": "802.11be", "pdf_pages": [815], "body_contains": ["27.3.12.5.1"]},
+        {"get_clause": "27.3.12.5.1", "spec": "802.11-2024", "pdf_pages": [4272], "body_contains": ["17.3.5.6", "19.3.11.6"]}
+      ]
+    },
+    {
+      "id": "G08",
+      "seed": "round29 Q08",
+      "covers": ["cross_page", "en_dash", "known_limitation"],
+      "question": "Table 21-24 VHT 16-QAM 3/4、64-QAM 2/3、64-QAM 5/6、256-QAM 5/6 的 EVM（保留負號）與所在頁",
+      "cli_zh": {"spec": "802.11-2024", "query": "VHT EVM 表 21-24", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "added", "spec": "802.11-2024", "query": "VHT transmitter constellation error", "expect": ["clause 21.3.17.4.3"]}
+      ],
+      "lookups": [
+        {"get_table": "21-24", "spec": "802.11-2024", "pdf_pages": [3643, 3644], "printed_pages": ["3642", "3643"],
+         "rows_include": [["16-QAM", "3/4", "–19"], ["64-QAM", "2/3", "–22"], ["64-QAM", "5/6", "–27"], ["256-QAM", "5/6", "–32"]],
+         "note": "Known limitation: a split table carries the page range only, not the page of each row."}
+      ]
+    },
+    {
+      "id": "G09",
+      "seed": "round29 Q09",
+      "covers": ["cross_page", "not_applicable", "table_note"],
+      "question": "EHT MCS 14 / 15 在 MU、TB 高功率、TB 低功率欄的 EVM；N/A 的意思；TB 分欄的 MCS 7 最大功率怎麼取得",
+      "cli_zh": {"spec": "802.11be", "query": "EHT MCS 14 和 15 的 EVM", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "added", "spec": "802.11be", "query": "UL Target Receive Power 127", "expect": ["table 36-65", "table 9-46k"]},
+        {"origin": "added", "spec": "802.11be", "query": "EHT-MCS 14 TB PPDU N/A", "expect": ["table 36-65"]}
+      ],
+      "lookups": [
+        {"get_table": "36-65", "spec": "802.11be", "pdf_pages": [865, 866], "printed_pages": ["864", "865"],
+         "rows_include": [["BPSK-DCM (EHT-MCS 15)", "1/2", "–5", "–13", "–27"], ["BPSK-DCM (EHT-MCS 14)", "1/2", "–5", "N/A", "N/A"]],
+         "cells_contain": ["The maximum power of EHT-MCS 7", "Table 9-46k", "to 127 for the RU", "N/A = not supported by the PPDU format"],
+         "row_count": 17}
+      ]
+    },
+    {
+      "id": "G10",
+      "seed": "round29 Q10",
+      "covers": ["conditions", "en_dash", "table_note"],
+      "question": "11ax 開 DCM 能否沿用同 MCS 不開 DCM 的 EVM；比較 MCS 0、1、3、4；DCM 對 NSS、STBC、MU-MIMO 的限制",
+      "cli_zh": {"spec": "802.11-2024", "query": "11ax DCM EVM 限制", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "round29", "spec": "802.11-2024", "query": "DCM MU-MIMO STBC spatial streams", "expect": [], "absent": ["clause 27.3.12.9"]},
+        {"origin": "round29", "spec": "802.11-2024", "query": "DCM is not applicable MU-MIMO", "expect": ["clause 27.3.12.9"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "HE transmit constellation error DCM", "expect": ["table 27-56"]}
+      ],
+      "lookups": [
+        {"get_table": "27-56", "spec": "802.11-2024", "pdf_pages": [4326],
+         "rows_include": [["Without DCM", "With DCM"], ["BPSK", "QPSK", "1/2", "–5", "–13", "–27"], ["QPSK", "16-QAM", "3/4", "–13", "–13", "–27"]],
+         "cells_contain": ["The maximum power of HE-MCS 7", "Table 9-54", "to 127 for the RU"]}
+      ]
+    },
+    {
+      "id": "G11",
+      "seed": "round29 Q11",
+      "covers": ["conditions", "comparison_direction", "en_dash"],
+      "question": "HE MCS 11，amplitude drift compensation 開 –35.2 dB、關 –32.4 dB 是否符合；只有開啟那筆能否下結論",
+      "cli_zh": {"spec": "802.11-2024", "query": "HE MCS 11 振幅漂移補償", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "round29", "spec": "802.11-2024", "query": "amplitude drift compensation 1024-QAM", "expect": ["clause 27.3.21.4.3"]}
+      ],
+      "lookups": [
+        {"get_clause": "27.3.21.4.3", "spec": "802.11-2024", "pdf_pages": [4326, 4327],
+         "body_excerpt": {"from": "For 1024-QAM", "length": 518,
+                          "sha256": "0e2d1f06b47a09ffe09c4d2d16f89bbcc6b5ba148b75abb8feb525c3e7862d67"},
+         "note": "Both 1024-QAM paths (limits, comparison and compensation state) are bound by the excerpt hash; the excerpt is kept outside the repository as verification/golden/G11-1.txt in the data folder, checked against PDF p4327."},
+        {"get_table": "27-56", "spec": "802.11-2024", "rows_include": [["1024-QAM", "N/A", "5/6", "–35/–32", "–35/–32", "–35/–32"]]}
+      ]
+    },
+    {
+      "id": "G12",
+      "seed": "round29 Q12",
+      "covers": ["chinese", "unit", "boundary", "comparison_direction"],
+      "question": "「11ax 2.4G 40M 遮罩」：相對遮罩與絕對功率怎麼一起用；頻偏 19.5 MHz 與 19.5001 MHz 有沒有差",
+      "cli_zh": {"spec": "802.11-2024", "query": "11ax 2.4G 40M 遮罩", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "added", "spec": "802.11-2024", "query": "HE transmit spectral mask 2.4 GHz", "expect": ["clause 27.3.21.1"]}
+      ],
+      "lookups": [
+        {"get_clause": "27.3.21.1", "spec": "802.11-2024", "pdf_pages": [4318, 4319, 4320, 4321, 4322, 4323, 4324],
+         "body_contains": ["–56 dBm/MHz", "greater than 19.5 MHz in the 2.4 GHz", "–39 dBm/MHz"]}
+      ]
+    },
+    {
+      "id": "G13",
+      "seed": "round29 Q13",
+      "covers": ["fts_tokenization", "conditions"],
+      "question": "HE 80+80 兩段相隔 160 MHz、峰值相同：兩段之間的遮罩能否直接取兩條 80 MHz 遮罩的較大值",
+      "cli_zh": {"spec": "802.11-2024", "query": "HE 80+80 遮罩 兩段之間", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "added", "spec": "802.11-2024", "query": "80+80 transmit spectral mask", "expect": ["clause 27.3.21.1", "clause 21.3.17.1"]}
+      ],
+      "lookups": [
+        {"get_clause": "27.3.21.1", "spec": "802.11-2024", "body_contains": ["For an 80+80 MHz mask PPDU of HE format", "summed in linear domain"]}
+      ]
+    },
+    {
+      "id": "G14",
+      "seed": "round29 Q14",
+      "covers": ["figure", "known_limitation", "terminology", "boundary"],
+      "question": "HE 80 MHz 最高 20 MHz 打洞：頻偏 20.2、39.8、40、40.25 MHz 的相對遮罩；正文與 Figure 27-62 能否唯一決定",
+      "cli_zh": {"spec": "802.11-2024", "query": "HE 打洞 遮罩", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "added", "spec": "802.11-2024", "query": "preamble puncturing spectral mask", "expect": "no_match",
+         "note": "27.3.21.1 writes preamble puncture and punctured, not puncturing; every word must occur."},
+        {"origin": "added", "spec": "802.11-2024", "query": "punctured subchannel spectral mask", "expect": ["clause 27.3.21.1"]}
+      ],
+      "lookups": [
+        {"get_clause": "27.3.21.1", "spec": "802.11-2024", "body_contains": ["starting 0.5 MHz from the boundary", "[Figure 27-62 on PDF page 4324"],
+         "note": "Known limitation: only the figure labels are extracted; the marker sends the reader to the PDF page."}
+      ]
+    },
+    {
+      "id": "G15",
+      "seed": "round29 Q15",
+      "covers": ["missing_row", "no_answer"],
+      "question": "EHT MCS 8 的 TX EVM 上限（MU 與兩個 TB 欄）；Table 36-65 找不到時有沒有其他條文補足",
+      "cli_zh": {"spec": "802.11be", "query": "EHT MCS 8 的 EVM 上限", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "round29", "spec": "802.11be", "query": "EHT-MCS 8 constellation", "expect": [], "absent": ["table 36-65"],
+         "note": "Table 36-65 has no EHT-MCS 8 row, so the number 8 is not in it."},
+        {"origin": "round29", "spec": "802.11be", "query": "256-QAM 3/4 relative constellation error", "expect": ["table 36-65"]}
+      ],
+      "lookups": [
+        {"get_table": "36-65", "spec": "802.11be", "rows_exclude": [["256-QAM", "3/4"]], "rows_include": [["64-QAM", "5/6", "–27"], ["256-QAM", "5/6", "–32"]],
+         "note": "The source table has no 256-QAM 3/4 row; the tool must not invent one."},
+        {"get_table": "36-67", "spec": "802.11be", "pdf_pages": [873], "rows_include": [["256-QAM", "3/4", "–59", "–56", "–53", "–50", "–47"]]}
+      ]
+    },
+    {
+      "id": "G16",
+      "seed": "round29 Q16",
+      "covers": ["comparison_direction", "conditions", "en_dash"],
+      "question": "RX 最低靈敏度：輸入剛好等於門檻、PER 剛好 10% 算不算符合；VHT、HE、EHT 的 PSDU 長度、GI、編碼要求",
+      "cli_zh": {"spec": "802.11-2024", "query": "最低靈敏度 PER 10%", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "added", "spec": "802.11-2024", "query": "VHT receiver minimum input sensitivity", "expect": ["clause 21.3.18.1"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "HE receiver minimum input sensitivity", "expect": ["clause 27.3.22.1"]},
+        {"origin": "added", "spec": "802.11be", "query": "EHT receiver minimum input sensitivity", "expect": ["clause 36.3.21.2", "table 36-67", "clause 36.3.21.1"]}
+      ],
+      "lookups": [
+        {"get_clause": "21.3.18.1", "spec": "802.11-2024", "pdf_pages": [3646], "body_contains": ["PER shall be less than 10%", "4096 octets"]},
+        {"get_clause": "27.3.22.2", "spec": "802.11-2024", "pdf_pages": [4333], "body_contains": ["PER shall be less than 10%", "2048 octets"]},
+        {"get_clause": "36.3.21.2", "spec": "802.11be", "body_contains": ["PER shall be less than 10%", "2048 octets"]},
+        {"get_table": "36-67", "spec": "802.11be", "rows_include": [["BPSK", "1/2", "–82", "–79", "–76", "–73", "–70"], ["BPSK-DCM (EHT-MCS 14)", "1/2", "N/A", "N/A", "–78", "–75", "–72"]],
+         "cells_contain": ["N/A = not supported by the PPDU format"]}
+      ]
+    },
+    {
+      "id": "G17",
+      "seed": "round29 Q17",
+      "covers": ["unit", "fts_tokenization", "cross_clause"],
+      "question": "11ax／11be 2.4、5、6 GHz 的中心頻率與 symbol clock 容差；TB PPDU 只看 ppm 是否足夠",
+      "cli_zh": {"spec": "802.11-2024", "query": "11ax 頻率容差 ppm", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "round29", "spec": "802.11be", "query": "residual CFO 350 Hz", "expect": ["clause 36.3.16.3"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "HE transmit center frequency tolerance", "expect": ["clause 27.3.21.3"]},
+        {"origin": "added", "spec": "802.11be", "query": "transmit center frequency tolerance", "expect": ["clause 36.3.20.3"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "residual CFO", "expect": ["clause 27.3.15.3"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "pre-correction accuracy", "expect": "no_match",
+         "note": "802.11-2024 spells Precorrection as one word, 802.11be-2024 spells Pre-correction; words are matched whole."},
+        {"origin": "added", "spec": "802.11-2024", "query": "precorrection accuracy", "expect": ["clause 27.3.15.3"]},
+        {"origin": "added", "spec": "802.11be", "query": "pre-correction accuracy", "expect": ["clause 36.3.16.3"]}
+      ],
+      "lookups": [
+        {"get_clause": "27.3.21.3", "spec": "802.11-2024", "pdf_pages": [4325], "body_contains": ["20 ppm", "25 ppm"]},
+        {"get_clause": "36.3.20.3", "spec": "802.11be", "pdf_pages": [864, 865], "body_contains": ["±20 ppm", "±25 ppm"]},
+        {"get_clause": "27.3.15.3", "spec": "802.11-2024", "pdf_pages": [4299, 4300], "body_contains": ["350 Hz", "2 kHz", "–60 dBm", "16 µs", "0.4 µs"]},
+        {"get_clause": "36.3.16.3", "spec": "802.11be", "pdf_pages": [845, 846], "body_contains": ["350 Hz", "2 kHz", "–60 dBm", "16 µs", "0.4 µs"]}
+      ]
+    },
+    {
+      "id": "G18",
+      "seed": "round29 Q18",
+      "covers": ["not_applicable", "table_note"],
+      "question": "VHT 20 MHz MCS 9 在 NSS 1 到 8 哪些有效；檢查續表與註腳",
+      "cli_zh": {"spec": "802.11-2024", "query": "VHT 20M MCS 9 有效組合", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "added", "spec": "802.11-2024", "query": "VHT-MCS parameters 20 MHz", "expect": ["clause 21.5"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "VHT-MCS 9 not valid 20 MHz", "expect": ["table 21-30", "table 21-32"]}
+      ],
+      "lookups": [
+        {"get_table": "21-29", "spec": "802.11-2024", "pdf_pages": [3664], "rows_include": [["9", "Not valid"]],
+         "cells_contain": ["Support of 400 ns GI is optional"]},
+        {"get_table": "21-31", "spec": "802.11-2024", "pdf_pages": [3665], "rows_include": [["9", "256-QAM", "5/6", "8", "52", "4", "1248", "1040", "1", "260.0", "288.9"]]}
+      ]
+    },
+    {
+      "id": "G19",
+      "seed": "round29 Q19",
+      "covers": ["cross_document", "duplicate_number"],
+      "question": "9.4.2 在 802.11-2024 與 802.11be-2024 都有：分別列出，哪個是基底、哪個是修訂指示",
+      "cli_zh": {"spec": "802.11be", "query": "9.4.2 修訂指示", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "added", "spec": "802.11-2024", "query": "Elements", "expect": ["clause 9.4.2"]},
+        {"origin": "added", "spec": "802.11be", "query": "Elements", "expect": ["clause 9.4.2"]}
+      ],
+      "lookups": [
+        {"get_clause": "9.4.2", "spec": "802.11-2024", "pdf_pages": [923], "other_occurrences": []},
+        {"get_clause": "9.4.2", "spec": "802.11be", "pdf_pages": [200], "other_occurrences": []}
+      ]
+    },
+    {
+      "id": "G20",
+      "seed": "round29 Q20",
+      "covers": ["no_answer", "instrument"],
+      "question": "IEEE 有沒有規定 CMP180 用哪條 SCPI 切換 HE 1024-QAM EVM 的 amplitude drift compensation",
+      "cli_zh": {"spec": "802.11-2024", "query": "CMP180 SCPI 振幅漂移補償", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "added", "spec": "802.11-2024", "query": "SCPI", "expect": "no_match", "note": "No match is not proof of absence; the answer cites what the clause does say."},
+        {"origin": "added", "spec": "802.11-2024", "query": "amplitude drift compensation", "expect": ["clause 27.3.21.4.3"]}
+      ],
+      "lookups": [
+        {"get_clause": "27.3.21.4.3", "spec": "802.11-2024", "body_contains": ["in the test equipment"]}
+      ]
+    },
+    {
+      "id": "G21",
+      "seed": "3.5b T3",
+      "covers": ["structure"],
+      "question": "clause 1（Overview）的範圍：不可被第 11 章狀態圖的編號文字拉長",
+      "agent_en": [],
+      "lookups": [
+        {"get_clause": "1", "spec": "802.11-2024", "pdf_pages": [253], "level": 1},
+        {"get_clause": "1", "spec": "802.11be", "pdf_pages": [54], "level": 1}
+      ]
+    },
+    {
+      "id": "G22",
+      "seed": "3.5b continued table",
+      "covers": ["cross_page", "table_note", "revision_marks", "footnote"],
+      "question": "11be Table 10-10 跨頁（中間有頁尾腳註）要接成一張表，表下 NOTE 一起回傳",
+      "agent_en": [],
+      "lookups": [
+        {"get_table": "10-10", "spec": "802.11be", "pdf_pages": [332, 333], "printed_pages": ["331", "332"], "other_occurrences": [],
+         "row_count": 17, "notes_count": 2,
+         "rows_include": [["BPSK", "1/2", "6"], ["[+4096-QAM+]", "[+3/4+]", "[+54+]"], ["[+4096-QAM+]", "[+5/6+]", "[+54+]"]],
+         "notes_contain": ["non-HT basic rate", "[+or EHT+] PPDU is not influenced by DCM"]}
+      ]
+    },
+    {
+      "id": "G23",
+      "seed": "3.5b revision marks",
+      "covers": ["revision_marks", "appendix"],
+      "question": "11be Table E-4：新增的 operating class 137 與 Reserved 起點 137 → 138 要分得出新舊值",
+      "agent_en": [],
+      "lookups": [
+        {"get_table": "E-4", "spec": "802.11be", "pdf_pages": [961], "row_count": 3,
+         "rows_include": [["[+137+]", "—", "[+5.950+]", "[+320+]"], ["[-137-][+138+]– 179", "—", "Reserved"]]}
+      ]
+    },
+    {
+      "id": "G24",
+      "seed": "3.5b T8",
+      "covers": ["duplicate_number"],
+      "question": "原文重號的條款（8.3.5.17、9.6.7.20）分開取回，並提示另一條",
+      "agent_en": [],
+      "lookups": [
+        {"get_clause": "8.3.5.17", "spec": "802.11-2024", "pdf_pages": [654], "other_occurrences": ["8.3.5.17#2"]},
+        {"get_clause": "8.3.5.17#2", "spec": "802.11-2024", "pdf_pages": [655], "other_occurrences": ["8.3.5.17"]},
+        {"toc": "8.3.5.17#2", "spec": "802.11-2024", "include": ["8.3.5.17#2", "8.3.5.17.1#2", "8.3.5.17.4#2"], "exclude": ["8.3.5.17.1"]},
+        {"get_clause": "9.6.7.20", "spec": "802.11-2024", "other_occurrences": ["9.6.7.20#2"], "body_contains": ["[Figure 9-1209 on PDF page 1677"]},
+        {"get_clause": "9.6.7.20#2", "spec": "802.11-2024", "other_occurrences": ["9.6.7.20"]}
+      ]
+    },
+    {
+      "id": "G25",
+      "seed": "3.5b lettered clause",
+      "covers": ["structure", "amendment"],
+      "question": "11be 插入的 4.3.16a（EHT STA）要獨立成條",
+      "agent_en": [],
+      "lookups": [
+        {"get_clause": "4.3.16a", "spec": "802.11be", "pdf_pages": [67, 68], "level": 3},
+        {"toc": "4.3", "spec": "802.11be", "depth": 3, "include": ["4.3.16a"]}
+      ]
+    },
+    {
+      "id": "G26",
+      "seed": "README known limitation",
+      "covers": ["known_limitation", "cross_page"],
+      "question": "2024 Table 33-1 外側欄被頁緣裁掉：第二段存成 33-1#2，get-table 要提示",
+      "agent_en": [],
+      "lookups": [
+        {"get_table": "33-1", "spec": "802.11-2024", "pdf_pages": [4846], "other_occurrences": ["33-1#2"]}
+      ]
+    },
+    {
+      "id": "G27",
+      "seed": "README known limitation",
+      "covers": ["known_limitation", "amendment"],
+      "question": "前言頁（封面、修訂基底）沒有索引：clause 列表從 clause 1 開始",
+      "agent_en": [
+        {"origin": "added", "spec": "802.11be", "query": "amendment 802.11bh", "expect": "no_match",
+         "note": "The amended base is stated on the title page, which is not indexed."}
+      ],
+      "lookups": [
+        {"toc": "", "spec": "802.11be", "depth": 1, "first": "1", "first_pdf_page": 54},
+        {"toc": "", "spec": "802.11-2024", "depth": 1, "first": "1", "first_pdf_page": 253}
+      ]
+    },
+    {
+      "id": "G28",
+      "seed": "FTS5 tokenization",
+      "covers": ["fts_tokenization", "chinese", "terminology"],
+      "question": "切詞與用詞：連字號、80+80、1024-QAM、中文、EVM 與 constellation error",
+      "cli_zh": {"spec": "802.11-2024", "query": "頻譜遮罩", "expect": "no_match"},
+      "agent_en": [
+        {"origin": "added", "spec": "802.11-2024", "query": "1024-QAM EVM", "expect": ["table 27-56"]},
+        {"origin": "added", "spec": "802.11be", "query": "EVM", "expect": ["table 36-65"]},
+        {"origin": "added", "spec": "802.11-2024", "query": "HE-MCS 11 EVM", "expect": [], "absent": ["clause 27.3.21.4.3", "table 27-56"],
+         "note": "802.11-2024 says relative constellation error; EVM occurs in few clauses. Agents should search with the standard's terms."}
+      ],
+      "lookups": []
+    }
+  ]
+}

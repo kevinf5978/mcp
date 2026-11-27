@@ -114,7 +114,14 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
 - The pages before clause 1 (title page, abstract, introduction) are not indexed. For an amendment, the
   standard it amends is stated on its title page.
 - `search` lists only clauses and tables that contain every word. No match does not show that the standard
-  lacks the topic: try fewer or other words.
+  lacks the topic: try fewer or other words, in the standard's own terms (it writes "transmitter constellation
+  error", rarely "EVM"; "punctured", not "preamble puncturing"). Chinese words never match. Type units as printed
+  ("µs", not "us").
+- Superscripts are flattened into the text: Table 16-4 prints 2 to the power 12, minus 1 octets, extracted as
+  "212 – 1 octets", and a footnote letter joins the cell it marks ("16a" in Table E-1 is operating class 16 with
+  footnote a). Footnotes lettered a, b, ... printed below a table stay in the clause text and are not returned by
+  `get-table` (a simple scan finds 13 such tables in 802.11-2024, among them the operating-class tables of
+  Annexes D and E); read the clause that holds the table.
 
 ## Checks
 
@@ -126,3 +133,7 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
 
 `tests/test_real_pdfs.py` also checks page-split tables in your own PDFs when `IEEE80211_SPEC_PDF_DIR` points
 to the folder holding `80211-2024.pdf` and `80211be-2024.pdf`; otherwise it is skipped.
+`tests/test_golden_retrieval.py` runs the fixed retrieval questions (`tests/golden/retrieval_set.json`, see
+`docs/RETRIEVAL_GOLDEN_SET.md`) against your index when `IEEE80211_SPEC_DATA` points to a data folder whose index
+holds the same PDFs; otherwise only the file format is checked. After changing how PDFs are read or imported,
+re-import with the current code first: the questions compare file hashes, not the code that built the index.
