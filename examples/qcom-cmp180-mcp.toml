@@ -1,0 +1,13 @@
+# qcom-cmp180-mcp settings.
+# In your agent's MCP server settings, pass this file with: --config "<full path of this file>"
+# Save as UTF-8. Text values need double quotes; numbers do not. Values below are examples; use your own.
+
+[cmp180]
+host = "192.168.1.206"        # CMP180 IP address or host name
+port = 5025                   # SCPI port; may be left out (5025). With smart channels each channel has its own port.
+# Connector names as the CMP180 lists them (e.g. "1.RF2.4"). A wrong name is reported with the list of valid names.
+meas_connector = "1.RF2.4"    # receives the DUT TX signal (TX measurement)
+gen_connector = "1.RF2.4"     # sends the RX test signal to the DUT
+# Cable loss in dB, positive numbers. The CMP180 compensates it, so levels and results are at the DUT.
+meas_cable_loss_db = 22.0     # DUT -> meas_connector
+gen_cable_loss_db = 22.0      # gen_connector -> DUT

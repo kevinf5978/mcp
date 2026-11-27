@@ -1,0 +1,13 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+
+# Personal work records (planning-with-files), kept on this PC only
+task_plan.md
+findings.md
+progress.md
+archive/
+CLAUDE.local.md
