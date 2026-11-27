@@ -11,11 +11,11 @@
 ## 環境
 - venv：`.venv`，Python 3.12 32-bit（配合 x86 QMSL DLL）。
   建立：`py -3.12-32 -m venv .venv`，再 `.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`。
-- 開發時啟動：在 repo 根目錄執行 `.venv\Scripts\python.exe -m qcom_cmp180_mcp --config <設定檔>`。
+- 開發時啟動：在 `qcom-cmp180/` 資料夾執行 `.venv\Scripts\python.exe -m qcom_cmp180_mcp --config <設定檔>`。
   設定檔範例：`examples/qcom-cmp180-mcp.toml`。
 - log：`%LOCALAPPDATA%\qcom-cmp180-mcp\logs\server_YYYYMMDD.log`。
 
-## 檢查（commit 前三項都要通過；範圍是整個 repo 的程式與測試）
+## 檢查（commit 前三項都要通過；在 `qcom-cmp180/` 資料夾執行，範圍是這個專案全部的程式與測試）
 ```
 .venv\Scripts\python.exe -m pytest -q
 .venv\Scripts\python.exe -m pylint qcom_cmp180_mcp tests
