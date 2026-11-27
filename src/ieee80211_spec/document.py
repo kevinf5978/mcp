@@ -20,8 +20,8 @@ Rules (from the 802.11-2024 / 802.11be-2024 layouts):
   The same table id appearing again elsewhere (for example in an amendment's editing instructions) is stored as
   a separate occurrence "<id>#2", "<id>#3", ... Table numbers are "<clause>-<n>" or, in annexes, "E-1".
   Page footnotes never break a continuation (they are kept in the clause text).
-- Small-type NOTE lines printed right below a table (on the same page) are copied to the table's notes; they also
-  stay in the clause text.
+- Small-type NOTE lines and lettered table footnotes ("^(a) ...") printed right below a table (on the same page) are
+  copied to the table's notes; they also stay in the clause text.
 - A figure caption "Figure <id>—<title>" gets a marker line before it saying that the drawing itself was not
   extracted (only the text labels inside it are, as body lines above the caption).
 - Known limitation: Symbol-font glyphs in titles (for example a leading Greek letter) can be lost by the PDF
@@ -48,6 +48,9 @@ FIGURE_CAPTION = re.compile(rf"^Figure\s+{CAPTION_ID}\s*[—–-]+")
 # Start of the marker line put before each figure caption (left out of the search index: the caption is searchable).
 FIGURE_MARKER_START = "[Figure "
 NOTE_START = re.compile(r"^NOTES?\b")
+# A table footnote line starts with its superscript letter, marked by pdf_layout: "^(a) This operating class ...",
+# sometimes set without a space ("^(a)Refer to 17.3.2.5.").
+TABLE_FOOTNOTE_START = re.compile(r"^\^\([a-z]\)")
 # Change marks added by pdf_layout: structure (headings, titles, captions, NOTE starts) is recognised on the text as
 # changed (deleted text dropped, inserted text kept); the stored text keeps the marks.
 DELETED_TEXT = re.compile(r"\[-.*?-\]")
@@ -330,10 +333,11 @@ class DocumentBuilder:
         return kind
 
     def _collect_note(self, line: TextLine, plain: str, layout: PageLayout) -> None:
-        """Copy a NOTE printed right below the last table into that table's notes.
+        """Copy a NOTE or a lettered footnote printed right below the last table into that table's notes.
 
-        A note starts with "NOTE" in small type (9 pt; body text is 10 pt) directly after the table on the same page;
-        its following small-type lines continue it. Any other line ends the collection.
+        A note starts with "NOTE" in small type (9 pt; body text is 10 pt), a table footnote with its superscript
+        letter ("^(a) ..."), directly after the table on the same page; following small-type lines continue them.
+        Any other line ends the collection.
 
         Args:
             line: Plain body line (not a heading or title); its text (with change marks) is what the notes keep.
@@ -344,7 +348,8 @@ class DocumentBuilder:
         if table is None:
             return
         small = line.size is not None and line.size < MIN_BODY_SIZE
-        if small and table.pdf_pages[-1] == layout.pdf_page and (table.notes or NOTE_START.match(plain)):
+        starts = NOTE_START.match(plain) or TABLE_FOOTNOTE_START.match(plain)
+        if small and table.pdf_pages[-1] == layout.pdf_page and (table.notes or starts):
             table.notes.append(line.text)
         else:
             self._note_table = None

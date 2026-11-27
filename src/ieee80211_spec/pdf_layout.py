@@ -3,8 +3,9 @@
 This is the only module that talks to pdfplumber. It removes the running header and footer
 (standard name, copyright, licence watermark) by position, keeps body lines in reading order,
 and returns table regions separately so that table text is not mixed into the clause body.
-Page footnotes (below the short separator rule at the page bottom) are flagged, and an amendment's
-change marks are kept as text: struck-through text becomes "[-old-]" and underlined text "[+new+]".
+Page footnotes (below the short separator rule at the page bottom) are flagged, superscripts are kept apart
+as "^(...)" ("2^(12) – 1", footnote letter "16^(a)"), and an amendment's change marks are kept as text:
+struck-through text becomes "[-old-]" and underlined text "[+new+]".
 """
 from __future__ import annotations
 
@@ -35,6 +36,17 @@ THIN_RULE = 1.0
 STRIKE_ZONE = (0.35, 0.7)
 UNDERLINE_ZONE = (0.75, 1.0)
 REVISION_MARKS = {"strike": ("[-", "-]"), "underline": ("[+", "+]")}
+# Superscripts (exponents, footnote references, footnote letters) are set at about 0.8 of the size of the text beside
+# them and raised by about 0.4 of its size; subscripts are as small but lowered, so they are left as they are.
+SUPERSCRIPT_SIZE = 0.85
+SUPERSCRIPT_RAISE = 0.25
+SUPERSCRIPT_MARKS = ("^(", ")")
+# Characters whose tops lie within this distance (pt) of the previous one are on one line (pdfplumber's default
+# y tolerance; pdfplumber chains the characters the same way when it builds text lines).
+LINE_TOLERANCE = 3.0
+# Large operators (summation, integral; U+F0E5 is the Symbol-font summation sign) hang below the baseline, so the
+# text beside them looks raised; they are never the base of a superscript.
+LARGE_OPERATORS = {"Σ", "∑", "∫", "\uf0e5"}
 # Change marks are black (gray 0, RGB 0 0 0 or CMYK 0 0 0 1); hyperlinks are underlined in blue, and figures use
 # white (CMYK 0 0 0 0) masking rules over their labels.
 BLACK = {(0,), (0, 0, 0), (0, 0, 0, 1)}
@@ -329,6 +341,120 @@ def _meets_text(rule: dict[str, Any], crossed: list[dict[str, Any]], nearby: lis
                    or char["x0"] < rule["x1"] - 1 and char["x1"] > right + 1 for char in same_line)
 
 
+def _raised_beside(char: dict[str, Any], base: dict[str, Any]) -> bool:
+    """Tell whether a character is set as a superscript of a larger character beside it.
+
+    Args:
+        char: Candidate character (pdfplumber object with size, top and bottom).
+        base: Character next to it on the same line.
+
+    Returns:
+        True when the character is clearly smaller, its bottom clearly higher and it still overlaps the base, and
+        the base is not a large operator (see LARGE_OPERATORS).
+    """
+    return (base["text"] not in LARGE_OPERATORS and char["size"] <= SUPERSCRIPT_SIZE * base["size"]
+            and base["bottom"] - char["bottom"] >= SUPERSCRIPT_RAISE * base["size"]
+            and char["bottom"] > base["top"])
+
+
+def _continues_superscript(last: dict[str, Any], char: dict[str, Any]) -> bool:
+    """Tell whether a character continues a superscript run ("12" of 2^12, "a, b" of a footnote reference).
+
+    Args:
+        last: Last character of the run so far.
+        char: Next character of the line.
+
+    Returns:
+        True for the same size and baseline, at most a space away. Glyphs of another font (a Symbol-font
+        parenthesis opening "(23+...") sit up to a quarter of the size off the baseline.
+    """
+    return (abs(char["size"] - last["size"]) <= 0.3
+            and abs(char["bottom"] - last["bottom"]) <= max(0.5, 0.25 * last["size"])
+            and -0.5 <= char["x0"] - last["x1"] <= 0.6 * last["size"])
+
+
+def _starts_superscript(line: list[dict[str, Any]], index: int) -> bool:
+    """Tell whether a character starts a superscript run.
+
+    Args:
+        line: Characters of one line, left to right.
+        index: Position of the character in the line.
+
+    Returns:
+        True when it is raised beside the larger character touching its left; or, with nothing touching its left,
+        when it is a letter, digit or opening parenthesis raised beside the larger character a space to its left
+        ("Alliance ^(a)", "2 ^((13 + ...))"), or a letter or digit raised beside the larger character right after
+        its own run ("^(a)Refer", "^(10) The ...").
+    """
+    char = line[index]
+    before = line[index - 1] if index else None
+    if before is not None and -0.5 <= char["x0"] - before["x1"] <= 1.5:
+        return _raised_beside(char, before)
+    if not char["text"].isalnum() and char["text"] != "(":
+        return False
+    if before is not None and char["x0"] - before["x1"] <= 0.5 * before["size"] and _raised_beside(char, before):
+        return True
+    if not char["text"].isalnum():
+        return False  # a parenthesis left of a large summation sign is not a footnote mark
+    end = index
+    while end + 1 < len(line) and _continues_superscript(line[end], line[end + 1]):
+        end += 1
+    after = line[end + 1] if end + 1 < len(line) else None
+    return (after is not None and -0.5 <= after["x0"] - line[end]["x1"] <= 0.5 * after["size"]
+            and _raised_beside(char, after))
+
+
+def mark_superscripts(chars: list[dict[str, Any]]) -> int:
+    """Wrap superscript text in "^(...)" so that 2^12 does not read as 212 and a footnote letter stays apart.
+
+    A superscript run starts at a character raised beside a larger character it touches on its left (an exponent,
+    a footnote reference after a word or number), or, for a letter or digit with nothing touching on its left,
+    beside the larger character a space to its left or right after its run (a footnote letter after a word and a
+    space, the mark that starts a footnote line; an operator next to a large summation sign is not one). Following
+    characters of the same size and baseline continue the run. Lines are grouped as pdfplumber groups them (each
+    character within LINE_TOLERANCE of the previous one by height), so a superscript raised far above its base still
+    meets it when the base line holds characters in between. Rotated text (vertical table headers) is left as it is.
+    The marks are added to the characters' text in place.
+
+    Args:
+        chars: pdfplumber character objects of the page's body (modified in place: "text" gains the marks).
+
+    Returns:
+        The number of marked runs.
+    """
+    visible = sorted((char for char in chars
+                      if char["text"].strip() and char["bottom"] > char["top"] and char.get("upright", True)),
+                     key=lambda char: char["top"])
+    lines: list[list[dict[str, Any]]] = []
+    for char in visible:
+        if lines and char["top"] - lines[-1][-1]["top"] <= LINE_TOLERANCE:
+            lines[-1].append(char)
+        else:
+            lines.append([char])
+    runs: list[list[dict[str, Any]]] = []
+    for line in lines:
+        line.sort(key=lambda char: char["x0"])
+        run: list[dict[str, Any]] = []
+        for index, char in enumerate(line):
+            if run and _continues_superscript(run[-1], char):
+                run.append(char)
+                continue
+            if run:
+                runs.append(run)
+                run = []
+            if _starts_superscript(line, index):
+                run = [char]
+        if run:
+            runs.append(run)
+    # A Symbol-font parenthesis is larger than the text it encloses, so it can form a run of its own: leave it.
+    runs = [run for run in runs if "".join(char["text"] for char in run) != "("]
+    opening, closing = SUPERSCRIPT_MARKS
+    for run in runs:
+        run[0]["text"] = opening + run[0]["text"]
+        run[-1]["text"] = run[-1]["text"] + closing
+    return len(runs)
+
+
 def mark_revisions(chars: list[dict[str, Any]], rules: list[dict[str, Any]]) -> int:
     """Wrap struck-through text in "[-...-]" and underlined text in "[+...+]" (an amendment's change marks).
 
@@ -393,13 +519,17 @@ def read_page(page: Any) -> PageLayout:
     """Convert one pdfplumber page into a PageLayout.
 
     Args:
-        page: pdfplumber Page object (depends on pdfplumber's page API). Its characters gain the change marks
-            (see mark_revisions()).
+        page: pdfplumber Page object (depends on pdfplumber's page API). Its body characters gain the superscript
+            and change marks (see mark_superscripts() and mark_revisions()).
 
     Returns:
         The page's body lines, tables, header lines and printed page number.
     """
     rules = list(page.rects) + list(page.lines)
+    header_limit = page.height * HEADER_ZONE
+    footer_limit = page.height * FOOTER_ZONE
+    # Only the body: the footer's page number overlaps the licence watermark, which is set in another size.
+    mark_superscripts([char for char in page.chars if header_limit <= char["top"] < footer_limit])
     # Change marks are drawn as thin filled rectangles; stroked line objects are drawing lines (figures, equations)
     # that can run along a label, so they never mark text.
     mark_revisions(page.chars, list(page.rects))
@@ -420,8 +550,6 @@ def read_page(page: Any) -> PageLayout:
         for frame in [table_frame(page.edges, table.bbox)]
     )
     outside_tables = page.filter(lambda obj: obj.get("object_type") != "char" or not _inside_any(obj, boxes))
-    header_limit = page.height * HEADER_ZONE
-    footer_limit = page.height * FOOTER_ZONE
     header_lines: list[str] = []
     footer_lines: list[str] = []
     body_lines: list[TextLine] = []

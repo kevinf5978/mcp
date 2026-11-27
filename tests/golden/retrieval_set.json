@@ -67,7 +67,7 @@
     {
       "id": "G04",
       "seed": "round29 Q04",
-      "covers": ["unit", "cross_clause", "conditions", "known_limitation"],
+      "covers": ["unit", "cross_clause", "conditions", "superscript"],
       "question": "SIFS 與 slot time 能否寫死同一組：5 GHz OFDM、2.4 GHz HR/DSSS、ERP 與 ERP short slot 的條件",
       "cli_zh": {"spec": "802.11-2024", "query": "SIFS 和 slot time 可以寫死嗎", "expect": "no_match"},
       "agent_en": [
@@ -84,15 +84,15 @@
       ],
       "lookups": [
         {"get_table": "17-24", "spec": "802.11-2024", "pdf_pages": [3387], "rows_include": [["aSIFSTime", "16 µs", "32 µs", "64 µs"]]},
-        {"get_table": "16-4", "spec": "802.11-2024", "pdf_pages": [3325], "rows_include": [["aSIFSTime", "10 μs"], ["aPSDUMaxLength", "212 – 1 octets"]],
-         "note": "Known defect snapshot, not a correct value: superscripts are flattened; the page prints 2 to the power 12 minus 1 octets."},
+        {"get_table": "16-4", "spec": "802.11-2024", "pdf_pages": [3325], "rows_include": [["aSIFSTime", "10 μs"], ["aPSDUMaxLength", "2^(12) – 1 octets"]],
+         "note": "The exponent of 2 to the power 12 is kept apart (fixed in 3.7; it was extracted as 212 – 1 before)."},
         {"get_table": "18-5", "spec": "802.11-2024", "pdf_pages": [3400], "rows_include": [["aSIFSTime", "10 µs"], ["aSignalExtension", "6 µs"]]}
       ]
     },
     {
       "id": "G05",
       "seed": "round29 Q05 + 3.5b T1/T2",
-      "covers": ["appendix", "cross_page", "blank_cells", "table_note", "known_limitation"],
+      "covers": ["appendix", "cross_page", "blank_cells", "table_note", "footnote", "superscript"],
       "question": "Annex E 美國 operating class：operating class、channel spacing、channel set、behavior limits 欄位，完整讀出一列",
       "cli_zh": {"spec": "802.11-2024", "query": "Annex E 美國 operating class", "expect": "no_match"},
       "agent_en": [
@@ -103,10 +103,10 @@
          "rows_include": [["1", "115", "5", "20", "–154", "36, 40, 44, 48", "—", "Applicable to LC"],
                           ["3", "124", "5", "20", "", "149, 153, 157, 161", "—", "NomadicBehavior"],
                           ["128", "128", "5", "80", "–154", "—", "42, 58, 106, 122, 138, 155"],
-                          ["16a", "—", "5.0025", "5"]],
+                          ["16^(a)", "—", "5.0025", "5"], ["17^(a, b)", "—", "5", "10"]],
          "cells_contain": ["operating classes 22 to 33", "128, 129, and 130"],
-         "notes_count": 0,
-         "note": "Known defect snapshot: the footnote letter a is flattened into 16a (operating class 16, footnote a), and the lettered footnotes printed below the table stay in the E.1 clause text instead of the table notes."}
+         "notes_count": 4, "notes_contain": ["^(a) This operating class specifies", "^(b) It is the responsibility"],
+         "note": "Footnote letters stay apart (16^(a) is operating class 16 with footnote a) and the lettered footnotes below the table are its notes (fixed in 3.7)."}
       ]
     },
     {

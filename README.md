@@ -82,8 +82,8 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
   that cannot be joined this way stays in the clause text with its empty cells kept ("7 |  | x"), so values keep
   their columns (in these standards mostly frame-format and timing figures); `list-specs` reports how many such
   regions a standard has.
-- NOTE lines printed right below a table (small type, same page) are shown with the table by `get-table` and
-  also stay in the clause text.
+- NOTE lines and lettered table footnotes ("^(a) ...") printed right below a table (small type, same page) are
+  shown with the table by `get-table` and also stay in the clause text.
 - A split table whose first part has no bottom border is closed where its own left and right borders end, so
   its last row is not lost. Text inside a table's frame that the PDF does not assign to a cell (merged cells)
   stays searchable and does not break the join.
@@ -98,6 +98,14 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
   through (802.11-2024 has a handful, for example a struck-out "is" in 9.6.24.9), not a change. Underlines drawn
   as stroked lines are not shown either (a few figure labels in the base standard, for example 802.11-2024 p2514).
   Text that the PDF itself writes with brackets ("PPDU[+SigExt]", "[+1, –1]") is kept as printed.
+- Superscripts are kept apart as `^(...)`: an exponent (Table 16-4 "2^(12) – 1 octets"), a footnote reference
+  ("Table 10-10.^(9)") and a footnote letter ("16^(a)" in Table E-1 is operating class 16 with footnote a; the
+  footnote itself starts with "^(a)"). Subscripts stay as plain text after their base (N_SS reads "N SS").
+  The same notation marks exponents and footnote letters: "1/2^(a)" in Table 20-10 is the code rate 1/2 with
+  footnote a, so check the table's footnotes before reading a cell as a power. Inside equations a superscript set
+  in several fonts can come out in pieces ("x^(()j)"), a superscript wrapped onto the next line is closed at the
+  line end, and fraction and equation lines (already interleaved by the PDF text layer) can carry many "^("
+  marks with unbalanced parentheses; read the PDF page for equations.
 - Text is stored as extracted. Minus signs in the standards are en dashes (U+2013). Equations and some
   Symbol-font characters (for example Greek letters in a few table titles) do not survive the PDF text layer;
   check the page given in the answer for those.
@@ -117,11 +125,6 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
   lacks the topic: try fewer or other words, in the standard's own terms (it writes "transmitter constellation
   error", rarely "EVM"; "punctured", not "preamble puncturing"). Chinese words never match. Type units as printed
   ("µs", not "us").
-- Superscripts are flattened into the text: Table 16-4 prints 2 to the power 12, minus 1 octets, extracted as
-  "212 – 1 octets", and a footnote letter joins the cell it marks ("16a" in Table E-1 is operating class 16 with
-  footnote a). Footnotes lettered a, b, ... printed below a table stay in the clause text and are not returned by
-  `get-table` (a simple scan finds 13 such tables in 802.11-2024, among them the operating-class tables of
-  Annexes D and E); read the clause that holds the table.
 
 ## Checks
 

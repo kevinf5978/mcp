@@ -105,7 +105,7 @@ class TableRecord:
     """One table as stored in the index.
 
     Attributes:
-        notes: NOTE lines printed right below the table.
+        notes: NOTE lines and lettered footnotes ("^(a) ...") printed right below the table.
         other_occurrences: Other tables of the standard with the same number ("27-56#2", ...), in document order.
     """
 

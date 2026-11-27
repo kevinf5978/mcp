@@ -55,7 +55,7 @@ $env:IEEE80211_SPEC_DATA = "C:\path\to\ieee80211-spec-data"
 | 種類 | 可用的檢查 |
 |---|---|
 | `get_clause` | `pdf_pages`、`printed_pages`、`level`、`other_occurrences`（原文重號的另一條）、`body_contains`、`body_excerpt`（見下） |
-| `get_table` | `pdf_pages`、`printed_pages`、`other_occurrences`、`row_count`、`notes_count`（表下 NOTE 行數）、`rows_include` / `rows_exclude`（某列的開頭幾格完全相同）、`cells_contain`（某格含此片段，例如表內 NOTE 列）、`notes_contain`（表下 NOTE 含此片段） |
+| `get_table` | `pdf_pages`、`printed_pages`、`other_occurrences`、`row_count`、`notes_count`（表下 NOTE 與字母腳註的行數）、`rows_include` / `rows_exclude`（某列的開頭幾格完全相同）、`cells_contain`（某格含此片段，例如表內 NOTE 列）、`notes_contain`（表下 NOTE / 字母腳註含此片段） |
 | `toc` | `toc` 前綴（`""` = 從最上層）、`depth`、`include` / `exclude`、`first` + `first_pdf_page`（必須成對） |
 
 每筆至少要有一項檢查；清單型檢查不得是空清單，文字項目不得只有空白（`other_occurrences: []` 例外，表示沒有同號的另一條；`rows_include` 的儲存格可以是 "" 表示空白格），數字欄位不接受 true / false。
@@ -74,8 +74,8 @@ $env:IEEE80211_SPEC_DATA = "C:\path\to\ieee80211-spec-data"
   格式檢查會擋掉超過 40 字元的期望字串；這只是長度護欄，擋不住拆段拼接，新增題目仍要人工審查內容。
 - 負號照原文的 en dash（U+2013）寫；單位照原文字元（PDF 同時用 U+00B5 µ 與 U+03BC μ，例：Table 16-4 是 μ）。
 - 期望值要從原頁核對過，不能只抄工具輸出；新增題目時在 `note` 寫明特殊處理。
-- **已知缺陷快照**：`note` 寫「Known defect snapshot」的期望值記的是目前的錯誤輸出（例：Table 16-4 的「212 – 1 octets」原頁是 2¹² – 1），
-  不是正確數值。這些題通過只代表行為沒變，不代表數值或條件正確；修好後要改成正確值。
+- **已知缺陷快照**：`note` 寫「Known defect snapshot」的期望值記的是目前的錯誤輸出，不是正確數值。這些題通過只代表行為沒變，
+  不代表數值或條件正確；修好後要改成正確值（3.7 已把 G04 的「212 – 1 octets」、G05 的「16a」改成正確的 `^(...)` 標記，目前沒有快照題）。
 - 搜尋題的 `round29` 查詢照實記錄、不改字；`added` 查詢要寫 agent 合理會送的字，不要為了通過而挑字。
 - 驗收：`agent_en` 的正向 `expect` 全部通過（正確條文在前 5 筆）；數值、單位、頁碼錯誤零容忍。
 
@@ -94,9 +94,9 @@ $env:IEEE80211_SPEC_DATA = "C:\path\to\ieee80211-spec-data"
 | 未核對資料 / 缺來源 | G15（Table 36-65 沒有 MCS 8 列） | `eht_mcs8_missing_source`、`he_sta_dup40_6g_missing_source`、`he_mask_80p80_punct_ambiguous` |
 | 中文提問與 FTS5 切詞 | `cli_zh` 21 筆；G13（80+80）、G17（Pre-correction / Precorrection）、G28（1024-QAM、EVM） | — |
 
-## 5. 目前結果（2026-11-27，第八次匯入的索引）
+## 5. 目前結果（2026-11-27，第十三次匯入的索引）
 
-28 題：`cli_zh` 21 筆、`agent_en` 58 筆、查閱 53 筆，全部符合記錄；內容檢查 25 項的清空反例、G11 摘錄的 3 種改義反例、
+28 題：`cli_zh` 21 筆、`agent_en` 58 筆、查閱 53 筆，全部符合記錄；內容檢查 26 項的清空反例、G11 摘錄的 3 種改義反例、
 格式反例 18 項都會失敗。G11 摘錄已回 PDF p4327 原頁核對。
 新增題目的表格期望值都回原頁圖片核對過（17-4、17-20、19-22、19-28、17-24、16-4、18-5、E-1、21-29、21-31、be 10-10）；
 條款頁碼與其餘表格由 Codex 第 38 輪回原頁抽查，或已在限值記錄與第 29 / 37 輪核對過。
@@ -115,10 +115,9 @@ $env:IEEE80211_SPEC_DATA = "C:\path\to\ieee80211-spec-data"
   - 單位要打 µs / μs，不能打 us（G04）。
 
   `round29` 的 10 筆漏找當時都靠 toc 或 get-clause 補到。
-- 建題組時新發現兩個限制（Codex 第 38 輪評為 Major），題組以 Known defect snapshot 記錄，README 也已寫明，另案修：
-  - 上標被攤平：Table 16-4 印 2¹² – 1 octets，抽成「212 – 1 octets」（可能誤讀成 211）；Table E-1 的「16ᵃ」變成「16a」（G04、G05）。
-  - 表下以字母編號的腳註（a、b…）留在條款正文，get-table 不回傳；E-1 的腳註會限制通道適用性。
-    以「條款正文中 `[Table x]` 後 6 行內、單一小寫字母 + 空白 + 大寫開頭的行」掃描，2024 找到 13 張表、11be 0 張。
-    這是該規則的掃描結果，不是完整盤點。
+- 建題組時新發現兩個限制（Codex 第 38 輪評為 Major），已在 3.7 修正（使用者 2026-11-27 裁定 Phase 4 前先修）：
+  - 上標原本被攤平（Table 16-4 的 2¹² – 1 抽成「212 – 1」、E-1 的「16ᵃ」變「16a」）→ 現在是「2^(12) – 1 octets」「16^(a)」（G04、G05）。
+  - 表下以字母編號的腳註原本只留在條款正文 → 現在也是表格的 notes。2024 有 14 張表（含 9-192、17-19、D-1、D-2、E-1–E-3、M-1），
+    11be 0 張（第 42 輪子代理審查以全頁掃描確認；17-19 的腳註字母與內文之間沒有空格）。
 - 用 3.5b 修正前的程式與索引跑同一組題，G05（E-1）、G21（clause 1）、G22（Table 10-10）、G23（E-4）、G24（重號）、G25（4.3.16a）都會失敗，
   題組能抓到這些回歸。

@@ -94,8 +94,8 @@ def render_table(record: TableRecord) -> str:
         record: Table from SpecIndex.get_table().
 
     Returns:
-        Source line, a Markdown table (cells kept as extracted; "|" escaped), the NOTE lines printed right below
-        the table, and the other tables with the same number.
+        Source line, a Markdown table (cells kept as extracted; "|" escaped), the NOTE lines and lettered footnotes
+        printed right below the table, and the other tables with the same number.
     """
     header = (f"{record.doc_id}, Table {record.table_id} {record.title} (clause {record.clause_id}) "
               f"[{page_span(record.pdf_pages, record.printed_pages)}]")

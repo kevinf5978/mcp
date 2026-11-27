@@ -14,6 +14,7 @@ from ieee80211_spec.pdf_layout import (
     footnote_start,
     join_cell_lines,
     mark_revisions,
+    mark_superscripts,
     table_frame,
 )
 from tests.conftest import make_page
@@ -579,3 +580,98 @@ def test_box_edge_along_a_label_marks_nothing() -> None:
              {"x0": 351.6, "x1": 352.08, "top": 140.8, "bottom": 165.0}]
     assert mark_revisions(label, [bottom, *sides]) == 0
     assert mark_revisions(label, [bottom]) == 1
+
+
+def glyph(letter: str, x0: float, width: float, bottom: float, size: float) -> dict[str, Any]:
+    """Build one pdfplumber-like character with its font size.
+
+    Args:
+        letter: Character text.
+        x0: Left edge.
+        width: Character width.
+        bottom: Bottom edge (the top is bottom - size).
+        size: Font size.
+
+    Returns:
+        A dict with text, x0, x1, top, bottom and size.
+    """
+    return {"text": letter, "x0": x0, "x1": x0 + width, "top": bottom - size, "bottom": bottom, "size": size}
+
+
+def test_superscripts_are_kept_apart() -> None:
+    """Raised smaller characters become "^(...)": an exponent, footnote letters after a number, a footnote line start.
+
+    Subscripts, small capitals, a far-away small character, an operator before a large sum sign and rotated text
+    are left as they are.
+    """
+    exponent = [glyph("2", 100.0, 4.5, 109.0, 9.0), glyph("1", 104.52, 3.6, 105.0, 7.2),
+                glyph("2", 108.12, 3.6, 105.0, 7.2), glyph("–", 113.0, 4.5, 109.0, 9.0)]
+    letters = [glyph("1", 80.0, 4.0, 200.0, 7.98), glyph("7", 84.0, 4.0, 200.0, 7.98),
+               glyph("a", 88.0, 2.8, 196.4, 6.36), glyph(",", 90.8, 1.6, 196.4, 6.36),
+               glyph("b", 94.0, 3.2, 196.4, 6.36)]
+    line_start = [glyph("a", 90.0, 3.6, 300.0, 7.25), glyph("T", 96.1, 5.5, 304.0, 9.0),
+                  glyph("h", 101.6, 4.5, 304.0, 9.0)]
+    subscript = [glyph("N", 100.0, 6.6, 400.0, 9.96), glyph("S", 106.6, 3.9, 402.0, 7.0),
+                 glyph("S", 110.5, 3.9, 402.0, 7.0)]
+    small_caps = [glyph("x", 100.0, 5.0, 500.0, 10.0), glyph("U", 105.0, 5.0, 500.0, 8.0),
+                  glyph("E", 110.0, 5.0, 500.0, 8.0)]
+    lone = [glyph("z", 300.0, 3.0, 600.0, 6.0), glyph("y", 320.0, 5.0, 604.0, 10.0)]
+    operator = [glyph("=", 100.0, 5.0, 700.0, 10.0), glyph("Σ", 108.0, 12.0, 706.0, 18.0)]
+    rotated = [glyph("2", 100.0, 4.5, 809.0, 9.0), {**glyph("1", 104.52, 3.6, 805.0, 7.2), "upright": False}]
+    chars = exponent + letters + line_start + subscript + small_caps + lone + operator + rotated
+    assert mark_superscripts(chars) == 3
+    assert "".join(char["text"] for char in exponent) == "2^(12)–"
+    assert "".join(char["text"] for char in letters) == "17^(a,b)"
+    assert "".join(char["text"] for char in line_start) == "^(a)Th"
+    unchanged = (subscript, small_caps, lone, operator, rotated)
+    assert ["".join(char["text"] for char in group) for group in unchanged] == ["NSS", "xUE", "zy", "=Σ", "21"]
+
+
+def test_lettered_footnotes_below_a_table_are_copied() -> None:
+    """Footnote lines starting with a superscript letter (with or without a space after it) right below a table
+    become its notes, with their wraps."""
+    document = build(
+        make_page(230, [(70, "9.25 Classes", True), (100, "Table 9-22—Classes", True),
+                        TextLine("^(a) This class lists channels in", 300, False, size=7.25),
+                        TextLine("one band.", 310, False, size=9.0),
+                        TextLine("^(b)Another footnote.", 320, False, size=7.25),
+                        TextLine("Body text after the footnotes.", 340, False, size=10.0),
+                        TextLine("^(c) Not right below a table.", 360, False, size=7.25)],
+                  tables=[(120, [HEADER_ROW, ["16^(a)", "1/2", "–5"]], 290)]),
+    )
+    assert document.tables[0].notes == ["^(a) This class lists channels in", "one band.", "^(b)Another footnote."]
+    assert "^(c) Not right below a table." in document.clauses[0].body
+
+
+def test_superscripts_found_in_review() -> None:
+    """A superscript far above its base (its line chained through a character in between), one opened by a
+    Symbol-font parenthesis off the digits' baseline, a footnote letter after a space or right before its text, and
+    a two-digit footnote number are all marked."""
+    far = [glyph("2", 100.0, 5.0, 109.96, 9.96), glyph("9", 105.3, 3.5, 103.85, 6.96)]
+    bridge = [glyph("(", 200.0, 3.3, 106.4, 8.0)]  # its top lies between the superscript's and the base's
+    paren = [glyph("2", 100.0, 5.0, 309.79, 9.96), glyph("(", 105.3, 2.0, 302.48, 6.0),
+             glyph("2", 107.76, 3.0, 303.78, 6.0), glyph("3", 110.76, 3.0, 303.78, 6.0),
+             glyph(")", 114.0, 2.0, 302.48, 6.0)]
+    after_space = [glyph("e", 100.0, 4.4, 409.0, 9.0), glyph("a", 106.8, 3.2, 405.0, 7.25),
+                   glyph(".", 110.0, 2.2, 409.0, 9.0)]
+    no_space = [glyph("a", 90.0, 3.6, 500.0, 7.25), glyph("R", 93.58, 6.0, 504.0, 9.0)]
+    two_digits = [glyph("1", 90.0, 3.2, 600.0, 6.36), glyph("0", 93.2, 3.2, 600.0, 6.36),
+                  glyph("T", 98.4, 4.9, 603.6, 7.98)]
+    spaced_paren = [glyph("2", 100.0, 4.5, 709.0, 9.0), glyph("(", 106.7, 2.4, 705.0, 7.2),
+                    glyph("1", 109.1, 3.6, 705.0, 7.2), glyph(")", 112.7, 2.4, 705.0, 7.2)]
+    paren_before_sum = [glyph("(", 300.0, 3.0, 800.0, 10.0), glyph("Σ", 304.0, 12.0, 806.0, 18.0)]
+    groups = (far, paren, after_space, no_space, two_digits, spaced_paren, paren_before_sum)
+    assert mark_superscripts([char for group in (*groups, bridge) for char in group]) == 6
+    marked = ["".join(char["text"] for char in group) for group in groups]
+    assert marked == ["2^(9)", "2^((23))", "e^(a).", "^(a)R", "^(10)T", "2^((1))", "(Σ"]
+
+
+def test_large_operators_and_lone_parentheses_are_not_superscripts() -> None:
+    """Text beside a large summation sign is not raised over it, and a Symbol-font parenthesis that is larger than
+    the raised text it opens is left alone."""
+    beside_sum = [glyph("N", 100.0, 6.0, 900.0, 10.0), glyph("+", 107.0, 5.0, 900.0, 10.0),
+                  glyph("\uf0e5", 114.0, 10.0, 904.0, 14.0), glyph("(", 126.0, 3.3, 900.0, 10.0)]
+    lone_paren = [glyph("c", 100.0, 4.4, 1009.0, 10.0), glyph("(", 104.6, 2.5, 1004.0, 7.52),
+                  glyph("m", 107.3, 4.0, 1005.5, 5.5)]
+    assert mark_superscripts(beside_sum + lone_paren) == 0
+    assert ["".join(char["text"] for char in group) for group in (beside_sum, lone_paren)] == ["N+\uf0e5(", "c(m"]

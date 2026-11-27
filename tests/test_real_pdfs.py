@@ -212,3 +212,57 @@ def test_underline_starting_inside_the_previous_glyph_box() -> None:
     texts = [line for clause in document.clauses for line in clause.body]
     texts += [cell for table in document.tables for row in table.rows for cell in row]
     assert any("[+nor an EHT STA" in text for text in texts)
+
+
+def test_superscripts_and_lettered_table_footnotes() -> None:
+    """802.11-2024 Table 16-4 keeps the exponent of 2^12 apart; Table E-1 keeps its footnote letters apart and returns
+    the lettered footnotes printed below it."""
+    table = next(table for table in parse_pages("80211-2024.pdf", 3325, 3325).tables if table.table_id == "16-4")
+    assert ("aPSDUMaxLength", "2^(12) – 1 octets") in table.rows
+    annex = parse_pages("80211-2024.pdf", 5649, 5652)
+    operating = next(table for table in annex.tables if table.table_id == "E-1")
+    marked = [row[0] for row in operating.rows if row[0].startswith(("16", "17", "18"))]
+    assert marked == ["16^(a)", "17^(a, b)", "18^(a, b)"]
+    assert [note[:5] for note in operating.notes if note.startswith("^(")] == ["^(a) ", "^(b) "]
+
+
+def page_texts(file_name: str, number: int) -> list[str]:
+    """Read one page of the user's PDFs and return its body lines and table cells.
+
+    Args:
+        file_name: PDF file name inside IEEE80211_SPEC_PDF_DIR.
+        number: 1-based page.
+
+    Returns:
+        Line texts followed by cell texts.
+    """
+    path = Path(PDF_DIR) / file_name
+    if not PDF_DIR or not path.is_file():
+        pytest.skip(f"{file_name} not available (set IEEE80211_SPEC_PDF_DIR)")
+    with pdfplumber.open(path) as document:
+        layout = read_page(document.pages[number - 1])
+    cells = [cell for table in layout.tables for row in table.rows for cell in row]
+    return [line.text for line in layout.lines] + cells
+
+
+def test_superscripts_found_in_review() -> None:
+    """Exponents raised far above their base or opened by a Symbol-font parenthesis, a footnote letter after a space
+    or set without one, and two-digit footnote numbers are marked (802.11-2024 p1989, p3355, p1418, p1433, p262,
+    p3369; 802.11be-2024 p597)."""
+    assert any("mod 2 ^(9)" in text for text in page_texts("80211-2024.pdf", 1989))
+    assert any("x ^(7) + x ^(4) + 1" in text for text in page_texts("80211-2024.pdf", 3355))
+    assert any("2 ^((13+" in text for text in page_texts("80211-2024.pdf", 1418))
+    assert any("2 ^((23+" in text for text in page_texts("80211be-2024.pdf", 597))
+    assert any(text.endswith(" ^(a).") for text in page_texts("80211-2024.pdf", 1433))
+    footnotes = [text[:5] for text in page_texts("80211-2024.pdf", 262) if text.startswith("^(")]
+    assert footnotes == ["^(13)", "^(14)", "^(15)", "^(16)", "^(17)", "^(18)"]
+    table = next(table for table in parse_pages("80211-2024.pdf", 3369, 3369).tables if table.table_id == "17-19")
+    assert [note[:4] for note in table.notes] == ["^(a)"]
+
+
+def test_text_beside_large_operators_is_not_superscript() -> None:
+    """Body text next to a large summation sign keeps its plain form (802.11-2024 p947 in 9.4.2.7; 802.11be-2024
+    p823 in 36.3.13.5)."""
+    assert not any("^(" in text for text in page_texts("80211-2024.pdf", 947))
+    runs = [part.split(")", 1)[0] for text in page_texts("80211be-2024.pdf", 823) for part in text.split("^(")[1:]]
+    assert runs and max(len(run) for run in runs) <= 12
