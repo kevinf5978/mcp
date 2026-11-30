@@ -1,1 +1,6 @@
 mcp==2.3.0
+paramiko==5.1.0
+# paramiko dependencies, pinned to versions that have win32 (32-bit) wheels:
+bcrypt==5.0.0
+PyNaCl==1.6.2
+invoke==3.0.3

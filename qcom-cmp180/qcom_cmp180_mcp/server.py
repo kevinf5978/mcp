@@ -5,8 +5,6 @@ stdout carries the MCP protocol, so logs go to a file (and stderr, which agents 
 
 import argparse
 import logging
-import os
-import tempfile
 import threading
 import time
 import webbrowser
@@ -21,7 +19,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
 
-from qcom_cmp180_mcp import __version__
+from qcom_cmp180_mcp import SERVER_NAME, __version__, data_dir
 from qcom_cmp180_mcp.cmp180 import (MEASURE_TX_MAX_S, RELIABILITY_MEANINGS, ScpiClient, ScpiError, TxMeasurement,
                                     measure_wlan_tx)
 from qcom_cmp180_mcp.config import ConfigError, Settings, load_settings
@@ -30,7 +28,6 @@ from qcom_cmp180_mcp.wlan import (MIN_DATA_SYMBOLS, Check, TxSettings, judge_tx,
 
 logger = logging.getLogger(__name__)
 
-SERVER_NAME = "qcom-cmp180-mcp"
 SHOW_GUI_DESCRIPTION = (
     "Open the R&S CMP180 web GUI (Workspace page) in the default browser of this computer and return its URL. "
     "Use it when the user wants to see the instrument. Squares added in the GUI are stored per browser; "
@@ -303,8 +300,7 @@ def log_file_path() -> Path:
         Path: `%LOCALAPPDATA%\\qcom-cmp180-mcp\\logs\\server_YYYYMMDD.log`; the temp folder is used when the
         agent starts the server without LOCALAPPDATA.
     """
-    base = os.environ.get("LOCALAPPDATA") or tempfile.gettempdir()
-    log_dir = Path(base) / SERVER_NAME / "logs"
+    log_dir = data_dir() / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
     return log_dir / f"server_{date.today():%Y%m%d}.log"
 

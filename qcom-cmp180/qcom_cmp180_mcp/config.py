@@ -7,7 +7,7 @@ Error messages name the file, the place and how to fix it, because the agent sho
 import math
 import re
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -20,7 +20,7 @@ DEFAULT_SSH_PORT = 22
 # [transport] keys per type; serial (needs pyserial) is not supported in this version.
 TRANSPORT_KEYS = {
     "telnet": {"type", "host", "port", "prompt"},
-    "ssh": {"type", "host", "port", "username", "identity_file", "ssh_path", "prompt"},
+    "ssh": {"type", "host", "port", "username", "password", "identity_file", "prompt"},
     "adb": {"type", "adb_path", "serial", "connect", "prompt"},
 }
 DUT_SECTIONS = {"transport", "ftm", "quts", "qmsl", "radio"}
@@ -88,22 +88,24 @@ class TelnetTransport:
 
 @dataclass(frozen=True)
 class SshTransport:  # pylint: disable=too-many-instance-attributes  # one attribute per [transport] key
-    """[transport] type = "ssh" (key login only, through the Windows OpenSSH client).
+    """[transport] type = "ssh" (paramiko; password and / or key login).
 
     Attributes:
         host: DUT address.
         port: SSH port (22 when not given).
         username: Login user.
-        identity_file: Private key; None uses the ssh defaults.
-        ssh_path: ssh.exe; None searches PATH.
+        password: Login password; "" logs in with no password; None when left out. Kept out of repr so it never
+            reaches a log or an error message.
+        identity_file: Private key file; None when left out (with no password either, the ssh-agent and
+            ~/.ssh/id_* keys are tried).
         prompt: Shell prompt text, matched as a substring.
     """
 
     host: str
     port: int
     username: str
+    password: str | None = field(repr=False)
     identity_file: Path | None
-    ssh_path: Path | None
     prompt: str
 
 
@@ -256,17 +258,13 @@ def _transport(table: dict[str, Any], path: Path) -> TelnetTransport | SshTransp
         TelnetTransport | SshTransport | AdbTransport: The checked transport.
 
     Raises:
-        ConfigError: Unsupported type, a key that type does not use (password for ssh: key login only),
-            or a missing or wrong value.
+        ConfigError: Unsupported type, a key that type does not use, or a missing or wrong value (the message never
+            contains the password).
     """
     kind = _text(table, "transport", "type", path)
     if kind not in TRANSPORT_KEYS:
         raise ConfigError(f'{path}: type = "{kind}" in [transport] is not supported in this version; '
                           f"supported: {', '.join(TRANSPORT_KEYS)}.")
-    if kind == "ssh" and "password" in table:
-        raise ConfigError(f"{path}: password in [transport] is not supported: this version logs in to SSH with a "
-                          "key only. Remove password, put your public key on the DUT (~/.ssh/authorized_keys) and "
-                          'set identity_file = "<private key file>" (or leave it out to use the ssh defaults).')
     _reject_unknown_keys(table, "transport", TRANSPORT_KEYS[kind], path)
     prompt = _text(table, "transport", "prompt", path)
     if kind == "telnet":
@@ -275,9 +273,8 @@ def _transport(table: dict[str, Any], path: Path) -> TelnetTransport | SshTransp
     if kind == "ssh":
         return SshTransport(host=_text(table, "transport", "host", path),
                             port=_port(table, "transport", DEFAULT_SSH_PORT, path),
-                            username=_text(table, "transport", "username", path),
-                            identity_file=_optional_path(table, "transport", "identity_file", path),
-                            ssh_path=_optional_path(table, "transport", "ssh_path", path), prompt=prompt)
+                            username=_text(table, "transport", "username", path), password=_password(table, path),
+                            identity_file=_optional_path(table, "transport", "identity_file", path), prompt=prompt)
     serial = _text(table, "transport", "serial", path) if "serial" in table else None
     connect = _text(table, "transport", "connect", path) if "connect" in table else None
     if serial and connect:
@@ -285,6 +282,28 @@ def _transport(table: dict[str, Any], path: Path) -> TelnetTransport | SshTransp
                           "address is used as the serial.")
     return AdbTransport(adb_path=_optional_path(table, "transport", "adb_path", path), serial=serial,
                         connect=connect, prompt=prompt)
+
+
+def _password(table: dict[str, Any], path: Path) -> str | None:
+    """Return the optional SSH password exactly as written (spaces kept; "" means no password).
+
+    Args:
+        table: The [transport] table.
+        path: DUT file, for the error message.
+
+    Returns:
+        str | None: The password, or None when the key is left out.
+
+    Raises:
+        ConfigError: The value is not text; the message does not repeat the value.
+    """
+    if "password" not in table:
+        return None
+    password = table["password"]
+    if not isinstance(password, str):
+        raise ConfigError(f'{path}: password in [transport] must be text in double quotes, e.g. password = "...". '
+                          'Use password = "" for a DUT user with no password.')
+    return password
 
 
 def _radios(data: dict[str, Any], path: Path) -> dict[str, Radio]:

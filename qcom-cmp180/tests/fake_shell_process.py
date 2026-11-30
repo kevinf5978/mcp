@@ -1,11 +1,11 @@
-"""Stand-in for ssh.exe / adb.exe in the shell tests; started as `python fake_shell_process.py <client args>`.
+"""Stand-in for adb.exe in the shell tests; started as `python fake_shell_process.py <client args>`.
 
 Behaviour comes from environment variables so a test can pick it:
 - `adb devices` prints FAKE_ADB_DEVICES (lines "serial<TAB>state"); `adb connect` prints FAKE_ADB_CONNECT.
 - Any other call is a shell session; FAKE_SHELL_MODE picks it:
   ok (default) shell with prompt "root@DUT:~# " that echoes each line like a pty; commands: "hang" (no prompt),
   "die" (exits with code 3), "bg" (prints after the prompt like a background program), "exit";
-  denied / hostkey / unreachable print the ssh error on stderr and exit 255; silent never shows a prompt.
+  silent never shows a prompt.
 - FAKE_ARGV_FILE, when set, receives the client arguments (one per line).
 """
 
@@ -13,11 +13,6 @@ import os
 import sys
 
 PROMPT = b"root@DUT:~# "
-SSH_ERRORS = {
-    "denied": "root@10.0.0.9: Permission denied (publickey).",
-    "hostkey": "Host key verification failed.",
-    "unreachable": "ssh: connect to host 10.0.0.9 port 22: Connection timed out",
-}
 
 
 def write(data: bytes) -> None:
@@ -76,9 +71,6 @@ def main() -> int:
         print(os.environ.get("FAKE_ADB_CONNECT", ""))
         return 0
     mode = os.environ.get("FAKE_SHELL_MODE", "ok")
-    if mode in SSH_ERRORS:
-        sys.stderr.write(SSH_ERRORS[mode] + "\r\n")
-        return 255
     if mode == "silent":
         sys.stdin.buffer.read()
         return 0

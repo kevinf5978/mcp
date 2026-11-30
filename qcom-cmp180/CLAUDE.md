@@ -14,6 +14,7 @@
 - 開發時啟動：在 `qcom-cmp180/` 資料夾執行 `.venv\Scripts\python.exe -m qcom_cmp180_mcp --config <設定檔>`。
   設定檔範例：`examples/qcom-cmp180-mcp.toml`。
 - log：`%LOCALAPPDATA%\qcom-cmp180-mcp\logs\server_YYYYMMDD.log`。
+- SSH 主機金鑰：`%LOCALAPPDATA%\qcom-cmp180-mcp\known_hosts`（server 自己的檔，首次連線信任；DUT 重刷後刪掉該行）。
 
 ## 檢查（commit 前三項都要通過；在 `qcom-cmp180/` 資料夾執行，範圍是這個專案全部的程式與測試）
 ```

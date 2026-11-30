@@ -3,7 +3,7 @@
 Every transport sends lines ending in LF only (busybox takes CR LF as two Enter presses, bench) and decides that a
 line has finished when the prompt appears after the echoed command (background programs keep printing after the
 prompt). Subclasses only connect, send bytes, receive what arrives within one poll interval and close.
-ssh and adb run the customer's ssh.exe / adb.exe as a child process (`ProcessShell`); no Python package is needed.
+ssh uses paramiko (`ssh.SshShell`); adb runs the customer's adb.exe as a child process (`ProcessShell`).
 """
 
 import logging
@@ -245,7 +245,7 @@ def run_commands(shell: Shell, commands: Iterable[str], timeout_s: float) -> lis
 
 
 class ProcessShell(Shell):
-    """A shell reached through a client program (ssh.exe, adb.exe) whose stdin / stdout are pipes."""
+    """A shell reached through a client program (adb.exe) whose stdin / stdout are pipes."""
 
     def __init__(self, prompt: str) -> None:
         """Start without a process.

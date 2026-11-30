@@ -341,9 +341,25 @@ def test_ssh_transport(tmp_path: Path) -> None:
     path = write_transport(tmp_path, '[transport]\ntype = "ssh"\nhost = "192.168.1.250"\nusername = "root"\n'
                                      'identity_file = "keys/id_ed25519"\nprompt = "root@RBE780:"\n')
     dut = load_dut_config(load_settings(path))
-    assert dut.transport == SshTransport(host="192.168.1.250", port=22, username="root",
-                                         identity_file=tmp_path / "keys" / "id_ed25519", ssh_path=None,
-                                         prompt="root@RBE780:")
+    assert dut.transport == SshTransport(host="192.168.1.250", port=22, username="root", password=None,
+                                         identity_file=tmp_path / "keys" / "id_ed25519", prompt="root@RBE780:")
+
+
+@pytest.mark.parametrize("password", [" S3cret pw! ", ""])
+def test_ssh_password(tmp_path: Path, password: str) -> None:
+    """password is kept exactly as written ("" = no password) and never shows in the repr of the settings.
+
+    Args:
+        tmp_path: pytest temporary folder.
+        password: Password in the DUT file.
+    """
+    path = write_transport(tmp_path, '[transport]\ntype = "ssh"\nhost = "h"\nport = 2222\nusername = "root"\n'
+                                     f'password = "{password}"\nprompt = "#"\n')
+    dut = load_dut_config(load_settings(path))
+    assert dut.transport == SshTransport(host="h", port=2222, username="root", password=password,
+                                         identity_file=None, prompt="#")
+    if password:
+        assert password not in repr(dut) and password not in repr(dut.transport)
 
 
 def test_adb_transport(tmp_path: Path) -> None:
@@ -358,11 +374,12 @@ def test_adb_transport(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(("transport", "message"), [
-    ('type = "ssh"\nhost = "h"\nusername = "root"\npassword = "x"\nprompt = "#"\n',
-     r"password in \[transport\] is not supported.*key only"),
+    ('type = "ssh"\nhost = "h"\nusername = "root"\npassword = 1234\nprompt = "#"\n',
+     r'password in \[transport\] must be text in double quotes.*password = "" for a DUT user with no password'),
     ('type = "ssh"\nhost = "h"\nprompt = "#"\n', r"missing username in \[transport\]"),
-    ('type = "ssh"\nhost = "h"\nusername = "root"\nprompt = "#"\nserial = "x"\n',
-     r"unknown key\(s\) serial in \[transport\]\. Allowed keys: host, identity_file, port, prompt, ssh_path, type"),
+    ('type = "ssh"\nhost = "h"\nusername = "root"\nprompt = "#"\nssh_path = "C:/ssh.exe"\n',
+     r"unknown key\(s\) ssh_path in \[transport\]\. Allowed keys: host, identity_file, password, port, prompt, type"),
+    ('type = "telnet"\nhost = "h"\npassword = "x"\nprompt = "#"\n', r"unknown key\(s\) password in \[transport\]"),
     ('type = "adb"\nhost = "h"\nprompt = "#"\n', r"unknown key\(s\) host in \[transport\]"),
     ('type = "adb"\nserial = "abc"\nconnect = "10.0.0.2:5555"\nprompt = "#"\n', "not both"),
     ('type = "adb"\nserial = ""\nprompt = "#"\n', r"serial in \[transport\] is empty"),

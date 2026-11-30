@@ -4,6 +4,8 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+# 32-bit Python is required (x86 QMSL DLL); cryptography (paramiko) warns about it at import.
+filterwarnings = ["ignore:You are using cryptography on a 32-bit Python:UserWarning"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -11,6 +13,10 @@ files = ["qcom_cmp180_mcp", "tests"]
 disallow_untyped_defs = true
 warn_unused_ignores = true
 warn_return_any = true
+
+[[tool.mypy.overrides]]
+module = ["paramiko", "paramiko.*"]  # no type hints or stubs
+ignore_missing_imports = true
 
 [tool.pylint.main]
 py-version = "3.12"

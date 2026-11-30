@@ -1,7 +1,7 @@
-"""Tests for the DUT shells (telnet, ssh, adb) and the shared line sending, without a real DUT, ssh.exe or adb.exe.
+"""Tests for the DUT shells (telnet, adb) and the shared line sending, without a real DUT or adb.exe (ssh: test_ssh.py).
 
-telnet talks to a socket server in a thread; ssh and adb run tests/fake_shell_process.py in place of the client
-program, so the real pipes, reader threads and process exit handling are exercised.
+telnet talks to a socket server in a thread; adb runs tests/fake_shell_process.py in place of the client program,
+so the real pipes, reader threads and process exit handling are exercised.
 """
 
 import socket
@@ -15,10 +15,8 @@ from typing import Any
 import pytest
 
 from qcom_cmp180_mcp import adb as adb_module
-from qcom_cmp180_mcp import ssh as ssh_module
 from qcom_cmp180_mcp.adb import AdbShell
 from qcom_cmp180_mcp.shell import MAX_LINE_OUTPUT_CHARS, ShellError, run_commands
-from qcom_cmp180_mcp.ssh import SshShell
 from qcom_cmp180_mcp.telnet import DO, IAC, WONT, TelnetShell
 
 FAKE_PROCESS = Path(__file__).with_name("fake_shell_process.py")
@@ -101,14 +99,14 @@ def test_telnet_cannot_connect() -> None:
 
 @pytest.fixture(name="client")
 def fixture_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
-    """Run tests/fake_shell_process.py whenever the code starts ssh.exe / adb.exe.
+    """Run tests/fake_shell_process.py whenever the code starts adb.exe.
 
     Args:
         tmp_path: pytest temporary folder.
         monkeypatch: Replaces subprocess.Popen (subprocess.run uses it too) and sets FAKE_ARGV_FILE.
 
     Yields:
-        Path: A dummy client program path to pass as ssh_path / adb_path; its arguments go to `<tmp>/argv.txt`.
+        Path: A dummy client program path to pass as adb_path; its arguments go to `<tmp>/argv.txt`.
     """
     real_popen = subprocess.Popen
 
@@ -144,89 +142,23 @@ def client_args(tmp_path: Path) -> list[str]:
     return (tmp_path / "argv.txt").read_text(encoding="utf-8").split()
 
 
-def ssh_shell(program: Path, identity_file: Path | None = None) -> SshShell:
-    """Return an SshShell that starts the fake client.
-
-    Args:
-        program: Dummy ssh.exe.
-        identity_file: Key file or None.
-
-    Returns:
-        SshShell: Not yet open.
-    """
-    return SshShell("10.0.0.9", 2222, "root", identity_file, program, PROMPT)
-
-
-def test_ssh_runs_commands(client: Path, tmp_path: Path) -> None:
-    """ssh starts with -tt, BatchMode and the key; lines run until the first one without prompt."""
-    key = tmp_path / "id_ed25519"
-    key.write_text("key", encoding="utf-8")
-    with ssh_shell(client, key) as shell:
-        results = run_commands(shell, ["uname -a", "bg", "hang", "never sent"], 1.0)
-    assert [(result.line, result.prompt_returned) for result in results] == [
-        ("uname -a", True), ("bg", True), ("hang", False)]
-    assert "ran uname -a" in results[0].output
-    assert "log printed after the prompt" in results[1].output
-    assert all("CR received" not in result.output for result in results)
-    assert client_args(tmp_path) == ["-tt", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", "-p", "2222",
-                                     "-i", str(key), "root@10.0.0.9"]
-
-
-def test_run_commands_truncates_output(client: Path) -> None:
+def test_run_commands_truncates_output(client: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Each line's output keeps only its last MAX_LINE_OUTPUT_CHARS characters."""
-    with ssh_shell(client) as shell:
+    monkeypatch.setenv("FAKE_ADB_DEVICES", "abc123\tdevice")
+    with AdbShell(client, None, None, PROMPT) as shell:
         results = run_commands(shell, ["x" * (2 * MAX_LINE_OUTPUT_CHARS)], 2.0)
     assert results[0].prompt_returned and len(results[0].output) == MAX_LINE_OUTPUT_CHARS
     assert results[0].output.endswith("root@DUT:~# ")
 
 
-def test_ssh_exit_during_command(client: Path) -> None:
-    """When ssh exits during a line, the run stops there and tells why."""
-    with ssh_shell(client) as shell:
-        results = run_commands(shell, ["die", "never sent"], 2.0)
-    assert len(results) == 1 and not results[0].prompt_returned
-    assert "exit code 3" in results[0].error and "connection lost" in results[0].error
-
-
-@pytest.mark.parametrize(("mode", "message"), [
-    ("denied", r"SSH login to root@10\.0\.0\.9 was refused \(only key login is supported"),
-    ("hostkey", r"host key check.*Connect once by hand.*ssh -p 2222 root@10\.0\.0\.9"),
-    ("unreachable", r"Cannot reach the DUT at 10\.0\.0\.9:2222 over SSH: .*Connection timed out"),
-])
-def test_ssh_login_errors(client: Path, monkeypatch: pytest.MonkeyPatch, mode: str, message: str) -> None:
-    """Login refused, unknown host key and unreachable host are told apart.
-
-    Args:
-        client: Dummy ssh.exe.
-        monkeypatch: Sets FAKE_SHELL_MODE.
-        mode: Fake failure.
-        message: Expected part of the error message.
-    """
-    monkeypatch.setenv("FAKE_SHELL_MODE", mode)
-    with pytest.raises(ShellError, match=message):
-        ssh_shell(client).open()
-
-
 def test_wrong_prompt(client: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A shell that never shows the prompt is reported with the prompt setting to check."""
+    monkeypatch.setenv("FAKE_ADB_DEVICES", "abc123\tdevice")
     monkeypatch.setenv("FAKE_SHELL_MODE", "silent")
-    shell = ssh_shell(client)
+    shell = AdbShell(client, None, None, PROMPT)
     with pytest.raises(ShellError, match=r'did not show the prompt "root@DUT:" within 1 s'):
         shell.open(timeout_s=1.0)
     assert shell.process is None
-
-
-def test_ssh_missing_programs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Missing ssh.exe (at ssh_path or on PATH) and a missing key file are reported."""
-    with pytest.raises(ShellError, match=r"ssh\.exe not found at .*OpenSSH Client"):
-        ssh_shell(tmp_path / "ssh.exe").open()
-    monkeypatch.setattr(ssh_module.shutil, "which", lambda name: None)
-    with pytest.raises(ShellError, match=r"ssh\.exe was not found on PATH"):
-        SshShell("10.0.0.9", 22, "root", None, None, PROMPT).open()
-    program = tmp_path / "ssh.exe"
-    program.write_bytes(b"")
-    with pytest.raises(ShellError, match=r"SSH key file not found"):
-        ssh_shell(program, tmp_path / "missing_key").open()
 
 
 def test_adb_single_device(client: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
