@@ -59,6 +59,16 @@ def test_import_list_toc_table_and_search(data_dir: Path, tmp_path: Path) -> Non
     assert cli.run(["search", "nothing", "here"]).startswith("No match")
 
 
+def test_reimport_from_another_file_is_reported(data_dir: Path, tmp_path: Path) -> None:
+    """Replacing a standard with a file of another name says so; re-importing the same file does not."""
+    import_fake(tmp_path)
+    assert data_dir.is_dir()
+    assert "replaced" not in import_fake(tmp_path)
+    other = tmp_path / "other.pdf"
+    other.write_bytes(b"%PDF-fake")
+    assert "It replaced the earlier import from zz.pdf" in cli.run(["import", str(other)])
+
+
 def test_get_clause_pages_through_long_text(data_dir: Path, tmp_path: Path) -> None:
     """A long clause is returned in parts; following the cursors returns every line exactly once."""
     import_fake(tmp_path)

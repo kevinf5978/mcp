@@ -62,6 +62,10 @@ HEADING_WRAP = 1.5
 CONTINUED_TITLE = re.compile(r"\(continued\)$", re.IGNORECASE)
 TOC_LINE = re.compile(r"(?:\.\s*){5,}\s*\S*\d+\s*$")
 DOC_ID = re.compile(r"IEEE Std 802\.11[a-z]{0,3}-\d{4}")
+# The title page prints the designation alone on a line ("IEEE Std 802.11bh™-2024"); an amendment's running
+# headers may name the standard it amends instead (802.11bh-2024 headers read "IEEE Std 802.11-2024").
+TITLE_DOC_ID = re.compile(r"IEEE Std 802\.11[a-z]{0,3}™?-\d{4}")
+TITLE_PAGES = 5
 CONTINUED = re.compile(r"^\(continued\)$", re.IGNORECASE)
 
 
@@ -209,6 +213,7 @@ class DocumentBuilder:
         self._open_line: tuple[str, int, float, float] | None = None
         self._restarted: str | None = None
         self._header_lines: list[str] = []
+        self._title_doc_id: str | None = None
         self._page_count = 0
         self._duplicates = 0
         self._untitled_regions = 0
@@ -221,6 +226,9 @@ class DocumentBuilder:
         """
         self._page_count += 1
         self._header_lines.extend(layout.header_lines)
+        if self._title_doc_id is None and self._page_count <= TITLE_PAGES:
+            self._title_doc_id = next((line.text.strip().replace("™", "") for line in layout.lines
+                                       if TITLE_DOC_ID.fullmatch(line.text.strip())), None)
         events: list[tuple[float, int, TextLine | TableBlock]] = [(line.top, 0, line) for line in layout.lines]
         events += [(table.top, 1, table) for table in layout.tables]
         pending_title: tuple[str, str] | None = None
@@ -471,7 +479,8 @@ class DocumentBuilder:
         """Return the assembled document.
 
         Args:
-            doc_id: Designation to use; detected from the running headers when None.
+            doc_id: Designation to use; when None, the one printed alone on a line of the first pages (title page),
+                else the most frequent one in the running headers.
 
         Returns:
             The SpecDocument.
@@ -480,10 +489,11 @@ class DocumentBuilder:
             ValueError: When no designation is found, or no clause heading was recognised (scanned PDF or an
                 unexpected layout); the caller must then keep the existing index.
         """
-        resolved = doc_id or detect_doc_id(self._header_lines)
+        resolved = doc_id or self._title_doc_id or detect_doc_id(self._header_lines)
         if not resolved:
             raise ValueError(
-                "Could not find 'IEEE Std 802.11...' in the page headers; pass the document id explicitly."
+                "Could not find 'IEEE Std 802.11...' on the title page or in the page headers; "
+                "pass the document id explicitly."
             )
         if not self._clauses:
             raise ValueError(

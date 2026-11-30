@@ -207,12 +207,19 @@ def run_import(args: argparse.Namespace, index_path: Path) -> str:
     if args.doc_id and len(args.pdfs) > 1:
         raise SpecError("--doc-id can only be used when importing one PDF.")
     imports = [parse_pdf(pdf_path, args.doc_id) for pdf_path in args.pdfs]
+    previous = ({spec.doc_id: spec.file_name for spec in SpecIndex(index_path).list_specs()}
+                if index_path.exists() else {})
     import_documents(index_path, imports)
-    return "\n".join(
-        f"Imported {item.document.doc_id} from {item.file_name}: {item.document.page_count} pages, "
-        f"{len(item.document.clauses)} clauses, {len(item.document.tables)} tables"
-        for item in imports
-    )
+    lines = []
+    for item in imports:
+        line = (f"Imported {item.document.doc_id} from {item.file_name}: {item.document.page_count} pages, "
+                f"{len(item.document.clauses)} clauses, {len(item.document.tables)} tables")
+        replaced = previous.get(item.document.doc_id)
+        if replaced and replaced != item.file_name:
+            line += (f". It replaced the earlier import from {replaced}; if that is wrong, import with "
+                     "--doc-id, then import the earlier file again")
+        lines.append(line)
+    return "\n".join(lines)
 
 
 def run_query(args: argparse.Namespace, index: SpecIndex) -> str:

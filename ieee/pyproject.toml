@@ -30,7 +30,7 @@ source-roots = ["src", "."]
 max-line-length = 120
 
 [tool.pylint.design]
-max-attributes = 12
+max-attributes = 13
 max-args = 6
 max-positional-arguments = 6
 max-locals = 18

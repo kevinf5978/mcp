@@ -136,6 +136,29 @@ def test_doc_id_detection_and_error() -> None:
     assert builder.build("IEEE Std 802.11-2024").doc_id == "IEEE Std 802.11-2024"
 
 
+def test_title_page_designation_wins_over_headers() -> None:
+    """An amendment whose running headers name the base standard (as 802.11bh-2024 does) takes the designation printed
+    alone on its title page, without the trademark sign; "(Amendment to ...)" lines and later pages do not count."""
+    builder = DocumentBuilder()
+    builder.add_page(make_page(1, [(70, "SDRADNATS", False)], header=""))
+    builder.add_page(make_page(2, [(70, "IEEE Std 802.11zz™-2030", True),
+                                   (90, "(Amendment to IEEE Std 802.11™-2028)", False)], header=""))
+    for page in range(3, 8):
+        builder.add_page(make_page(page, [(70, f"9.{page} Part", True)], header="IEEE Std 802.11-2028"))
+    assert builder.build().doc_id == "IEEE Std 802.11zz-2030"
+
+    late = DocumentBuilder()
+    for page in range(1, 7):
+        late.add_page(make_page(page, [(70, f"9.{page} Part", True)], header="IEEE Std 802.11-2028"))
+    late.add_page(make_page(7, [(70, "IEEE Std 802.11zz™-2030", False)], header="IEEE Std 802.11-2028"))
+    assert late.build().doc_id == "IEEE Std 802.11-2028"
+
+    base = DocumentBuilder()
+    base.add_page(make_page(1, [(70, "IEEE Std 802.11™-2028", True)], header=""))
+    base.add_page(make_page(2, [(70, "9.1 Part", True)], header="IEEE Std 802.11-2028"))
+    assert base.build().doc_id == "IEEE Std 802.11-2028"
+
+
 @pytest.mark.parametrize(
     ("cell", "expected"),
     [(None, ""), ("", ""), ("1024-\nQAM", "1024-QAM"), ("Relative\nconstellation", "Relative constellation")],
