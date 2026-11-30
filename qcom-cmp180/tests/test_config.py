@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from qcom_cmp180_mcp.config import DEFAULT_QMSL_DLL, ConfigError, Radio, load_dut_config, load_settings
+from qcom_cmp180_mcp.config import (DEFAULT_QMSL_DLL, AdbTransport, ConfigError, Radio, SshTransport,
+                                    TelnetTransport, load_dut_config, load_settings)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_LINES = {
@@ -269,7 +270,7 @@ def test_relative_paths_start_at_the_settings_folder(tmp_path: Path) -> None:
 def test_dut_file_values(tmp_path: Path) -> None:
     """Every DUT file value is read; blank and # lines are left out of the commands; telnet port defaults to 23."""
     dut = load_dut_config(load_settings(write_dut_files(tmp_path, DUT_TEXT)))
-    assert (dut.host, dut.port, dut.prompt) == ("192.168.1.250", 23, "root@RBE780:")
+    assert dut.transport == TelnetTransport(host="192.168.1.250", port=23, prompt="root@RBE780:")
     assert dut.commands == ("wifi down", "/usr/sbin/ftm -n -c /lib/firmware/ftm.conf &")
     assert (dut.command_timeout_s, dut.quts_match, dut.quts_wait_timeout_s) == (30.0, "192.168.1.250", 120.0)
     assert dut.dll_id == "QCN9224"
@@ -284,7 +285,9 @@ def test_dut_file_missing(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(("old", "new", "message"), [
-    ('type = "telnet"', 'type = "adb"', r'type = "adb" in \[transport\] is not supported in this version'),
+    ('type = "telnet"', 'type = "serial"',
+     r'type = "serial" in \[transport\] is not supported in this version; supported: telnet, ssh, adb'),
+    ('prompt = "root@RBE780:"', 'prompt = "root@RBE780:"\nusername = "root"', r"unknown key\(s\) username"),
     ("[qmsl]", "[qmls]", r"unknown section\(s\) qmls"),
     ("instance = 1", "instance = -1", r"instance in \[radio\.5g\] must be a whole number >= 0"),
     ("[radio.5g]", "[radio.5ghz]", r"unknown table \[radio\.5ghz\]"),
@@ -310,4 +313,69 @@ def test_dut_file_without_radio(tmp_path: Path) -> None:
     """A DUT file without any [radio.*] table says which tables to add."""
     settings = load_settings(write_dut_files(tmp_path, DUT_TEXT.split("[radio.5g]", maxsplit=1)[0]))
     with pytest.raises(ConfigError, match=r"missing \[radio\.2g\], \[radio\.5g\] or \[radio\.6g\]"):
+        load_dut_config(settings)
+
+
+TELNET_TRANSPORT = """[transport]
+type = "telnet"
+host = "192.168.1.250"
+prompt = "root@RBE780:"
+"""
+
+
+def write_transport(tmp_path: Path, transport: str) -> Path:
+    """Write settings and a DUT file whose [transport] table is replaced.
+
+    Args:
+        tmp_path: pytest temporary folder.
+        transport: New [transport] table text.
+
+    Returns:
+        Path: The settings file.
+    """
+    return write_dut_files(tmp_path, DUT_TEXT.replace(TELNET_TRANSPORT, transport, 1))
+
+
+def test_ssh_transport(tmp_path: Path) -> None:
+    """ssh reads host, username and the key file (relative to the DUT file); the port defaults to 22."""
+    path = write_transport(tmp_path, '[transport]\ntype = "ssh"\nhost = "192.168.1.250"\nusername = "root"\n'
+                                     'identity_file = "keys/id_ed25519"\nprompt = "root@RBE780:"\n')
+    dut = load_dut_config(load_settings(path))
+    assert dut.transport == SshTransport(host="192.168.1.250", port=22, username="root",
+                                         identity_file=tmp_path / "keys" / "id_ed25519", ssh_path=None,
+                                         prompt="root@RBE780:")
+
+
+def test_adb_transport(tmp_path: Path) -> None:
+    """adb needs only the prompt; adb_path, serial and connect may be left out."""
+    dut = load_dut_config(load_settings(write_transport(tmp_path, '[transport]\ntype = "adb"\nprompt = "#"\n')))
+    assert dut.transport == AdbTransport(adb_path=None, serial=None, connect=None, prompt="#")
+    path = write_transport(tmp_path, '[transport]\ntype = "adb"\nadb_path = "C:/platform-tools/adb.exe"\n'
+                                     'connect = "192.168.1.250:5555"\nprompt = "#"\n')
+    dut = load_dut_config(load_settings(path))
+    assert dut.transport == AdbTransport(adb_path=Path("C:/platform-tools/adb.exe"), serial=None,
+                                         connect="192.168.1.250:5555", prompt="#")
+
+
+@pytest.mark.parametrize(("transport", "message"), [
+    ('type = "ssh"\nhost = "h"\nusername = "root"\npassword = "x"\nprompt = "#"\n',
+     r"password in \[transport\] is not supported.*key only"),
+    ('type = "ssh"\nhost = "h"\nprompt = "#"\n', r"missing username in \[transport\]"),
+    ('type = "ssh"\nhost = "h"\nusername = "root"\nprompt = "#"\nserial = "x"\n',
+     r"unknown key\(s\) serial in \[transport\]\. Allowed keys: host, identity_file, port, prompt, ssh_path, type"),
+    ('type = "adb"\nhost = "h"\nprompt = "#"\n', r"unknown key\(s\) host in \[transport\]"),
+    ('type = "adb"\nserial = "abc"\nconnect = "10.0.0.2:5555"\nprompt = "#"\n', "not both"),
+    ('type = "adb"\nserial = ""\nprompt = "#"\n', r"serial in \[transport\] is empty"),
+    ('type = "adb"\n', r"missing prompt in \[transport\]"),
+])
+def test_transport_mistakes(tmp_path: Path, transport: str, message: str) -> None:
+    """Each transport type accepts only its own keys and reports what to fix.
+
+    Args:
+        tmp_path: pytest temporary folder.
+        transport: [transport] body after the table header.
+        message: Expected part of the error message.
+    """
+    settings = load_settings(write_transport(tmp_path, "[transport]\n" + transport))
+    with pytest.raises(ConfigError, match=message):
         load_dut_config(settings)

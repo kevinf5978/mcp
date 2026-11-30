@@ -16,7 +16,13 @@ DEFAULT_SCPI_PORT = 5025
 DEFAULT_QMSL_DLL = Path(r"C:\Program Files (x86)\Qualcomm\QDART\QMSL\QMSL_MSVC10R.dll")
 CMP180_KEYS = {"host", "port", "meas_connector", "gen_connector", "meas_cable_loss_db", "gen_cable_loss_db"}
 DEFAULT_TELNET_PORT = 23
-SUPPORTED_TRANSPORTS = ("telnet",)
+DEFAULT_SSH_PORT = 22
+# [transport] keys per type; serial (needs pyserial) is not supported in this version.
+TRANSPORT_KEYS = {
+    "telnet": {"type", "host", "port", "prompt"},
+    "ssh": {"type", "host", "port", "username", "identity_file", "ssh_path", "prompt"},
+    "adb": {"type", "adb_path", "serial", "connect", "prompt"},
+}
 DUT_SECTIONS = {"transport", "ftm", "quts", "qmsl", "radio"}
 RADIO_BANDS = {"2g": "2.4", "5g": "5", "6g": "6"}
 
@@ -66,14 +72,65 @@ class Radio:
 
 
 @dataclass(frozen=True)
+class TelnetTransport:
+    """[transport] type = "telnet".
+
+    Attributes:
+        host: DUT address.
+        port: telnet port (23 when not given).
+        prompt: Shell prompt text, matched as a substring.
+    """
+
+    host: str
+    port: int
+    prompt: str
+
+
+@dataclass(frozen=True)
+class SshTransport:  # pylint: disable=too-many-instance-attributes  # one attribute per [transport] key
+    """[transport] type = "ssh" (key login only, through the Windows OpenSSH client).
+
+    Attributes:
+        host: DUT address.
+        port: SSH port (22 when not given).
+        username: Login user.
+        identity_file: Private key; None uses the ssh defaults.
+        ssh_path: ssh.exe; None searches PATH.
+        prompt: Shell prompt text, matched as a substring.
+    """
+
+    host: str
+    port: int
+    username: str
+    identity_file: Path | None
+    ssh_path: Path | None
+    prompt: str
+
+
+@dataclass(frozen=True)
+class AdbTransport:
+    """[transport] type = "adb".
+
+    Attributes:
+        adb_path: adb.exe; None searches PATH.
+        serial: Device serial; None when only one device is attached.
+        connect: "<IP>:<port>" for network adb (adb connect first, then used as the serial); None for USB.
+        prompt: Shell prompt text, matched as a substring.
+    """
+
+    adb_path: Path | None
+    serial: str | None
+    connect: str | None
+    prompt: str
+
+
+@dataclass(frozen=True)
 class DutConfig:  # pylint: disable=too-many-instance-attributes  # one attribute per DUT file value
     """Checked contents of the DUT file (DESIGN §5.2).
 
     Attributes:
         path: The DUT file.
-        host: DUT address for telnet.
-        port: telnet port.
-        prompt: Shell prompt text, matched as a substring.
+        transport: How to reach the DUT shell.
         commands: Lines that put the DUT into FTM, without blank and `#` lines.
         command_timeout_s: Longest wait for the prompt after one line.
         quts_match: Text the QUTS device description must contain.
@@ -83,9 +140,7 @@ class DutConfig:  # pylint: disable=too-many-instance-attributes  # one attribut
     """
 
     path: Path
-    host: str
-    port: int
-    prompt: str
+    transport: TelnetTransport | SshTransport | AdbTransport
     commands: tuple[str, ...]
     command_timeout_s: float
     quts_match: str
@@ -170,12 +225,6 @@ def load_dut_config(settings: Settings) -> DutConfig:
     if unknown:
         raise ConfigError(f"{path}: unknown section(s) {', '.join(unknown)}. "
                           f"Allowed sections: {', '.join(sorted(DUT_SECTIONS))}. Check the spelling.")
-    transport = _section(data, "transport", path)
-    kind = _text(transport, "transport", "type", path)
-    if kind not in SUPPORTED_TRANSPORTS:
-        raise ConfigError(f'{path}: type = "{kind}" in [transport] is not supported in this version; '
-                          f"supported: {', '.join(SUPPORTED_TRANSPORTS)}.")
-    _reject_unknown_keys(transport, "transport", {"type", "host", "port", "prompt"}, path)
     ftm = _section(data, "ftm", path)
     _reject_unknown_keys(ftm, "ftm", {"commands", "command_timeout_s"}, path)
     commands = tuple(line.strip() for line in _text(ftm, "ftm", "commands", path).splitlines()
@@ -186,9 +235,7 @@ def load_dut_config(settings: Settings) -> DutConfig:
     _reject_unknown_keys(qmsl, "qmsl", {"dll_id"}, path)
     return DutConfig(
         path=path,
-        host=_text(transport, "transport", "host", path),
-        port=_port(transport, "transport", DEFAULT_TELNET_PORT, path),
-        prompt=_text(transport, "transport", "prompt", path),
+        transport=_transport(_section(data, "transport", path), path),
         commands=commands,
         command_timeout_s=_seconds(ftm, "ftm", "command_timeout_s", path),
         quts_match=_text(quts, "quts", "match", path),
@@ -196,6 +243,48 @@ def load_dut_config(settings: Settings) -> DutConfig:
         dll_id=_text(qmsl, "qmsl", "dll_id", path),
         radios=_radios(data, path),
     )
+
+
+def _transport(table: dict[str, Any], path: Path) -> TelnetTransport | SshTransport | AdbTransport:
+    """Read the [transport] table; the allowed keys depend on type.
+
+    Args:
+        table: The [transport] table.
+        path: DUT file, for relative paths and the error message.
+
+    Returns:
+        TelnetTransport | SshTransport | AdbTransport: The checked transport.
+
+    Raises:
+        ConfigError: Unsupported type, a key that type does not use (password for ssh: key login only),
+            or a missing or wrong value.
+    """
+    kind = _text(table, "transport", "type", path)
+    if kind not in TRANSPORT_KEYS:
+        raise ConfigError(f'{path}: type = "{kind}" in [transport] is not supported in this version; '
+                          f"supported: {', '.join(TRANSPORT_KEYS)}.")
+    if kind == "ssh" and "password" in table:
+        raise ConfigError(f"{path}: password in [transport] is not supported: this version logs in to SSH with a "
+                          "key only. Remove password, put your public key on the DUT (~/.ssh/authorized_keys) and "
+                          'set identity_file = "<private key file>" (or leave it out to use the ssh defaults).')
+    _reject_unknown_keys(table, "transport", TRANSPORT_KEYS[kind], path)
+    prompt = _text(table, "transport", "prompt", path)
+    if kind == "telnet":
+        return TelnetTransport(host=_text(table, "transport", "host", path),
+                               port=_port(table, "transport", DEFAULT_TELNET_PORT, path), prompt=prompt)
+    if kind == "ssh":
+        return SshTransport(host=_text(table, "transport", "host", path),
+                            port=_port(table, "transport", DEFAULT_SSH_PORT, path),
+                            username=_text(table, "transport", "username", path),
+                            identity_file=_optional_path(table, "transport", "identity_file", path),
+                            ssh_path=_optional_path(table, "transport", "ssh_path", path), prompt=prompt)
+    serial = _text(table, "transport", "serial", path) if "serial" in table else None
+    connect = _text(table, "transport", "connect", path) if "connect" in table else None
+    if serial and connect:
+        raise ConfigError(f"{path}: set serial or connect in [transport], not both: with connect (network adb) the "
+                          "address is used as the serial.")
+    return AdbTransport(adb_path=_optional_path(table, "transport", "adb_path", path), serial=serial,
+                        connect=connect, prompt=prompt)
 
 
 def _radios(data: dict[str, Any], path: Path) -> dict[str, Radio]:
@@ -432,14 +521,32 @@ def _seconds(table: dict[str, Any], section: str, key: str, config_path: Path) -
     return float(value)
 
 
-def _file_path(table: dict[str, Any], section: str, key: str, config_path: Path) -> Path:
-    """Return a file path; a relative path is taken from the folder of the settings file.
+def _optional_path(table: dict[str, Any], section: str, key: str, config_path: Path) -> Path | None:
+    """Return an optional file path (see _file_path), or None when the key is left out.
 
     Args:
         table: Table that holds the key.
         section: Table name for the error message.
         key: Key to read.
-        config_path: Settings file, for relative paths and the error message.
+        config_path: File that holds the table, for relative paths and the error message.
+
+    Returns:
+        Path | None: The file path, or None.
+
+    Raises:
+        ConfigError: The value is not text or is empty.
+    """
+    return _file_path(table, section, key, config_path) if key in table else None
+
+
+def _file_path(table: dict[str, Any], section: str, key: str, config_path: Path) -> Path:
+    """Return a file path; a relative path is taken from the folder of the file that holds it.
+
+    Args:
+        table: Table that holds the key.
+        section: Table name for the error message.
+        key: Key to read.
+        config_path: Settings file or DUT file, for relative paths and the error message.
 
     Returns:
         Path: The file path (not checked for existence here; the user of the file reports a missing file).

@@ -47,7 +47,9 @@ MEASURE_TX_DESCRIPTION = (
     "IEEE 802.11-2024: EVM (limit by modulation and coding rate), center frequency error and symbol clock error "
     "(ppm). Burst and peak power are reported, not judged; all powers are at the DUT (cable loss compensated). "
     "The DUT must already transmit continuously with exactly these settings: this tool does not control the DUT. "
-    "One spatial stream; 11a/11g take rate_mbps, 11n/11ac/11ax (HE SU) take mcs. channel is the IEEE channel "
+    "One spatial stream; 11a/11g take rate_mbps, 11n/11ac/11ax (HE SU) take mcs. 11ax MCS 12/13 (4096-QAM) is a "
+    "vendor extension outside IEEE 802.11-2024 (HE MCS 0-11): its EVM is reported but not judged, so the overall "
+    "verdict is at best NOT JUDGED; frequency and symbol clock errors are judged. channel is the IEEE channel "
     "number of the channel center (5 GHz 40 MHz: 38, 46, ...; 80 MHz: 42, 58, 106, 122, 138, 155, 171). "
     "Takes about 2-20 s; other calls are refused while it runs. Settings changed in the CMP180 web GUI during "
     "the measurement change the instrument. The first CMP180 call opens the CMP180 web GUI."
@@ -246,7 +248,8 @@ def create_server(config_path: Path | None) -> MCPServer:
         bandwidth_mhz: Annotated[Literal[20, 40, 80, 160], Field(description="Channel bandwidth in MHz.")],
         standard: Annotated[Literal["11a", "11g", "11n", "11ac", "11ax"],
                             Field(description="11a (5 GHz) / 11g (2.4 GHz) OFDM, 11n HT, 11ac VHT, 11ax HE SU.")],
-        mcs: Annotated[int | None, Field(description="11n 0-7, 11ac 0-9, 11ax 0-11; empty for 11a/11g.")] = None,
+        mcs: Annotated[int | None, Field(
+            description="11n 0-7, 11ac 0-9, 11ax 0-13 (12/13 = 4096-QAM, EVM not judged); empty for 11a/11g.")] = None,
         rate_mbps: Annotated[float | None, Field(
             description="11a/11g: 6, 9, 12, 18, 24, 36, 48 or 54; empty for the others.")] = None,
     ) -> dict[str, Any]:

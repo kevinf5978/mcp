@@ -9,6 +9,8 @@ Everything here comes from IEEE Std 802.11-2024 (limits and clause numbers only;
 - Center frequency and symbol clock tolerance: 17.3.9.5 / 17.3.9.6, 18.4.7.4 / 18.4.7.5, 19.3.18.4 / 19.3.18.6,
   21.3.17.3, 27.3.21.3.
 First version: OFDM standards, one spatial stream, no DCM (user default 2026-11-27, DESIGN §11).
+HE MCS 12 / 13 (4096-QAM) are accepted (user 2026-11-30) although IEEE 802.11-2024 defines HE MCS 0-11 only:
+they are a vendor extension, so EVM has no IEEE limit and is not judged; the frequency items are judged as usual.
 """
 
 from collections.abc import Callable
@@ -18,8 +20,10 @@ IEEE = "IEEE 802.11-2024"
 MIN_PPDUS = 20
 MIN_DATA_SYMBOLS = 16
 # Modulation codes as the CMP180 reports them (Mod_Type of MODulation:AVERage?, e.g. "BPSK12" = BPSK rate 1/2).
+# 4096-QAM: 4KQ34 / 4KQ56 as listed in RsCMPX_WlanMeas enum ModulationTypeD (not yet seen on the bench).
 MCS_MODULATIONS = ("BPSK12", "QPSK12", "QPSK34", "16Q12", "16Q34", "64Q23", "64Q34", "64Q56",
-                   "256Q34", "256Q56", "1KQ34", "1KQ56")
+                   "256Q34", "256Q56", "1KQ34", "1KQ56", "4KQ34", "4KQ56")
+IEEE_MAX_HE_MCS = 11
 LEGACY_RATE_MODULATIONS = {6: "BPSK12", 9: "BPSK34", 12: "QPSK12", 18: "QPSK34", 24: "16Q12", 36: "16Q34",
                            48: "64Q23", 54: "64Q34"}
 EVM_LIMIT_DB = {"BPSK12": -5.0, "BPSK34": -8.0, "QPSK12": -10.0, "QPSK34": -13.0, "16Q12": -16.0, "16Q34": -19.0,
@@ -47,6 +51,7 @@ class StandardSpec:
         cmp180_standard: CMP180 `ISIGnal:STANdard` value.
         bandwidths_mhz: Band -> allowed bandwidths; bands not listed are not allowed.
         max_mcs: Highest MCS for one spatial stream; None for standards that use legacy rates (Mbit/s).
+            11ax allows 12 / 13 (4096-QAM vendor extension) beyond the IEEE HE MCS 0-11.
         evm_reference: Clause and table of the EVM limit.
         tolerance_ppm: Band -> center frequency and symbol clock tolerance, ppm.
         tolerance_reference: Clauses of the tolerances.
@@ -68,7 +73,7 @@ STANDARDS = {
                         {"2.4": 25.0, "5": 20.0}, "19.3.18.4, 19.3.18.6"),
     "11ac": StandardSpec("VHTofdm", {"5": (20, 40, 80, 160)}, 9, "21.3.17.4.3, Table 21-24", {"5": 20.0},
                          "21.3.17.3"),
-    "11ax": StandardSpec("HEOFdm", {"2.4": (20, 40), "5": (20, 40, 80, 160), "6": (20, 40, 80, 160)}, 11,
+    "11ax": StandardSpec("HEOFdm", {"2.4": (20, 40), "5": (20, 40, 80, 160), "6": (20, 40, 80, 160)}, 13,
                          "27.3.21.4.3, Table 27-56 (HE SU PPDU)", {"2.4": 25.0, "5": 20.0, "6": 20.0}, "27.3.21.3"),
 }
 
@@ -240,6 +245,8 @@ def judge_tx(settings: TxSettings, modulation: str | None, evm_all_db: float | N
              freq_error_hz: float | None, clock_error_ppm: float | None) -> list[Check]:
     """Judge EVM, center frequency error and symbol clock error against the IEEE limits.
 
+    EVM of HE MCS 12 / 13 (4096-QAM) is NOT JUDGED: IEEE 802.11-2024 has no HE limit for it.
+
     Args:
         settings: Checked TX settings.
         modulation: Modulation code the CMP180 detected; EVM is judged only when it equals the expected one.
@@ -251,9 +258,15 @@ def judge_tx(settings: TxSettings, modulation: str | None, evm_all_db: float | N
         list[Check]: EVM, center frequency error and symbol clock error.
     """
     spec = settings.spec
-    evm_limit = EVM_LIMIT_DB[settings.modulation]
-    evm = Check("EVM (all carriers)", evm_all_db, "dB", f"<= {evm_limit:g}",
-                _verdict(evm_all_db, lambda value: value <= evm_limit), f"{IEEE} {spec.evm_reference}")
+    evm_limit = EVM_LIMIT_DB.get(settings.modulation)
+    if evm_limit is None:
+        evm = Check("EVM (all carriers)", evm_all_db, "dB", "none (no IEEE limit)", "NOT JUDGED",
+                    f"{IEEE} {spec.evm_reference}",
+                    f"HE MCS {settings.mcs} (4096-QAM) is a vendor extension: IEEE 802.11-2024 defines HE MCS "
+                    f"0-{IEEE_MAX_HE_MCS} only and has no EVM limit for it, so EVM is reported, not judged.")
+    else:
+        evm = Check("EVM (all carriers)", evm_all_db, "dB", f"<= {evm_limit:g}",
+                    _verdict(evm_all_db, lambda value: value <= evm_limit), f"{IEEE} {spec.evm_reference}")
     if modulation != settings.modulation:
         evm = replace(evm, verdict="NOT JUDGED",
                       note=f"The DUT sent modulation {modulation}, expected {settings.modulation} for the requested "

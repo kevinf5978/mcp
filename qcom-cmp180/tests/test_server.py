@@ -1,9 +1,11 @@
 """Tests for qcom_cmp180_mcp.server: tools through an in-process MCP client, and the real stdio start-up."""
 
 import sys
+import threading
 from collections.abc import Iterator
 from pathlib import Path
 
+import anyio
 import pytest
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
@@ -12,7 +14,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from qcom_cmp180_mcp import server as server_module
 from qcom_cmp180_mcp.cmp180 import SignalPath, TxMeasurement, parse_modulation
 from qcom_cmp180_mcp.wlan import resolve_tx_settings
-from tests.fake_cmp180 import FakeCmp180, ready_for_tx
+from tests.fake_cmp180 import BENCH_MODULATION, FakeCmp180, ready_for_tx
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -265,6 +267,65 @@ def test_tx_result_sync_error_mentions_no_signal() -> None:
     assert all("DUT not transmitting" in check["note"] for check in result["checks"])
     assert "-24.5 dBm" in result["notes"][0]
     assert result["measured"]["modulation"] is None
+
+
+def test_tx_result_4096_qam() -> None:
+    """HE MCS 12: the CMP180 code 4KQ34 matches, EVM is reported but NOT JUDGED, frequency items PASS."""
+    reply = BENCH_MODULATION.replace(",BPSK12,", ",4KQ34,", 1)
+    measurement = TxMeasurement(SignalPath("1.RF2.4", 22.0), 16.9, parse_modulation(reply))
+    result = server_module.tx_result(resolve_tx_settings("5", 157, 20, "11ax", 12, None), measurement)
+    assert result["verdict"] == "NOT JUDGED"
+    assert result["settings"]["expected_modulation"] == "4KQ34"
+    assert result["measured"]["modulation"] == "4KQ34"
+    assert [check["verdict"] for check in result["checks"]] == ["NOT JUDGED", "PASS", "PASS"]
+    assert "no EVM limit" in result["checks"][0]["note"]
+    assert "sent modulation" not in result["checks"][0]["note"]
+
+
+async def test_show_gui_while_measurement_runs(fake_settings: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """show_cmp180_gui is exempt from the one-call-at-a-time guard (user 2026-11-30); another measurement is refused.
+
+    Args:
+        fake_settings: Settings file pointing at the fake CMP180.
+        monkeypatch: Holds the measurement until the GUI call is done and replaces webbrowser.open.
+    """
+    started, release = threading.Event(), threading.Event()
+    real_measure = server_module.measure_wlan_tx
+
+    def held_measure(*args: object) -> TxMeasurement:
+        """Signal that the measurement runs, wait for the test, then measure on the fake.
+
+        Args:
+            *args: measure_wlan_tx arguments.
+
+        Returns:
+            TxMeasurement: The fake CMP180 measurement.
+        """
+        started.set()
+        release.wait(10)
+        return real_measure(*args)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(server_module, "measure_wlan_tx", held_measure)
+    monkeypatch.setattr(server_module.webbrowser, "open", lambda url: True)
+    arguments = {"band": "5", "channel": 157, "bandwidth_mhz": 20, "standard": "11ax", "mcs": 0}
+    results = {}
+    async with Client(server_module.create_server(fake_settings)) as client:
+
+        async def measure() -> None:
+            """Run the held measurement."""
+            results["measure"] = await client.call_tool("cmp180_measure_tx", arguments)
+
+        async with anyio.create_task_group() as group:
+            group.start_soon(measure)
+            assert await anyio.to_thread.run_sync(started.wait, 10)
+            gui = await client.call_tool("show_cmp180_gui")
+            second = await client.call_tool("cmp180_measure_tx", arguments)
+            release.set()
+    assert not gui.is_error and gui.structured_content is not None
+    assert gui.structured_content["url"] == "http://127.0.0.1/deviceui/workspace"
+    assert second.is_error
+    assert "cmp180_measure_tx is still running" in second.content[0].text  # type: ignore[union-attr]
+    assert not results["measure"].is_error
 
 
 def test_busy_guard_refuses_second_call() -> None:

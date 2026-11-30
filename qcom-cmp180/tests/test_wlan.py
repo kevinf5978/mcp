@@ -24,7 +24,7 @@ def test_center_frequency(band: str, channel: int, frequency: int) -> None:
 @pytest.mark.parametrize(("standard", "mcs", "rate", "modulation"), [
     ("11a", None, 6, "BPSK12"), ("11a", None, 9, "BPSK34"), ("11a", None, 54, "64Q34"),
     ("11n", 5, None, "64Q23"), ("11n", 7, None, "64Q56"), ("11ac", 8, None, "256Q34"),
-    ("11ax", 0, None, "BPSK12"), ("11ax", 11, None, "1KQ56"),
+    ("11ax", 0, None, "BPSK12"), ("11ax", 11, None, "1KQ56"), ("11ax", 12, None, "4KQ34"), ("11ax", 13, None, "4KQ56"),
 ])
 def test_expected_modulation(standard: str, mcs: int | None, rate: int | None, modulation: str) -> None:
     """The requested rate or MCS gives the modulation code the CMP180 reports.
@@ -70,7 +70,8 @@ def test_resolved_settings() -> None:
     (("5", 155, 20, "11ax", 0, None), "not a 20 MHz channel center"),
     (("5", 36, 20, "11a", 0, None), "uses a data rate"),
     (("5", 36, 20, "11a", None, 5.5), "needs rate_mbps"),
-    (("5", 36, 20, "11ax", None, None), "needs mcs 0-11"),
+    (("5", 36, 20, "11ax", None, None), "needs mcs 0-13"),
+    (("5", 36, 20, "11ax", 14, None), "needs mcs 0-13"),
     (("5", 36, 20, "11n", 8, None), "needs mcs 0-7"),
     (("5", 36, 20, "11ax", 0, 6), "not rate_mbps"),
     (("5", 36, 20, "11ac", 9, None), "Table 21-29"),
@@ -120,6 +121,39 @@ def test_judge_modulation_mismatch() -> None:
     assert checks[0].verdict == "NOT JUDGED"
     assert "expected 64Q56" in checks[0].note
     assert overall_verdict(checks) == "NOT JUDGED"
+
+
+@pytest.mark.parametrize(("mcs", "modulation"), [(12, "4KQ34"), (13, "4KQ56")])
+def test_judge_4096_qam_evm_not_judged(mcs: int, modulation: str) -> None:
+    """HE MCS 12 / 13 (4096-QAM): EVM is reported but not judged (no IEEE limit); the frequency items are judged.
+
+    Args:
+        mcs: HE MCS 12 or 13.
+        modulation: Code the CMP180 reports for that MCS.
+    """
+    settings = resolve_tx_settings("5", 155, 80, "11ax", mcs, None)
+    checks = judge_tx(settings, modulation, -40.1, 8254.0, 1.43)
+    assert [check.verdict for check in checks] == ["NOT JUDGED", "PASS", "PASS"]
+    assert checks[0].value == -40.1
+    assert checks[0].limit == "none (no IEEE limit)"
+    assert "vendor extension" in checks[0].note and "HE MCS 0-11" in checks[0].note
+    assert overall_verdict(checks) == "NOT JUDGED"
+
+
+def test_judge_4096_qam_frequency_still_fails() -> None:
+    """A frequency error beyond the tolerance still fails an MCS 13 measurement."""
+    settings = resolve_tx_settings("5", 157, 20, "11ax", 13, None)
+    checks = judge_tx(settings, "4KQ56", -40.0, 200e3, 1.0)
+    assert [check.verdict for check in checks] == ["NOT JUDGED", "FAIL", "PASS"]
+    assert overall_verdict(checks) == "FAIL"
+
+
+def test_judge_4096_qam_modulation_mismatch() -> None:
+    """MCS 13 requested but the DUT sends 1024-QAM: the note says the DUT sent another modulation."""
+    settings = resolve_tx_settings("5", 157, 20, "11ax", 13, None)
+    checks = judge_tx(settings, "1KQ56", -36.0, 8254.0, 1.43)
+    assert checks[0].verdict == "NOT JUDGED"
+    assert "sent modulation 1KQ56, expected 4KQ56" in checks[0].note
 
 
 def test_judge_missing_values() -> None:
