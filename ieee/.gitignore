@@ -3,6 +3,7 @@
 __pycache__/
 .pytest_cache/
 .mypy_cache/
+dist/
 
 # IEEE material and anything derived from it must never be committed:
 # source PDFs, page images, extracted text, indexes and notes live outside the repo

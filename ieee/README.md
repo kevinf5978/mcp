@@ -94,6 +94,23 @@ args = ["-X", "utf8", "-m", "ieee80211_spec.server"]
 env = { PYTHONPATH = 'C:\path\to\mcp\ieee\src', IEEE80211_SPEC_DATA = 'C:\path\to\ieee80211-spec-data' }
 ```
 
+## One-step setup and sharing inside the company
+
+`setup.ps1` installs everything on one PC: `.venv`, the index (copied with `-IndexFrom <folder>` or imported with
+`-Pdf <files>`; default data folder `%LOCALAPPDATA%\ieee80211-spec-data`) and the MCP entry for Claude Code and / or
+Codex (`-Client claude|codex|both|none`). Re-running it is safe.
+
+To share without running a server, the maintainer:
+
+1. runs `make_bundle.ps1 -PublishIndex \\server\share\ieee-index -DataDir <data folder>`: it writes
+   `dist\ieee80211-spec-<date>-<commit>.zip` (code, docs and the package wheels for offline installation; no index,
+   no IEEE text) and copies the index to the shared folder, whose access must be limited to people the IEEE licence
+   covers;
+2. gives colleagues the zip, the share path and `docs/QUICKSTART_zh.md`; each runs
+   `setup.ps1 -IndexFrom \\server\share\ieee-index -Wheelhouse .\wheels`.
+
+After a re-import, run `make_bundle.ps1 -PublishIndex ...` again; colleagues re-run `setup.ps1` to get the new index.
+
 ## How a PDF is read
 
 - Running header and footer (standard name, copyright, licence watermark) are removed by position.
