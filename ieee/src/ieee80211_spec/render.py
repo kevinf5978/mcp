@@ -1,7 +1,7 @@
 """Plain-text rendering shared by the CLI and the MCP server, so both return the same text."""
 from __future__ import annotations
 
-from ieee80211_spec.store import ClauseRecord, SearchPage, SpecInfo, TableRecord
+from ieee80211_spec.store import ClauseRecord, SearchPage, SpecInfo, TableRecord, TocPage
 
 
 def page_span(pdf_pages: list[int], printed_pages: list[str | None]) -> str:
@@ -46,23 +46,43 @@ def render_specs(specs: list[SpecInfo]) -> str:
     return "\n".join(lines)
 
 
-def render_toc(records: list[ClauseRecord]) -> str:
+def render_toc(records: list[ClauseRecord], base_level: int | None = None) -> str:
     """Render a clause list indented by level.
 
     Args:
-        records: Clauses from SpecIndex.toc().
+        records: Clauses from SpecIndex.toc() (or one page of them).
+        base_level: Level printed without indent (default: the smallest level in records).
 
     Returns:
         One line per clause, or a hint when the filter matched nothing.
     """
     if not records:
         return "No clause matches. Check the clause prefix, or list the top levels with a smaller depth."
-    base = min(record.level for record in records)
+    base = min(record.level for record in records) if base_level is None else base_level
     return "\n".join(
         f"{'  ' * (record.level - base)}{record.clause_id} {record.title} "
         f"[{page_span(record.pdf_pages[:1], record.printed_pages[:1])}]"
         for record in records
     )
+
+
+def render_toc_page(page: TocPage) -> str:
+    """Render one page of a clause list; the pages joined without their hints equal render_toc() of the whole list.
+
+    Args:
+        page: Result of SpecIndex.toc_page().
+
+    Returns:
+        One line per clause, plus a continuation hint when more pages follow.
+    """
+    if not page.records and page.total:
+        return f"No more clauses: the list has {page.total}. Repeat the request without a cursor to start again."
+    text = render_toc(page.records, page.base_level)
+    if page.next_cursor:
+        last = page.first_number + len(page.records) - 1
+        text += (f"\n\n[Clauses {page.first_number}-{last} of {page.total}. "
+                 f"Request the next part with cursor {page.next_cursor}]")
+    return text
 
 
 def render_clause(record: ClauseRecord, body_page: str, next_cursor: str | None) -> str:
@@ -81,6 +101,8 @@ def render_clause(record: ClauseRecord, body_page: str, next_cursor: str | None)
     if record.other_occurrences:
         text += (f"\nThe standard numbers another clause alike: {', '.join(record.other_occurrences)} "
                  "(a different subclause; read it too).")
+    if next_cursor:
+        text += "\n[Incomplete: the clause continues after this part. Request the rest with the cursor at the end.]"
     text += f"\n\n{body_page.rstrip()}"
     if next_cursor:
         text += f"\n\n[Truncated. Request the next part with cursor {next_cursor}]"

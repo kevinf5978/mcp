@@ -17,6 +17,7 @@ dev = [
 
 [project.scripts]
 ieee80211-spec = "ieee80211_spec.cli:main"
+ieee80211-spec-mcp = "ieee80211_spec.server:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

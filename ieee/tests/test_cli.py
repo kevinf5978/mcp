@@ -67,6 +67,7 @@ def test_get_clause_pages_through_long_text(data_dir: Path, tmp_path: Path) -> N
     while True:
         output = cli.run(args)
         body, _, hint = output.partition("[Truncated. Request the next part with cursor ")
+        assert ("[Incomplete: the clause continues" in output) == bool(hint)
         seen += [line for line in body.splitlines() if line.startswith("body line")]
         if not hint:
             break

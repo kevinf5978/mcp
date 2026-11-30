@@ -29,6 +29,8 @@ SCHEMA_VERSION = "3"
 DAMAGED_CODES = {sqlite3.SQLITE_CORRUPT, sqlite3.SQLITE_NOTADB}
 MAX_SEARCH_LIMIT = 50
 MIN_PAGE_CHARS = 200
+# Upper bound of what render_toc() adds to a clause line besides its number, title and indent (page span, spaces).
+TOC_LINE_EXTRA = 60
 SCHEMA = """
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE specs(doc_id TEXT PRIMARY KEY, file_name TEXT NOT NULL, file_sha256 TEXT NOT NULL,
@@ -46,7 +48,23 @@ CREATE VIRTUAL TABLE search_fts USING fts5(doc_id UNINDEXED, kind UNINDEXED, ref
 
 
 class SpecError(Exception):
-    """User-facing error: the message says what is wrong and how to fix it."""
+    """User-facing error: the message says what is wrong and how to fix it.
+
+    Attributes:
+        redacted: The same message without the values the caller typed (clause number, table number, standard name,
+            cursor), for outputs that are logged, such as MCP tool errors: a caller may pass standard text as an
+            argument by mistake.
+    """
+
+    def __init__(self, message: str, redacted: str | None = None) -> None:
+        """Create the error.
+
+        Args:
+            message: Full message (may quote the caller's values).
+            redacted: Message without the caller's values; None when the message quotes none.
+        """
+        super().__init__(message)
+        self.redacted = message if redacted is None else redacted
 
 
 @dataclass(frozen=True)
@@ -118,6 +136,25 @@ class TableRecord:
     rows: list[list[str]]
     notes: list[str]
     other_occurrences: list[str]
+
+
+@dataclass(frozen=True)
+class TocPage:
+    """One page of a clause list.
+
+    Attributes:
+        records: Clauses on this page, in document order, with empty bodies.
+        base_level: Smallest level in the whole list (not only this page), so every page indents alike.
+        first_number: Position of the first clause on this page in the whole list (1-based).
+        total: Number of clauses in the whole list.
+        next_cursor: Cursor for the next page, or None when this is the last page.
+    """
+
+    records: list[ClauseRecord]
+    base_level: int
+    first_number: int
+    total: int
+    next_cursor: str | None
 
 
 @dataclass(frozen=True)
@@ -402,8 +439,9 @@ def _cursor_offset(cursor: str | None, token: str, limit: int) -> int:
     if not cursor:
         return 0
     cursor_token, _, raw_offset = cursor.partition(":")
-    if not raw_offset.isdigit():
-        raise SpecError(f"Malformed cursor '{cursor}'. Repeat the request without a cursor.")
+    if not (raw_offset.isascii() and raw_offset.isdigit()) or len(raw_offset) > 18:
+        raise SpecError(f"Malformed cursor '{cursor}'. Repeat the request without a cursor.",
+                        "Malformed cursor. Repeat the request without a cursor.")
     if cursor_token != token:
         raise SpecError(
             "This cursor belongs to another request, or the index changed since it was issued. "
@@ -532,7 +570,8 @@ class SpecIndex:
         if len(matches) == 1:
             return matches[0]
         reason = "matches several standards" if matches else "is not imported"
-        raise SpecError(f"'{wanted}' {reason}. Imported standards: {available}.")
+        raise SpecError(f"'{wanted}' {reason}. Imported standards: {available}.",
+                        f"The standard name given {reason}. Imported standards: {available}.")
 
     def toc(self, doc_id: str, prefix: str | None = None, max_depth: int | None = None) -> list[ClauseRecord]:
         """Return the clause list of a standard (bodies left empty).
@@ -547,7 +586,58 @@ class SpecIndex:
         Returns:
             Clause records in document order, with empty bodies.
         """
+        return self._toc(self.resolve_doc_id(doc_id), prefix, max_depth)[1]
+
+    # pylint: disable-next=too-many-arguments
+    def toc_page(self, doc_id: str, prefix: str | None = None, max_depth: int | None = None, *,
+                 cursor: str | None = None, max_entries: int = 250, max_chars: int = 20000) -> TocPage:
+        """Return one page of the clause list of a standard.
+
+        The cursor is bound to the index version, the standard, the prefix and the depth, so it cannot be used on
+        another list or after a re-import. Following the cursors returns every clause of toc() exactly once.
+
+        Args:
+            doc_id: Standard designation (or a unique part of it).
+            prefix: As for toc().
+            max_depth: As for toc().
+            cursor: Cursor from the previous page, or None for the first page.
+            max_entries: Maximum clauses per page (at least 1).
+            max_chars: Approximate maximum characters of the rendered page; a page holds at least one clause.
+
+        Returns:
+            The page.
+
+        Raises:
+            SpecError: For an unknown standard, or a cursor that is malformed, out of range, or belongs to another
+                list or index version.
+        """
         resolved = self.resolve_doc_id(doc_id)
+        version, records = self._toc(resolved, prefix, max_depth)
+        token = _scope_token(version, resolved, prefix or "", "" if max_depth is None else str(max_depth))
+        offset = _cursor_offset(cursor, token, len(records))
+        end, used = offset, 0
+        while end < len(records) and end - offset < max(1, max_entries):
+            record = records[end]
+            size = TOC_LINE_EXTRA + len(record.clause_id) + len(record.title) + 2 * record.level
+            if end > offset and used + size > max_chars:
+                break
+            used += size
+            end += 1
+        base_level = min((record.level for record in records), default=0)
+        next_cursor = f"{token}:{end}" if end < len(records) else None
+        return TocPage(records[offset:end], base_level, offset + 1, len(records), next_cursor)
+
+    def _toc(self, resolved: str, prefix: str | None, max_depth: int | None) -> tuple[str, list[ClauseRecord]]:
+        """Read the index version and the filtered clause list on one connection.
+
+        Args:
+            resolved: Imported designation.
+            prefix: As for toc().
+            max_depth: As for toc().
+
+        Returns:
+            (index version, clause records in document order with empty bodies).
+        """
         with self._connect() as connection:
             version = self._version(connection)
             rows = connection.execute(
@@ -573,7 +663,7 @@ class SpecIndex:
                 continue
             records.append(ClauseRecord(resolved, clause_id, title, level, json.loads(pdf_pages),
                                         json.loads(printed_pages), "", version))
-        return records
+        return version, records
 
     def get_clause(self, doc_id: str, clause_id: str) -> ClauseRecord:
         """Return one clause with its body and the index version it was read from.
@@ -604,7 +694,8 @@ class SpecIndex:
                 (resolved, number, f"{number}#%", wanted),
             ))
         if row is None:
-            raise SpecError(f"Clause {clause_id} is not in {resolved}. Use toc or search to find the clause number.")
+            raise SpecError(f"Clause {clause_id} is not in {resolved}. Use toc or search to find the clause number.",
+                            f"The clause given is not in {resolved}. Use toc or search to find the clause number.")
         return ClauseRecord(resolved, row[0], row[1], row[2], json.loads(row[3]), json.loads(row[4]), row[5], version,
                             others)
 
@@ -636,7 +727,8 @@ class SpecIndex:
                 (resolved, number, f"{number}#%", wanted),
             )]
         if row is None:
-            raise SpecError(f"Table {wanted} is not in {resolved}. Use search to find the table number.")
+            raise SpecError(f"Table {wanted} is not in {resolved}. Use search to find the table number.",
+                            f"The table given is not in {resolved}. Use search to find the table number.")
         return TableRecord(resolved, row[0], row[1], row[2], json.loads(row[3]), json.loads(row[4]),
                            json.loads(row[5]), json.loads(row[6]), others)
 

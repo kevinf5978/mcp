@@ -4,8 +4,8 @@ Local, read-only retrieval of IEEE 802.11 standard text, imported from PDFs you 
 It plays the role SpecAssist plays for 3GPP: an AI agent (or you, from the command line) can list the
 imported standards, browse the clause list, read a clause or a table with its page numbers, and search.
 
-Status: Phase 2 (retrieval core and CLI). The MCP server and the limits-table export come later
-(see `docs/LIMITS_JSON_SCHEMA_0_2.md` for the limits contract draft).
+Status: retrieval core, CLI and MCP server (Phase 4: the server is being tried with Claude Code and Codex).
+The limits dataset follows `docs/LIMITS_JSON_SCHEMA_0_2.md`.
 
 ## Licence and data handling
 
@@ -55,10 +55,44 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
 - Every answer starts with the standard, clause / table number and the PDF page plus printed page.
 - Long answers end with a cursor (`get-clause --cursor`, `search --cursor`). A cursor only works for the same
   clause or search and the same index; after a re-import, repeat the request without it.
+- `toc` prints the whole list unless `--max-entries N` or `--cursor` is given; then it prints one page (default
+  250 clauses, kept to about 20,000 characters by an estimate; a page holds at least one clause) ending with a cursor. The pages joined without their cursor lines
+  equal the whole list.
 - Re-importing a standard replaces it. The new index is built in a temporary file and swapped in only when
   complete, so a failed import (unreadable PDF, no clause found, disk error) keeps the previous index.
   A lock file (`ieee80211_spec.sqlite.lock`) keeps a second import out; delete it only if no import is running.
   Close programs using the index before importing.
+
+## MCP server
+
+`python -m ieee80211_spec.server` serves the index over MCP (stdio) with five read-only tools: `list_specs`,
+`get_toc`, `get_clause`, `get_table` and `search_spec`. They return the same text as the CLI commands
+(`get_toc` always pages, like `toc --max-entries 250`; `get_clause` takes `max_chars` 200-20,000). Every call opens
+the index anew, so a re-import is used by the next call; close the server if an import reports the index is in use.
+The server sends answering rules to the agent as its instructions (versions, search wording, separating quoted text
+from calculations, "no match" is not "not in the standard"); see `AGENT_RULES` in `src/ieee80211_spec/server.py`.
+
+Tool errors say what is wrong and how to fix it without quoting the argument values (invalid arguments are reported
+by field name and rule), and the server only logs warnings,
+so neither tool arguments nor standard text reach its log. Tables are returned whole (the largest in 802.11-2024 is
+about 28,000 characters).
+
+Give the client absolute paths and the data folder. Claude Code:
+
+```powershell
+claude mcp add ieee80211-spec -e PYTHONPATH=C:\path\to\mcp\ieee\src `
+  -e IEEE80211_SPEC_DATA=C:\path\to\ieee80211-spec-data `
+  -- C:\path\to\mcp\ieee\.venv\Scripts\python.exe -X utf8 -m ieee80211_spec.server
+```
+
+Codex (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.ieee80211-spec]
+command = 'C:\path\to\mcp\ieee\.venv\Scripts\python.exe'
+args = ["-X", "utf8", "-m", "ieee80211_spec.server"]
+env = { PYTHONPATH = 'C:\path\to\mcp\ieee\src', IEEE80211_SPEC_DATA = 'C:\path\to\ieee80211-spec-data' }
+```
 
 ## How a PDF is read
 

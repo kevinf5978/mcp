@@ -17,12 +17,15 @@ from pdfplumber.utils.exceptions import MalformedPDFException, PdfminerException
 from ieee80211_spec.document import DocumentBuilder
 from ieee80211_spec.limits import check_sources, export_dataset, load_sources, record_sha256
 from ieee80211_spec.pdf_layout import read_pdf
-from ieee80211_spec.render import render_clause, render_hits, render_specs, render_table, render_toc
+from ieee80211_spec.render import (render_clause, render_hits, render_specs, render_table, render_toc,
+                                   render_toc_page)
 from ieee80211_spec.store import ImportedSpec, SpecError, SpecIndex, import_documents, page_text
 
 DATA_DIR_ENV = "IEEE80211_SPEC_DATA"
 INDEX_FILE = Path("index") / "ieee80211_spec.sqlite"
 PROGRESS_EVERY = 250
+TOC_PAGE_ENTRIES = 250
+TOC_PAGE_CHARS = 20000
 
 
 def resolve_data_dir(data_dir: str | None) -> Path:
@@ -134,6 +137,10 @@ def build_parser() -> argparse.ArgumentParser:
     toc.add_argument("spec", help='standard, e.g. "802.11-2024" or "11be"')
     toc.add_argument("--clause", help="only this clause and its subclauses, e.g. 27.3.21")
     toc.add_argument("--depth", type=int, help="maximum number of clause number parts")
+    toc.add_argument("--max-entries", type=int,
+                     help=f"page the list: clauses per page (default when paging: {TOC_PAGE_ENTRIES}); "
+                          "without this or --cursor the whole list is printed")
+    toc.add_argument("--cursor", help="cursor printed at the end of the previous page of the same list")
 
     clause = commands.add_parser("get-clause", help="show one clause")
     clause.add_argument("spec")
@@ -260,7 +267,11 @@ def run_query(args: argparse.Namespace, index: SpecIndex) -> str:
     if args.command == "list-specs":
         return render_specs(index.list_specs())
     if args.command == "toc":
-        return render_toc(index.toc(args.spec, args.clause, args.depth))
+        if args.cursor is None and args.max_entries is None:
+            return render_toc(index.toc(args.spec, args.clause, args.depth))
+        return render_toc_page(index.toc_page(args.spec, args.clause, args.depth, cursor=args.cursor,
+                                              max_entries=args.max_entries or TOC_PAGE_ENTRIES,
+                                              max_chars=TOC_PAGE_CHARS))
     if args.command == "get-clause":
         record = index.get_clause(args.spec, args.clause)
         body_page, next_cursor = page_text(record, args.cursor, args.max_chars)
