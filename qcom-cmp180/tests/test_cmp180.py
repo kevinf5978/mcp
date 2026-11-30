@@ -117,11 +117,15 @@ def test_connect_failures(monkeypatch: pytest.MonkeyPatch, raised: OSError, expe
 
 
 def test_query_timeout_closes_connection(fake: FakeCmp180) -> None:
-    """A query without reply times out, closes the connection, and later calls say it is closed."""
+    """A query without reply times out, closes the connection, and later calls say it is closed.
+
+    Only the silent query gets the short timeout: with a 0.3 s client default, *IDN? and the error queue read while
+    opening could also time out when the fake's thread starts late (a one-off failure seen once).
+    """
     fake.silent.add("SYSTem:BASE:DEVice:SUBinst?")
-    client = connect(fake, timeout_s=0.3)
+    client = connect(fake)
     with pytest.raises(ScpiError, match="did not answer SYSTem:BASE:DEVice:SUBinst"):
-        client.query("SYSTem:BASE:DEVice:SUBinst?")
+        client.query("SYSTem:BASE:DEVice:SUBinst?", timeout_s=0.3)
     with pytest.raises(ScpiError, match="connection to the CMP180 is closed"):
         client.query("*IDN?")
 

@@ -11,3 +11,11 @@ gen_connector = "1.RF2.4"     # sends the RX test signal to the DUT
 # Cable loss in dB, positive numbers. The CMP180 compensates it, so levels and results are at the DUT.
 meas_cable_loss_db = 22.0     # DUT -> meas_connector
 gen_cable_loss_db = 22.0      # gen_connector -> DUT
+
+# DUT tools (dut_enter_ftm, dut_tx_start, dut_tx_stop). Leave [dut] out to use only the CMP180 tools.
+[dut]
+config = "dut-qcn9224-telnet.toml"  # DUT file: connection, FTM commands, QUTS match, radios. Relative to this file.
+
+# QMSL DLL of your QDART; leave [qmsl] out for the QDART default path below. Must match the server bitness (x86).
+# [qmsl]
+# dll_path = "C:/Program Files (x86)/Qualcomm/QDART/QMSL/QMSL_MSVC10R.dll"

@@ -52,6 +52,16 @@ def test_example_settings_file_is_valid() -> None:
     settings = load_settings(PROJECT_ROOT / "examples" / "qcom-cmp180-mcp.toml")
     assert settings.cmp180_host == "192.168.1.206"
     assert settings.meas_connector == "1.RF2.4"
+    assert settings.qmsl_dll_path == DEFAULT_QMSL_DLL
+
+
+def test_example_dut_file_is_valid() -> None:
+    """The example DUT file named by the example settings file loads without errors."""
+    dut = load_dut_config(load_settings(PROJECT_ROOT / "examples" / "qcom-cmp180-mcp.toml"))
+    assert dut.path == PROJECT_ROOT / "examples" / "dut-qcn9224-telnet.toml"
+    assert dut.transport == TelnetTransport("192.168.1.250", 23, "root@RBE780:")
+    assert len(dut.commands) == 12 and dut.commands[-1].startswith("/usr/sbin/ftm")
+    assert dut.radios == {"2.4": Radio(0, 0, 0), "5": Radio(1, 0, 0)}
 
 
 def test_all_values(tmp_path: Path) -> None:

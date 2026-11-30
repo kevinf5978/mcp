@@ -19,10 +19,15 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
 
-from qcom_cmp180_mcp import SERVER_NAME, __version__, data_dir
+from qcom_cmp180_mcp import SERVER_NAME, __version__, data_dir, locks
 from qcom_cmp180_mcp.cmp180 import (MEASURE_TX_MAX_S, RELIABILITY_MEANINGS, ScpiClient, ScpiError, TxMeasurement,
                                     measure_wlan_tx)
-from qcom_cmp180_mcp.config import ConfigError, Settings, load_settings
+from qcom_cmp180_mcp.config import ConfigError, DutConfig, Settings, load_dut_config, load_settings
+from qcom_cmp180_mcp.dut import DUT_TX_MAX_S, ENTER_FTM_MAX_S, DutError, DutState, enter_ftm, tx_start, tx_stop
+from qcom_cmp180_mcp.locks import LockError
+from qcom_cmp180_mcp.pc import PcError
+from qcom_cmp180_mcp.qmsl import QmslError, load_qmsl
+from qcom_cmp180_mcp.shell import ShellError
 from qcom_cmp180_mcp.wlan import (MIN_DATA_SYMBOLS, Check, TxSettings, judge_tx, overall_verdict,
                                   resolve_tx_settings)
 
@@ -51,6 +56,40 @@ MEASURE_TX_DESCRIPTION = (
     "Takes about 2-20 s; other calls are refused while it runs. Settings changed in the CMP180 web GUI during "
     "the measurement change the instrument. The first CMP180 call opens the CMP180 web GUI."
 )
+ENTER_FTM_DESCRIPTION = (
+    "Prepare the Qualcomm DUT for testing: put it into FTM (factory test mode) and wait until QUTS lists it. Call it "
+    "when the user wants to prepare the DUT or start testing, before dut_tx_start. It first checks this PC: QUTS "
+    "service running, QUTS Status app open (opened if needed), QUTS listening on TCP port 2500. If QUTS already lists "
+    "the DUT, the FTM commands are NOT sent again; instead the DUT must accept TX off on every radio of the DUT file "
+    "(skipped while this server has the DUT transmitting, because TX off would stop it). Otherwise the FTM commands "
+    "of the DUT file are sent over its telnet / ssh / adb connection, then the tool waits for QUTS to list the DUT. "
+    "One call takes at most about 45 s and never resends by itself: status 'waiting' means the commands were sent "
+    "and the DUT is not listed yet; call dut_enter_ftm again without resend to keep waiting. resend=true sends the "
+    "FTM commands again even if QUTS lists the DUT or they were sent before: it reloads the WLAN driver and restarts "
+    "diag_socket_log / ftm, which duplicates those programs if the DUT is already in FTM. Ask the user before "
+    "using resend=true. Result: status (ready, not_ready, waiting, not_listed, commands_incomplete), message with the "
+    "next step, QUTS device, per-line command output, readiness check, PC checks, diagnostics when the DUT is not "
+    "listed, and the DUT state. Other calls are refused while it runs."
+)
+TX_START_DESCRIPTION = (
+    "Start continuous WLAN transmission on the Qualcomm DUT (QMSL TLV2, the parameter set QRCT sends with TX power "
+    "control TxPowerForce_CLPC). Call dut_enter_ftm first. The radio (instance, rf_mode, phy_id; returned) comes "
+    "from the DUT file section of the channel's band: [radio.2g], [radio.5g] or [radio.6g]. One spatial stream; "
+    "11a/11g take rate_mbps, 11n/11ac/11ax (HE SU) take mcs (11ax 0-13; 12/13 = 4096-QAM). Fixed settings, listed "
+    "in the result: chain 0, PN9 data, 2048-byte packets, LDPC for 11ax and BCC for the others, long GI 0.8 us for "
+    "11a/11n/11ac. channel is the IEEE channel number of the channel center. Refused while the DUT TX state is "
+    "unknown (after the server starts or after a failed DUT command): then ask the user whether to stop TX "
+    "(dut_tx_stop) first. Refused while the DUT already transmits: stop first to change settings. The DUT keeps "
+    "transmitting until dut_tx_stop, also after the conversation or the agent ends. Measure with cmp180_measure_tx "
+    "using the same band, channel, bandwidth_mhz, standard and mcs / rate_mbps."
+)
+TX_STOP_DESCRIPTION = (
+    "Stop DUT transmission: sends TX off to every radio in the DUT file. Allowed in any state, also when the TX "
+    "state is unknown. Stop only when the user asks (a failed measurement is no reason to stop). If a radio does not "
+    "accept TX off, the call returns an error and the TX state becomes unknown; it is never reported as stopped "
+    "from the server's memory. Result: per-radio outcome and the DUT state."
+)
+DUT_ERRORS = (ConfigError, DutError, LockError, PcError, QmslError, ShellError)
 
 
 class BusyGuard:  # pylint: disable=too-few-public-methods  # one context-manager method by design
@@ -195,7 +234,7 @@ def tx_result(settings: TxSettings, measurement: TxMeasurement) -> dict[str, Any
     }
 
 
-def create_server(config_path: Path | None) -> MCPServer:
+def create_server(config_path: Path | None) -> MCPServer:  # pylint: disable=too-many-statements  # nested tools
     """Build the MCP server and register its tools.
 
     Args:
@@ -224,6 +263,38 @@ def create_server(config_path: Path | None) -> MCPServer:
 
     guard = BusyGuard()
     gui_shown = threading.Event()
+    dut_states: dict[str, DutState] = {}
+
+    def dut_context() -> tuple[Settings, DutConfig, DutState]:
+        """Load the settings and the DUT file, and return this server's state of that DUT.
+
+        Returns:
+            tuple[Settings, DutConfig, DutState]: Settings, DUT file and the DUT state (keyed by the QUTS match).
+
+        Raises:
+            ToolError: The settings file or the DUT file is missing or wrong.
+        """
+        settings = settings_or_tool_error()
+        try:
+            dut_config = load_dut_config(settings)
+        except ConfigError as error:
+            raise ToolError(str(error)) from error
+        return settings, dut_config, dut_states.setdefault(dut_config.quts_match, DutState())
+
+    def dut_state_or_none(settings: Settings) -> dict[str, Any] | None:
+        """Return the DUT state for a CMP180 result when a usable DUT file is set.
+
+        Args:
+            settings: Checked settings.
+
+        Returns:
+            dict[str, Any] | None: DutState.report(), or None without a usable DUT file.
+        """
+        try:
+            dut_config = load_dut_config(settings)
+        except ConfigError:
+            return None
+        return dut_states.setdefault(dut_config.quts_match, DutState()).report()
 
     @server.tool(description=SHOW_GUI_DESCRIPTION)
     def show_cmp180_gui() -> GuiResult:
@@ -274,14 +345,19 @@ def create_server(config_path: Path | None) -> MCPServer:
             tx_settings = resolve_tx_settings(band, channel, bandwidth_mhz, standard, mcs, rate_mbps)
         except ValueError as error:
             raise ToolError(str(error)) from error
+        channel_id = f"{settings.cmp180_host}:{settings.cmp180_port}"
         with guard.run("cmp180_measure_tx", MEASURE_TX_MAX_S):
             try:
-                with ScpiClient(settings.cmp180_host, settings.cmp180_port) as client:
+                with locks.hold("cmp180", channel_id, f"CMP180 {channel_id}"), \
+                        ScpiClient(settings.cmp180_host, settings.cmp180_port) as client:
                     measurement = measure_wlan_tx(client, tx_settings, settings.meas_connector,
                                                   settings.meas_cable_loss_db)
-            except ScpiError as error:
+            except (ScpiError, LockError) as error:
                 raise ToolError(f"{error} CMP180 web GUI: {url}") from error
         result = tx_result(tx_settings, measurement)
+        dut_state = dut_state_or_none(settings)
+        if dut_state is not None:
+            result["dut_state"] = dut_state
         logger.info("cmp180_measure_tx %s -> %s", tx_settings, result["verdict"])
         if gui_shown.is_set():
             result["gui"] = {"url": url}
@@ -289,6 +365,100 @@ def create_server(config_path: Path | None) -> MCPServer:
             gui_shown.set()
             result["gui"] = open_gui(url)
         return result
+
+    @server.tool(description=ENTER_FTM_DESCRIPTION)
+    def dut_enter_ftm(
+        resend: Annotated[bool, Field(description=(
+            "Send the FTM commands again although they were sent before or QUTS lists the DUT. Only after the "
+            "user agreed: it restarts the DUT's WLAN driver and FTM programs."))] = False,
+    ) -> dict[str, Any]:
+        """Put the DUT into FTM and wait for QUTS to list it (DESIGN §5.2).
+
+        Args:
+            resend: Send the FTM commands even if sent before or the DUT is listed.
+
+        Returns:
+            dict[str, Any]: dut.enter_ftm() result.
+
+        Raises:
+            ToolError: Wrong settings / DUT file, another call or server using the DUT, a failed PC check, or a
+                QMSL / DUT shell error.
+
+        Depends on: qcom_cmp180_mcp.dut, qcom_cmp180_mcp.qmsl, qcom_cmp180_mcp.locks.
+        """
+        settings, dut_config, state = dut_context()
+        with guard.run("dut_enter_ftm", ENTER_FTM_MAX_S):
+            try:
+                with locks.hold("dut", dut_config.quts_match, f"DUT {dut_config.quts_match}"):
+                    return enter_ftm(load_qmsl(settings.qmsl_dll_path), dut_config, state, resend)
+            except DUT_ERRORS as error:
+                raise ToolError(str(error)) from error
+
+    @server.tool(description=TX_START_DESCRIPTION)
+    def dut_tx_start(  # pylint: disable=too-many-arguments,too-many-positional-arguments  # tool inputs
+        band: Annotated[Literal["2.4", "5", "6"], Field(description="Band in GHz.")],
+        channel: Annotated[int, Field(description="IEEE channel number of the channel center.")],
+        bandwidth_mhz: Annotated[Literal[20, 40, 80, 160], Field(description="Channel bandwidth in MHz.")],
+        standard: Annotated[Literal["11a", "11g", "11n", "11ac", "11ax"],
+                            Field(description="11a (5 GHz) / 11g (2.4 GHz) OFDM, 11n HT, 11ac VHT, 11ax HE SU.")],
+        tx_power_dbm: Annotated[int, Field(description="Target TX power in whole dBm (QRCT TxPowerForce_CLPC).")],
+        mcs: Annotated[int | None, Field(
+            description="11n 0-7, 11ac 0-9, 11ax 0-13 (12/13 = 4096-QAM); empty for 11a/11g.")] = None,
+        rate_mbps: Annotated[float | None, Field(
+            description="11a/11g: 6, 9, 12, 18, 24, 36, 48 or 54; empty for the others.")] = None,
+        he_gi_ltf: Annotated[Literal["1x_0.8", "2x_0.8", "2x_1.6", "4x_0.8", "4x_3.2"] | None, Field(
+            description="11ax only: HE LTF size and GI in us; empty = 2x_0.8.")] = None,
+    ) -> dict[str, Any]:
+        """Start continuous DUT TX with the QRCT parameter set.
+
+        Args:
+            band: "2.4", "5" or "6" (GHz).
+            channel: IEEE channel number of the channel center.
+            bandwidth_mhz: 20, 40, 80 or 160.
+            standard: "11a", "11g", "11n", "11ac" or "11ax".
+            tx_power_dbm: Target power, whole dBm.
+            mcs: MCS for 11n / 11ac / 11ax.
+            rate_mbps: Data rate for 11a / 11g.
+            he_gi_ltf: 11ax LTF / GI (keys of dut.HE_GI_LTF); None = 2x_0.8.
+
+        Returns:
+            dict[str, Any]: dut.tx_start() result (settings, radio, tlv_params, device, note, dut_state).
+
+        Raises:
+            ToolError: Wrong settings / DUT file or parameters, the DUT state does not allow it, another call or
+                server using the DUT, or a QMSL error.
+        """
+        settings, dut_config, state = dut_context()
+        try:
+            tx_settings = resolve_tx_settings(band, channel, bandwidth_mhz, standard, mcs, rate_mbps)
+        except ValueError as error:
+            raise ToolError(str(error)) from error
+        with guard.run("dut_tx_start", DUT_TX_MAX_S):
+            try:
+                with locks.hold("dut", dut_config.quts_match, f"DUT {dut_config.quts_match}"):
+                    return tx_start(load_qmsl(settings.qmsl_dll_path), dut_config, state, tx_settings,
+                                    tx_power_dbm, he_gi_ltf)
+            except DUT_ERRORS as error:
+                raise ToolError(str(error)) from error
+
+    @server.tool(description=TX_STOP_DESCRIPTION)
+    def dut_tx_stop() -> dict[str, Any]:
+        """Send TX off to every radio of the DUT file.
+
+        Returns:
+            dict[str, Any]: dut.tx_stop() result (stopped, radios, device, dut_state).
+
+        Raises:
+            ToolError: Wrong settings / DUT file, DUT not listed, a radio refused TX off (state unknown), another
+                call or server using the DUT, or a QMSL error.
+        """
+        settings, dut_config, state = dut_context()
+        with guard.run("dut_tx_stop", DUT_TX_MAX_S):
+            try:
+                with locks.hold("dut", dut_config.quts_match, f"DUT {dut_config.quts_match}"):
+                    return tx_stop(load_qmsl(settings.qmsl_dll_path), dut_config, state)
+            except DUT_ERRORS as error:
+                raise ToolError(str(error)) from error
 
     return server
 

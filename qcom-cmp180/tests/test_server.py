@@ -11,12 +11,16 @@ from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 from mcp.server.mcpserver.exceptions import ToolError
 
+from qcom_cmp180_mcp import locks
 from qcom_cmp180_mcp import server as server_module
 from qcom_cmp180_mcp.cmp180 import SignalPath, TxMeasurement, parse_modulation
+from qcom_cmp180_mcp.qmsl import QutsDevice
 from qcom_cmp180_mcp.wlan import resolve_tx_settings
 from tests.fake_cmp180 import BENCH_MODULATION, FakeCmp180, ready_for_tx
+from tests.fake_dut_env import Bench
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+TOOL_NAMES = ["cmp180_measure_tx", "dut_enter_ftm", "dut_tx_start", "dut_tx_stop", "show_cmp180_gui"]
 
 pytestmark = pytest.mark.anyio
 
@@ -51,10 +55,10 @@ def fixture_settings_file(tmp_path: Path) -> Path:
 
 
 async def test_tool_list() -> None:
-    """The server lists show_cmp180_gui with a description for the agent."""
+    """The server lists every tool with a description for the agent."""
     async with Client(server_module.create_server(None)) as client:
         tools = (await client.list_tools()).tools
-    assert sorted(tool.name for tool in tools) == ["cmp180_measure_tx", "show_cmp180_gui"]
+    assert sorted(tool.name for tool in tools) == TOOL_NAMES
     assert all(tool.description for tool in tools)
 
 
@@ -135,7 +139,7 @@ async def test_stdio_start_up(tmp_path: Path) -> None:
     async with Client(parameters) as client:
         tools = (await client.list_tools()).tools
         result = await client.call_tool("show_cmp180_gui")
-    assert sorted(tool.name for tool in tools) == ["cmp180_measure_tx", "show_cmp180_gui"]
+    assert sorted(tool.name for tool in tools) == TOOL_NAMES
     assert result.is_error
     log_files = list((tmp_path / "qcom-cmp180-mcp" / "logs").glob("server_*.log"))
     assert len(log_files) == 1
@@ -337,3 +341,227 @@ def test_busy_guard_refuses_second_call() -> None:
                 pass
     with guard.run("cmp180_generate_burst", 5):
         pass
+
+
+# --- DUT tools (fake QMSL, PC checks, shell and clock; tests/fake_dut_env.py) ----------------------------------------
+
+DUT_MATCH = "192.0.2.10"  # TEST-NET address, so the DUT lock never meets a real server's lock
+DUT_FILE = f"""[transport]
+type = "telnet"
+host = "{DUT_MATCH}"
+prompt = "root@DUT:"
+
+[ftm]
+command_timeout_s = 30
+commands = '''
+wifi down
+/usr/sbin/diag_socket_log -a 192.168.1.88 &
+'''
+
+[quts]
+match = "{DUT_MATCH}"
+wait_timeout_s = 120
+
+[qmsl]
+dll_id = "QCN9224"
+
+[radio.5g]
+instance = 1
+rf_mode = 0
+phy_id = 0
+"""
+HE20 = {"band": "5", "channel": 157, "bandwidth_mhz": 20, "standard": "11ax", "mcs": 0}
+
+
+def hold_lock_in_thread(kind: str, identity: str, release: threading.Event) -> threading.Thread:
+    """Hold a device lock from another thread, as another server process would.
+
+    Args:
+        kind: "dut" or "cmp180".
+        identity: Device identity.
+        release: Set it to release the lock.
+
+    Returns:
+        threading.Thread: The thread; the lock is held when this returns.
+    """
+    held = threading.Event()
+
+    def run() -> None:
+        """Hold the lock until released."""
+        with locks.hold(kind, identity, kind):
+            held.set()
+            release.wait(10)
+
+    thread = threading.Thread(target=run, daemon=True)
+    thread.start()
+    assert held.wait(10)
+    return thread
+
+
+@pytest.fixture(name="dut_bench")
+def fixture_dut_bench(monkeypatch: pytest.MonkeyPatch) -> Bench:
+    """Install the DUT fakes and make the tools load the fake QMSL.
+
+    Args:
+        monkeypatch: pytest monkeypatch.
+
+    Returns:
+        Bench: The fakes; the bench DUT is listed by QUTS (description with DUT_MATCH).
+    """
+    bench = Bench(monkeypatch)
+    bench.library.devices = [QutsDevice(7, 3, f"2500->::ffff:{DUT_MATCH}[::ffff:192.168.1.88:2500]")]
+    monkeypatch.setattr(server_module, "load_qmsl", lambda path: bench.qmsl)
+    return bench
+
+
+@pytest.fixture(name="dut_settings")
+def fixture_dut_settings(tmp_path: Path, fake: FakeCmp180) -> Path:
+    """Write a settings file with the fake CMP180 and a DUT file next to it.
+
+    Args:
+        tmp_path: pytest temporary folder.
+        fake: Running fake CMP180.
+
+    Returns:
+        Path: The settings file.
+    """
+    (tmp_path / "dut.toml").write_text(DUT_FILE, encoding="utf-8")
+    config_path = tmp_path / "settings.toml"
+    config_path.write_text(
+        f'[cmp180]\nhost = "127.0.0.1"\nport = {fake.port}\nmeas_connector = "1.RF2.4"\ngen_connector = "1.RF2.4"\n'
+        'meas_cable_loss_db = 22.0\ngen_cable_loss_db = 22.0\n\n[dut]\nconfig = "dut.toml"\n\n'
+        '[qmsl]\ndll_path = "QMSL_MSVC10R.dll"\n',
+        encoding="utf-8",
+    )
+    return config_path
+
+
+async def test_dut_tools_flow(dut_settings: Path, dut_bench: Bench) -> None:
+    """dut_enter_ftm (DUT listed -> readiness) -> dut_tx_start -> repeated start refused -> dut_tx_stop.
+
+    Args:
+        dut_settings: Settings file with a DUT file.
+        dut_bench: DUT fakes.
+    """
+    async with Client(server_module.create_server(dut_settings)) as client:
+        ready = await client.call_tool("dut_enter_ftm")
+        started = await client.call_tool("dut_tx_start", {**HE20, "tx_power_dbm": 15})
+        again = await client.call_tool("dut_tx_start", {**HE20, "tx_power_dbm": 12})
+        stopped = await client.call_tool("dut_tx_stop")
+    assert ready.structured_content is not None and ready.structured_content["status"] == "ready"
+    assert ready.structured_content["pc_checks"]["quts_service"] == "running"
+    assert started.structured_content is not None and not started.is_error
+    assert started.structured_content["radio"]["instance"] == 1
+    assert started.structured_content["dut_state"]["tx"]["state"] == "on"
+    assert again.is_error and "already transmitting" in again.content[0].text  # type: ignore[union-attr]
+    assert stopped.structured_content is not None and stopped.structured_content["stopped"] is True
+    assert stopped.structured_content["dut_state"]["tx"]["state"] == "off"
+    assert dut_bench.shell.opened == 0
+
+
+async def test_dut_tx_start_after_server_start(dut_settings: Path, dut_bench: Bench) -> None:
+    """A new server knows nothing about the DUT TX: start is refused until the user stops TX.
+
+    Args:
+        dut_settings: Settings file with a DUT file.
+        dut_bench: DUT fakes.
+    """
+    async with Client(server_module.create_server(dut_settings)) as client:
+        result = await client.call_tool("dut_tx_start", {**HE20, "tx_power_dbm": 15})
+    assert result.is_error and "TX state is unknown" in result.content[0].text  # type: ignore[union-attr]
+    assert not dut_bench.library.tlvs
+
+
+async def test_dut_tx_start_invalid_channel(dut_settings: Path, dut_bench: Bench) -> None:
+    """RF settings are checked like cmp180_measure_tx before the DUT is touched.
+
+    Args:
+        dut_settings: Settings file with a DUT file.
+        dut_bench: DUT fakes.
+    """
+    async with Client(server_module.create_server(dut_settings)) as client:
+        result = await client.call_tool("dut_tx_start", {**HE20, "channel": 36, "bandwidth_mhz": 80,
+                                                         "tx_power_dbm": 15})
+    assert result.is_error and "not a 80 MHz channel center" in result.content[0].text  # type: ignore[union-attr]
+    assert dut_bench.library.list_calls == 0
+
+
+async def test_dut_tool_without_dut_file(settings_file: Path, dut_bench: Bench) -> None:
+    """Without [dut] in the settings the DUT tools say how to add it.
+
+    Args:
+        settings_file: Settings file without [dut].
+        dut_bench: DUT fakes.
+    """
+    async with Client(server_module.create_server(settings_file)) as client:
+        result = await client.call_tool("dut_enter_ftm")
+    assert result.is_error and "No DUT file is set" in result.content[0].text  # type: ignore[union-attr]
+    assert dut_bench.library.list_calls == 0
+
+
+async def test_dut_enter_ftm_pc_check_error(dut_settings: Path, dut_bench: Bench) -> None:
+    """A failed PC check comes back as a tool error that says how to fix it.
+
+    Args:
+        dut_settings: Settings file with a DUT file.
+        dut_bench: DUT fakes.
+    """
+    dut_bench.pc.listening = [False]
+    async with Client(server_module.create_server(dut_settings)) as client:
+        result = await client.call_tool("dut_enter_ftm")
+    assert result.is_error and "not listening on TCP port 2500" in result.content[0].text  # type: ignore[union-attr]
+
+
+async def test_dut_lock_held_by_another_server(dut_settings: Path, dut_bench: Bench) -> None:
+    """When another server process holds the DUT lock, the call is refused at once and nothing is sent.
+
+    Args:
+        dut_settings: Settings file with a DUT file.
+        dut_bench: DUT fakes.
+    """
+    release = threading.Event()
+    thread = hold_lock_in_thread("dut", DUT_MATCH, release)
+    try:
+        async with Client(server_module.create_server(dut_settings)) as client:
+            result = await client.call_tool("dut_tx_stop")
+    finally:
+        release.set()
+        thread.join(10)
+    assert result.is_error
+    assert f"is using the DUT {DUT_MATCH} right now" in result.content[0].text  # type: ignore[union-attr]
+    assert dut_bench.library.list_calls == 0
+
+
+async def test_measure_tx_lock_held_by_another_server(fake_settings: Path, fake: FakeCmp180) -> None:
+    """cmp180_measure_tx takes the CMP180 lock: held elsewhere, the call is refused before any SCPI traffic.
+
+    Args:
+        fake_settings: Settings file pointing at the fake CMP180.
+        fake: Running fake CMP180.
+    """
+    release = threading.Event()
+    thread = hold_lock_in_thread("cmp180", f"127.0.0.1:{fake.port}", release)
+    try:
+        async with Client(server_module.create_server(fake_settings)) as client:
+            result = await client.call_tool("cmp180_measure_tx", HE20)
+    finally:
+        release.set()
+        thread.join(10)
+    assert result.is_error
+    text = result.content[0].text  # type: ignore[union-attr]
+    assert f"is using the CMP180 127.0.0.1:{fake.port} right now" in text
+    assert "http://127.0.0.1/deviceui/workspace" in text and not fake.received
+
+
+async def test_measure_tx_reports_dut_state(dut_settings: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """With a DUT file set, the measurement result carries the DUT state (DESIGN §7.2).
+
+    Args:
+        dut_settings: Settings file with the fake CMP180 and a DUT file.
+        monkeypatch: Replaces webbrowser.open so no browser starts.
+    """
+    monkeypatch.setattr(server_module.webbrowser, "open", lambda url: True)
+    async with Client(server_module.create_server(dut_settings)) as client:
+        result = await client.call_tool("cmp180_measure_tx", HE20)
+    assert result.structured_content is not None and not result.is_error
+    assert result.structured_content["dut_state"]["tx"]["state"] == "unknown"

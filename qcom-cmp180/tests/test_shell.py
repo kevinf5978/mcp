@@ -8,6 +8,7 @@ import socket
 import subprocess
 import sys
 import threading
+import time
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -15,9 +16,11 @@ from typing import Any
 import pytest
 
 from qcom_cmp180_mcp import adb as adb_module
+from qcom_cmp180_mcp import shell as shell_module
 from qcom_cmp180_mcp.adb import AdbShell
 from qcom_cmp180_mcp.shell import MAX_LINE_OUTPUT_CHARS, ShellError, run_commands
 from qcom_cmp180_mcp.telnet import DO, IAC, WONT, TelnetShell
+from tests.fake_dut_env import FakeShell
 
 FAKE_PROCESS = Path(__file__).with_name("fake_shell_process.py")
 PROMPT = "root@DUT:"
@@ -223,3 +226,25 @@ def test_adb_exit_during_command(client: Path, monkeypatch: pytest.MonkeyPatch) 
     with AdbShell(client, "abc123", None, PROMPT) as shell:
         results = run_commands(shell, ["die"], 2.0)
     assert "adb shell to the DUT abc123 ended (exit code 3): connection lost" in results[0].error
+
+
+def test_run_commands_stops_when_time_is_up(monkeypatch: pytest.MonkeyPatch) -> None:
+    """With an overall time limit, no line is sent once the time is used up (the call limit of dut_enter_ftm)."""
+    monkeypatch.setattr(shell_module, "DRAIN_S", 0.0)
+    time_left = [5.0, 0.0]
+    fake = FakeShell()
+    with fake:
+        results = run_commands(fake, ["first", "second", "third"], 2.0, remaining_s=lambda: time_left.pop(0))
+    assert [result.line for result in results] == ["first"] and results[0].prompt_returned
+    assert fake.sent == ["first"]
+
+
+def test_run_commands_line_wait_is_capped(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A line waits for its prompt no longer than the time left, even when command_timeout_s is longer."""
+    monkeypatch.setattr(shell_module, "DRAIN_S", 0.0)
+    fake = FakeShell()
+    with fake:
+        started = time.monotonic()
+        results = run_commands(fake, ["hang", "next"], 30.0, remaining_s=lambda: 0.2)
+    assert time.monotonic() - started < 5.0
+    assert [(result.line, result.prompt_returned) for result in results] == [("hang", False)]

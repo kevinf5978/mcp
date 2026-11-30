@@ -1,0 +1,46 @@
+# DUT file for qcom-cmp180-mcp (one per DUT): QCN9224 / QSDK board reached over telnet.
+# Named in the settings file with [dut] config = "<path of this file>". Save as UTF-8; text values need double quotes.
+# The FTM commands, prompt and IP addresses are examples from one bench board: use your own.
+
+[transport]
+type = "telnet"               # telnet | ssh | adb
+host = "192.168.1.250"        # DUT address
+# port = 23                   # may be left out (23)
+prompt = "root@RBE780:"       # shell prompt without the path (the path changes after a cd)
+
+[ftm]
+command_timeout_s = 30        # longest wait for the prompt after one line
+# Pasted as is; sent line by line, waiting for the prompt after each. Blank lines and lines starting with # are skipped.
+# diag_socket_log -a <IP> must be the IPv4 address of this PC (where QUTS runs).
+commands = '''
+wifi down
+/etc/init.d/rsrcmgr stop
+rmmod ecm_wifi_plugin
+rmmod monitor
+rmmod wifi_3_0
+rmmod qca_net_standby_eawtp
+rmmod qca_ol
+insmod qca_ol testmode=1
+insmod wifi_3_0
+/usr/sbin/diag_socket_log -a 192.168.1.88 &
+/etc/init.d/ftm start
+/usr/sbin/ftm -n -c /lib/firmware/ftm.conf &
+'''
+
+[quts]
+match = "192.168.1.250"       # text the QUTS device description contains (the DUT IP)
+wait_timeout_s = 120          # how long to wait for QUTS to list the DUT after the commands (over several calls)
+
+[qmsl]
+dll_id = "QCN9224"            # QLIB_FTM_WLAN_Atheros_LoadDUT dllID
+
+# One table per band the DUT uses; a band without a table cannot be used. Values depend on the board.
+[radio.2g]
+instance = 0                  # QLIB_FTM_WLAN_SetInstance
+rf_mode = 0                   # phyRFMode: 0 = PHYA_ONLY, 5 = DBS_OR_SBS
+phy_id = 0                    # phyId: 0 = PhyA0, 1 = PhyA1
+
+[radio.5g]
+instance = 1
+rf_mode = 0
+phy_id = 0

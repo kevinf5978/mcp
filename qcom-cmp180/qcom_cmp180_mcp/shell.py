@@ -12,7 +12,7 @@ import subprocess
 import threading
 import time
 from abc import ABC, abstractmethod
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from typing import IO
 
@@ -215,7 +215,8 @@ class Shell(ABC):
         return text
 
 
-def run_commands(shell: Shell, commands: Iterable[str], timeout_s: float) -> list[LineResult]:
+def run_commands(shell: Shell, commands: Iterable[str], timeout_s: float,
+                 remaining_s: Callable[[], float] | None = None) -> list[LineResult]:
     """Send the command lines one by one; stop at the first line whose prompt does not come back.
 
     Lines are not judged one by one (e.g. `rmmod` of a module that is not loaded prints an error, which is normal).
@@ -225,21 +226,28 @@ def run_commands(shell: Shell, commands: Iterable[str], timeout_s: float) -> lis
         shell: Open shell.
         commands: Lines to send (blank and `#` lines already left out by the DUT file check).
         timeout_s: Longest wait for the prompt after each line.
+        remaining_s: Time left for the whole run (the tool call limit); a line waits at most that long and no
+            line is sent once it is used up. None: no overall limit.
 
     Returns:
         list[LineResult]: One entry per line sent; the last one tells why the run stopped early, if it did.
+            Lines after the last entry were not sent.
     """
     results = []
     for line in commands:
+        line_timeout_s = timeout_s if remaining_s is None else min(timeout_s, remaining_s())
+        if line_timeout_s <= 0:
+            LOGGER.warning("%s: time is up before %r; it and the next lines are not sent", shell.transport, line)
+            break
         try:
-            output, prompt_returned = shell.run(line, timeout_s)
+            output, prompt_returned = shell.run(line, line_timeout_s)
         except ShellError as error:
             LOGGER.warning("%s: connection ended during %r: %s", shell.transport, line, error)
             results.append(LineResult(line, "", False, str(error)))
             break
         results.append(LineResult(line, output[-MAX_LINE_OUTPUT_CHARS:], prompt_returned))
         if not prompt_returned:
-            LOGGER.warning("%s: no prompt within %g s after %r", shell.transport, timeout_s, line)
+            LOGGER.warning("%s: no prompt within %g s after %r", shell.transport, line_timeout_s, line)
             break
     return results
 
