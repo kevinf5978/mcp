@@ -111,6 +111,13 @@ To share without running a server, the maintainer:
 
 After a re-import, run `make_bundle.ps1 -PublishIndex ...` again; colleagues re-run `setup.ps1` to get the new index.
 
+`make_bundle.ps1 -Exe` builds Windows programs with PyInstaller instead (`...-exe.zip`; the server folder is about
+47 MB unpacked, and the zip is 54 MB with `-WithCli`, which adds `ieee80211-spec.exe` for importing PDFs). Colleagues then need no Python:
+`setup.ps1 -IndexFrom ...` registers `ieee80211-spec-mcp\ieee80211-spec-mcp.exe` directly, and
+`ieee80211-spec-mcp.exe --check` lists the imported standards. The programs are unsigned: company antivirus may
+block them until IT allows or signs them, and their first start after unpacking can take 10-20 s while they are
+scanned (setup.ps1 gives Codex a 60 s start-up limit).
+
 ## How a PDF is read
 
 - Running header and footer (standard name, copyright, licence watermark) are removed by position.

@@ -18,7 +18,8 @@
     IEEE PDFs you are licensed to use, imported into DataDir (instead of IndexFrom).
 
 .PARAMETER Wheelhouse
-    Folder with the package wheels from make_bundle.ps1, to install without internet access.
+    Folder with the package wheels from make_bundle.ps1, to install without internet access (not needed for a bundle
+    built with -Exe: its programs need no Python).
 
 .PARAMETER Client
     Where to register the MCP server: claude, codex, both (default) or none.
@@ -60,8 +61,15 @@ while ($probe) {
 }
 New-Item -ItemType Directory -Force $DataDir | Out-Null
 
+# A bundle built with make_bundle.ps1 -Exe carries the programs; then no Python is needed
+$ServerExe = Join-Path $Repo "ieee80211-spec-mcp\ieee80211-spec-mcp.exe"
+$CliExe = Join-Path $Repo "ieee80211-spec\ieee80211-spec.exe"
+$ExeMode = Test-Path $ServerExe
+
 # 2. Python 3.12 64-bit and the virtual environment
-if (-not (Test-Path $Python)) {
+if ($ExeMode) {
+    Write-Host "Using the bundled programs in $Repo (no Python needed)."
+} elseif (-not (Test-Path $Python)) {
     Step "Creating $Venv (Python 3.12, 64-bit)"
     if (-not (Get-Command py -ErrorAction SilentlyContinue)) { Fail "The Python launcher 'py' was not found. Install Python 3.12 (64-bit) from python.org." }
     $bits = & py -3.12 -c "import struct; print(struct.calcsize('P') * 8)" 2>$null
@@ -69,16 +77,16 @@ if (-not (Test-Path $Python)) {
     if ($bits -ne "64") { Fail "Python 3.12 is $bits-bit; the 64-bit version is required." }
     Invoke-Native "py" @("-3.12", "-m", "venv", $Venv)
 }
-Step "Installing packages into .venv"
-$pipArgs = @("-m", "pip", "install", "--disable-pip-version-check", "-q")
-if ($Wheelhouse) {
-    if (-not (Test-Path $Wheelhouse)) { Fail "Wheel folder not found: $Wheelhouse" }
-    $pipArgs += @("--no-index", "--find-links", [IO.Path]::GetFullPath($Wheelhouse))
+if (-not $ExeMode) {
+    Step "Installing packages into .venv"
+    $pipArgs = @("-m", "pip", "install", "--disable-pip-version-check", "-q")
+    if ($Wheelhouse) {
+        if (-not (Test-Path $Wheelhouse)) { Fail "Wheel folder not found: $Wheelhouse" }
+        $pipArgs += @("--no-index", "--find-links", [IO.Path]::GetFullPath($Wheelhouse))
+    }
+    Invoke-Native $Python ($pipArgs + @("pdfplumber==0.11.11", "mcp==2.3.0"))
+    $env:PYTHONPATH = $Src
 }
-Invoke-Native $Python ($pipArgs + @("pdfplumber==0.11.11", "mcp==2.3.0"))
-
-$env:PYTHONPATH = $Src
-$Cli = @("-X", "utf8", "-m", "ieee80211_spec.cli", "--data-dir", $DataDir)
 
 # 3. Index: copy the shared one, or import PDFs
 if ($IndexFrom -and $Pdf.Count -gt 0) { Fail "Give either -IndexFrom or -Pdf, not both." }
@@ -105,11 +113,23 @@ if ($IndexFrom) {
 if ($Pdf.Count -gt 0) {
     foreach ($file in $Pdf) { if (-not (Test-Path $file)) { Fail "PDF not found: $file" } }
     Step "Importing $($Pdf.Count) PDF(s) (about 0.1 s per page)"
-    Invoke-Native $Python ($Cli + @("import") + @($Pdf | ForEach-Object { [IO.Path]::GetFullPath($_) }))
+    $importArgs = @("--data-dir", $DataDir, "import") + @($Pdf | ForEach-Object { [IO.Path]::GetFullPath($_) })
+    if ($ExeMode) {
+        if (-not (Test-Path $CliExe)) { Fail "This bundle has no ieee80211-spec.exe for importing PDFs; use -IndexFrom, or ask for a bundle built with -WithCli." }
+        Invoke-Native $CliExe $importArgs
+    } else {
+        Invoke-Native $Python (@("-X", "utf8", "-m", "ieee80211_spec.cli") + $importArgs)
+    }
 }
 
 # 4. Register the MCP server
-$ServerArgs = @("-X", "utf8", "-m", "ieee80211_spec.server")
+if ($ExeMode) {
+    $Command, $ServerArgs = $ServerExe, @()
+    $ServerEnv = [ordered]@{ IEEE80211_SPEC_DATA = $DataDir }
+} else {
+    $Command, $ServerArgs = $Python, @("-X", "utf8", "-m", "ieee80211_spec.server")
+    $ServerEnv = [ordered]@{ PYTHONPATH = $Src; IEEE80211_SPEC_DATA = $DataDir }
+}
 if ($Client -in @("claude", "both")) {
     if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
         Write-Host "Claude Code (claude) not found; skipped." -ForegroundColor Yellow
@@ -119,8 +139,8 @@ if ($Client -in @("claude", "both")) {
             Write-Host "Claude Code already has '$Name'; left unchanged (remove it with: claude mcp remove --scope user $Name)." -ForegroundColor Yellow
         } else {
             Step "Registering '$Name' with Claude Code (user scope)"
-            Invoke-Native "claude" (@("mcp", "add", "--scope", "user", $Name, "-e", "PYTHONPATH=$Src", "-e",
-                                     "IEEE80211_SPEC_DATA=$DataDir", "--", $Python) + $ServerArgs)
+            $envArgs = @($ServerEnv.Keys | ForEach-Object { "-e"; "$_=$($ServerEnv[$_])" })
+            Invoke-Native "claude" (@("mcp", "add", "--scope", "user", $Name) + $envArgs + @("--", $Command) + $ServerArgs)
         }
     }
 }
@@ -139,17 +159,23 @@ if ($Client -in @("codex", "both")) {
             Copy-Item $codexConfig $backup
             Write-Host "Backed up the Codex config to $backup"
         }
-        $toml = @(
-            "", "[mcp_servers.$Name]", "command = '$Python'", 'args = ["-X", "utf8", "-m", "ieee80211_spec.server"]',
-            "", "[mcp_servers.$Name.env]", "PYTHONPATH = '$Src'", "IEEE80211_SPEC_DATA = '$DataDir'", ""
-        ) -join "`n"
+        $tomlArgs = ($ServerArgs | ForEach-Object { "`"$_`"" }) -join ", "
+        # The first start of freshly unpacked programs can take over 10 s (antivirus scan); Codex' default limit is 10 s.
+        $toml = @("", "[mcp_servers.$Name]", "command = '$Command'", "args = [$tomlArgs]", "startup_timeout_sec = 60",
+                  "", "[mcp_servers.$Name.env]") +
+                @($ServerEnv.Keys | ForEach-Object { "$_ = '$($ServerEnv[$_])'" }) + @("")
+        $toml = $toml -join "`n"
         [IO.File]::AppendAllText($codexConfig, $toml, (New-Object Text.UTF8Encoding($false)))
     }
 }
 
 # 5. Check
 Step "Checking the index"
-& $Python ($Cli + @("list-specs"))
+if ($ExeMode) {
+    & $ServerExe --check --data-dir $DataDir
+} else {
+    & $Python -X utf8 -m ieee80211_spec.cli --data-dir $DataDir list-specs
+}
 if ($LASTEXITCODE -ne 0) {
     Write-Host "No usable index yet. Run setup.ps1 again with -IndexFrom <shared index folder> or -Pdf <file.pdf>." -ForegroundColor Yellow
     exit 1

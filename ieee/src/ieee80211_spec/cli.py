@@ -8,7 +8,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
-import os
 import sys
 from pathlib import Path
 
@@ -16,52 +15,14 @@ from pdfplumber.utils.exceptions import MalformedPDFException, PdfminerException
 
 from ieee80211_spec.document import DocumentBuilder
 from ieee80211_spec.limits import check_sources, export_dataset, load_sources, record_sha256
+from ieee80211_spec.paths import DATA_DIR_ENV, resolve_data_dir, resolve_index_path
 from ieee80211_spec.pdf_layout import read_pdf
 from ieee80211_spec.render import (render_clause, render_hits, render_specs, render_table, render_toc,
                                    render_toc_page)
-from ieee80211_spec.store import ImportedSpec, SpecError, SpecIndex, import_documents, page_text
+from ieee80211_spec.store import (TOC_PAGE_CHARS, TOC_PAGE_ENTRIES, ImportedSpec, SpecError, SpecIndex,
+                                  import_documents, page_text)
 
-DATA_DIR_ENV = "IEEE80211_SPEC_DATA"
-INDEX_FILE = Path("index") / "ieee80211_spec.sqlite"
 PROGRESS_EVERY = 250
-TOC_PAGE_ENTRIES = 250
-TOC_PAGE_CHARS = 20000
-
-
-def resolve_data_dir(data_dir: str | None) -> Path:
-    """Return the data folder from --data-dir or the environment.
-
-    Args:
-        data_dir: Value of --data-dir, or None.
-
-    Returns:
-        Absolute path of the data folder.
-
-    Raises:
-        SpecError: When neither --data-dir nor the environment variable is set.
-    """
-    folder = data_dir or os.environ.get(DATA_DIR_ENV)
-    if not folder:
-        raise SpecError(
-            f"No data folder. Pass --data-dir <folder> or set the {DATA_DIR_ENV} environment variable "
-            "to a folder outside any git repository."
-        )
-    return Path(folder).expanduser().resolve()
-
-
-def resolve_index_path(data_dir: str | None) -> Path:
-    """Return the index file path inside the data folder.
-
-    Args:
-        data_dir: Value of --data-dir, or None.
-
-    Returns:
-        Absolute path of the index file.
-
-    Raises:
-        SpecError: When neither --data-dir nor the environment variable is set.
-    """
-    return resolve_data_dir(data_dir) / INDEX_FILE
 
 
 def sha256_of(path: Path) -> str:

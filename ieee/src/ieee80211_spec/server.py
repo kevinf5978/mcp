@@ -9,6 +9,7 @@ log.
 from __future__ import annotations
 
 import argparse
+import io
 import logging
 import sys
 from collections.abc import Callable
@@ -19,9 +20,10 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, InputRequiredResult, ToolAnnotations
 from pydantic import Field, ValidationError
 
-from ieee80211_spec.cli import DATA_DIR_ENV, TOC_PAGE_CHARS, TOC_PAGE_ENTRIES, resolve_index_path
+from ieee80211_spec.paths import DATA_DIR_ENV, resolve_index_path
 from ieee80211_spec.render import render_clause, render_hits, render_specs, render_table, render_toc_page
-from ieee80211_spec.store import MAX_SEARCH_LIMIT, MIN_PAGE_CHARS, SpecError, SpecIndex, page_text
+from ieee80211_spec.store import (MAX_SEARCH_LIMIT, MIN_PAGE_CHARS, TOC_PAGE_CHARS, TOC_PAGE_ENTRIES, SpecError,
+                                  SpecIndex, page_text)
 
 LOGGER = logging.getLogger(__name__)
 SERVER_NAME = "ieee80211-spec"
@@ -201,7 +203,18 @@ def main(argv: list[str] | None = None) -> int:
     """
     parser = argparse.ArgumentParser(prog="ieee80211-spec-mcp", description=__doc__)
     parser.add_argument("--data-dir", help=f"data folder holding the index (default: ${DATA_DIR_ENV})")
+    parser.add_argument("--check", action="store_true",
+                        help="print the imported standards (as list_specs does) and exit instead of serving")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+    if args.check:
+        if isinstance(sys.stdout, io.TextIOWrapper):
+            sys.stdout.reconfigure(encoding="utf-8")
+        try:
+            print(render_specs(SpecIndex(resolve_index_path(args.data_dir)).list_specs()))
+        except SpecError as error:
+            print(f"Error: {error}", file=sys.stderr)
+            return 2
+        return 0
     create_server(args.data_dir).run("stdio")
     return 0
 

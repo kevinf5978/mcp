@@ -10,14 +10,24 @@
 
 ## 需要
 
-- Windows，Python 3.12（64 位元）。沒有的話從公司軟體中心或 python.org 安裝，安裝時勾選「py launcher」。
+- Windows 64 位元。
 - Claude Code 或 Codex（至少一個）。
-- 安裝包 `ieee80211-spec-<日期>-<版本>.zip`，以及共用索引資料夾的路徑（向工具負責人索取）。
+- 安裝包與共用索引資料夾的路徑（向工具負責人索取）。安裝包有兩種：
+  - **exe 版** `ieee80211-spec-<日期>-<版本>-exe.zip`：不用裝 Python（建議）。
+  - **Python 版** `ieee80211-spec-<日期>-<版本>.zip`：需要 Python 3.12（64 位元，從公司軟體中心或 python.org 安裝，勾選「py launcher」）。
 
 ## 安裝（一行指令）
 
 1. 把 zip 解壓到固定位置，例如 `C:\Tools\ieee80211-spec`（之後不要搬動，設定裡記的是這個路徑）。
 2. 在解壓出的資料夾開 PowerShell，執行（把共用路徑換成負責人給你的）：
+
+   exe 版：
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File setup.ps1 -IndexFrom \\server\share\ieee-index
+   ```
+
+   Python 版：
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File setup.ps1 -IndexFrom \\server\share\ieee-index -Wheelhouse .\wheels
@@ -52,7 +62,9 @@
 
 | 狀況 | 處理 |
 | --- | --- |
-| `Python 3.12 is not installed` | 安裝 Python 3.12（64 位元），含 py launcher。 |
+| `Python 3.12 is not installed` | 改用 exe 版；或安裝 Python 3.12（64 位元），含 py launcher。 |
+| exe 被防毒擋下或刪除 | 聯絡 IT 把解壓資料夾加入允許清單，或向負責人索取已簽章的版本。 |
+| 第一次問問題等很久 | 剛解壓的 exe 第一次啟動會被防毒掃描（約 10–20 秒），之後約 1–2 秒。 |
 | `Cannot replace ... it is in use` | 關掉 Claude Code / Codex 後重跑。 |
 | `No ieee80211_spec.sqlite in ...` | 共用路徑打錯，或沒有該資料夾的權限。 |
 | agent 說沒有這個工具 | 重開 client；Claude Code 可用 `claude mcp get ieee80211-spec` 檢查設定。 |

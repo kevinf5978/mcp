@@ -344,6 +344,15 @@ def test_real_tables_fit_the_client_tested_size() -> None:
     assert sizes and not too_large, f"add table paging to get_table: {too_large}"
 
 
+def test_check_option_lists_specs_without_serving(data_dir: Path, tmp_path: Path,
+                                                  capsys: pytest.CaptureFixture[str]) -> None:
+    """--check prints what list_specs returns and exits; without an index it explains how to import."""
+    assert server_module.main(["--check", "--data-dir", str(data_dir)]) == 0
+    assert "IEEE Std 802.11zz-2030" in capsys.readouterr().out
+    assert server_module.main(["--check", "--data-dir", str(tmp_path / "empty")]) == 2
+    assert "Import a PDF first" in capsys.readouterr().err
+
+
 def test_bad_server_arguments_write_nothing_to_stdout() -> None:
     """A start-up error goes to stderr only, so stdout stays reserved for the protocol."""
     completed = subprocess.run(

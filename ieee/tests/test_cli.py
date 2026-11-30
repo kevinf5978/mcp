@@ -8,6 +8,7 @@ import pytest
 
 from ieee80211_spec import cli
 from ieee80211_spec.limits import record_sha256
+from ieee80211_spec.paths import INDEX_FILE
 from ieee80211_spec.pdf_layout import PageLayout
 from ieee80211_spec.render import render_table
 from ieee80211_spec.store import TableRecord
@@ -48,7 +49,7 @@ def test_missing_data_dir_explains_fix(monkeypatch: pytest.MonkeyPatch, capsys: 
 def test_import_list_toc_table_and_search(data_dir: Path, tmp_path: Path) -> None:
     """Import reports counts; the query commands return sourced text."""
     assert "IEEE Std 802.11zz-2030" in import_fake(tmp_path)
-    assert (data_dir / cli.INDEX_FILE).is_file()
+    assert (data_dir / INDEX_FILE).is_file()
     assert "1 clauses, 1 tables" in cli.run(["list-specs"])
     assert "9.2 Mask rules [PDF p10 (printed 9)]" in cli.run(["toc", "11zz"])
     table_text = cli.run(["get-table", "11zz", "9-7"])
@@ -124,7 +125,7 @@ def test_failed_import_leaves_previous_index_unchanged(
 ) -> None:
     """A PDF without any clause heading is refused; the earlier index and its answers stay the same."""
     import_fake(tmp_path)
-    index_file = data_dir / cli.INDEX_FILE
+    index_file = data_dir / INDEX_FILE
     before = index_file.read_bytes()
     answer_before = cli.run(["get-clause", "11zz", "9.2"])
 

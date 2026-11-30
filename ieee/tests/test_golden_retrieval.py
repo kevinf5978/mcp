@@ -20,7 +20,7 @@ from typing import Any
 
 import pytest
 
-from ieee80211_spec.cli import DATA_DIR_ENV, INDEX_FILE
+from ieee80211_spec.paths import DATA_DIR_ENV, INDEX_FILE
 from ieee80211_spec.store import ClauseRecord, SpecIndex, TableRecord
 
 GOLDEN_FILE = Path(__file__).parent / "golden" / "retrieval_set.json"

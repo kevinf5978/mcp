@@ -21,14 +21,18 @@ from contextlib import closing, contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from ieee80211_spec.document import FIGURE_MARKER_START, SpecDocument
+if TYPE_CHECKING:
+    from ieee80211_spec.document import SpecDocument
 
 LOGGER = logging.getLogger(__name__)
 SCHEMA_VERSION = "3"
 DAMAGED_CODES = {sqlite3.SQLITE_CORRUPT, sqlite3.SQLITE_NOTADB}
 MAX_SEARCH_LIMIT = 50
 MIN_PAGE_CHARS = 200
+TOC_PAGE_ENTRIES = 250
+TOC_PAGE_CHARS = 20000
 # Upper bound of what render_toc() adds to a clause line besides its number, title and indent (page span, spaces).
 TOC_LINE_EXTRA = 60
 SCHEMA = """
@@ -356,6 +360,9 @@ def _replace_document(connection: sqlite3.Connection, item: ImportedSpec, import
         item: Parsed standard to store.
         imported_at: ISO timestamp of this import.
     """
+    # Imported here: the document module loads the PDF reader, which read-only users (the MCP server) do not need.
+    from ieee80211_spec.document import FIGURE_MARKER_START  # pylint: disable=import-outside-toplevel
+
     document = item.document
     for table_name in ("specs", "clauses", "spec_tables", "search_fts"):
         connection.execute(f"DELETE FROM {table_name} WHERE doc_id = ?", (document.doc_id,))

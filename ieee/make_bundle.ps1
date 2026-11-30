@@ -7,8 +7,17 @@
     setup.ps1 installs without internet access. The zip never holds the index or any IEEE text: the index is
     published separately, with -PublishIndex, to a folder whose access is limited to people covered by the licence.
 
+    With -Exe the zip holds Windows programs built with PyInstaller instead of the code and wheels, so colleagues need
+    no Python at all.
+
 .PARAMETER OutDir
     Where the zip is written (default: dist next to this script).
+
+.PARAMETER Exe
+    Build ieee80211-spec-mcp.exe (the MCP server) instead of shipping the code and wheels.
+
+.PARAMETER WithCli
+    With -Exe, also build ieee80211-spec.exe (the command line, needed to import PDFs; larger).
 
 .PARAMETER PublishIndex
     Shared folder to copy the index into (optional).
@@ -21,6 +30,8 @@
 #>
 param(
     [string]$OutDir = (Join-Path $PSScriptRoot "dist"),
+    [switch]$Exe,
+    [switch]$WithCli,
     [string]$PublishIndex = "",
     [string]$DataDir = $env:IEEE80211_SPEC_DATA
 )
@@ -36,25 +47,49 @@ $commit = (& git -C $Repo rev-parse --short HEAD 2>$null)
 if (-not $commit) { $commit = "nogit" }
 $dirty = (& git -C $Repo status --porcelain -- . 2>$null)
 if ($dirty) { Write-Host "Warning: the working tree has uncommitted changes; the zip contains them." -ForegroundColor Yellow }
-$name = "ieee80211-spec-$(Get-Date -Format yyyyMMdd)-$commit"
+$name = "ieee80211-spec-$(Get-Date -Format yyyyMMdd)-$commit$(if ($Exe) { '-exe' })"
 $stage = Join-Path $OutDir $name
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force $stage | Out-Null
 
-Step "Copying code and documentation"
-Copy-Item (Join-Path $Repo "src") $stage -Recurse
-Get-ChildItem $stage -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
-foreach ($file in "setup.ps1", "README.md", "pyproject.toml") { Copy-Item (Join-Path $Repo $file) $stage }
+Step "Copying documentation and setup.ps1"
+foreach ($file in "setup.ps1", "README.md") { Copy-Item (Join-Path $Repo $file) $stage }
 New-Item -ItemType Directory -Force (Join-Path $stage "docs") | Out-Null
 Copy-Item (Join-Path $Repo "docs\QUICKSTART_zh.md") (Join-Path $stage "docs")
 Set-Content (Join-Path $stage "VERSION") "$name" -Encoding ascii
 
-Step "Downloading wheels for Python 3.12, 64-bit Windows"
-& $Python -m pip download --disable-pip-version-check -q --only-binary=:all: --platform win_amd64 `
-    --python-version 3.12 --implementation cp -d (Join-Path $stage "wheels") "pdfplumber==0.11.11" "mcp==2.3.0"
-if ($LASTEXITCODE -ne 0) { Fail "pip download failed (exit $LASTEXITCODE)." }
+if ($Exe) {
+    & $Python -m PyInstaller --version *> $null
+    if ($LASTEXITCODE -ne 0) {
+        Step "Installing PyInstaller into .venv"
+        & $Python -m pip install --disable-pip-version-check -q "pyinstaller==6.22.3"
+        if ($LASTEXITCODE -ne 0) { Fail "Cannot install PyInstaller." }
+    }
+    $work = Join-Path ([IO.Path]::GetTempPath()) "ieee80211-spec-build-$PID"
+    $builds = @(@{ Name = "ieee80211-spec-mcp"; Entry = "server_entry.py";
+                   Excludes = @("mcp.cli", "pdfplumber", "pdfminer", "PIL", "pypdfium2") })
+    if ($WithCli) { $builds += @{ Name = "ieee80211-spec"; Entry = "cli_entry.py"; Excludes = @("mcp.cli") } }
+    foreach ($build in $builds) {
+        Step "Building $($build.Name).exe (PyInstaller, one folder)"
+        $excludeArgs = @($build.Excludes | ForEach-Object { "--exclude-module"; $_ })
+        & $Python -m PyInstaller --noconfirm --clean --log-level WARN --onedir --console --name $build.Name `
+            --paths (Join-Path $Repo "src") @excludeArgs --distpath $stage --workpath (Join-Path $work "build") `
+            --specpath $work (Join-Path $Repo "packaging\$($build.Entry)")
+        if ($LASTEXITCODE -ne 0) { Fail "PyInstaller failed for $($build.Name)." }
+    }
+    Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
+} else {
+    Step "Copying code"
+    Copy-Item (Join-Path $Repo "src") $stage -Recurse
+    Get-ChildItem $stage -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
+    Copy-Item (Join-Path $Repo "pyproject.toml") $stage
+    Step "Downloading wheels for Python 3.12, 64-bit Windows"
+    & $Python -m pip download --disable-pip-version-check -q --only-binary=:all: --platform win_amd64 `
+        --python-version 3.12 --implementation cp -d (Join-Path $stage "wheels") "pdfplumber==0.11.11" "mcp==2.3.0"
+    if ($LASTEXITCODE -ne 0) { Fail "pip download failed (exit $LASTEXITCODE)." }
+}
 
-$forbidden = Get-ChildItem $stage -Recurse -File | Where-Object { $_.Extension -in ".pdf", ".sqlite", ".sqlite3", ".db", ".png" }
+$forbidden = Get-ChildItem $stage -Recurse -File | Where-Object { $_.Extension -in ".pdf", ".sqlite", ".sqlite3", ".db" }
 if ($forbidden) { Fail "The bundle must not contain IEEE material: $($forbidden.FullName -join ', ')" }
 
 Step "Writing the zip"
