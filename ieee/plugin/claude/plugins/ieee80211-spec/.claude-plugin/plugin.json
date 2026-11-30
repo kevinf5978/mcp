@@ -1,0 +1,22 @@
+{
+  "name": "ieee80211-spec",
+  "version": "0.0.0",
+  "description": "Read and search IEEE 802.11-2024 / 802.11be-2024 clauses and tables with page references, from a local index",
+  "author": {
+    "name": "Kevin Fang"
+  },
+  "userConfig": {
+    "index_folder": {
+      "type": "directory",
+      "title": "Shared index folder",
+      "description": "Folder holding ieee80211_spec.sqlite (ask the tool maintainer). It is copied to this PC at session start when it changes.",
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "ieee80211-spec": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/ieee80211-spec-mcp/ieee80211-spec-mcp.exe",
+      "args": ["--data-dir", "${CLAUDE_PLUGIN_DATA}"]
+    }
+  }
+}

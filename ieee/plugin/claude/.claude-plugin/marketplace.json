@@ -1,0 +1,14 @@
+{
+  "name": "ieee80211-spec-tools",
+  "description": "IEEE 802.11 standard retrieval for internal use (index built from licensed PDFs)",
+  "owner": {
+    "name": "Kevin Fang"
+  },
+  "plugins": [
+    {
+      "name": "ieee80211-spec",
+      "source": "./plugins/ieee80211-spec",
+      "description": "Read and search IEEE 802.11-2024 / 802.11be-2024 clauses and tables with page references"
+    }
+  ]
+}

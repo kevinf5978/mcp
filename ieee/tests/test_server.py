@@ -234,7 +234,8 @@ def test_index_changes_reach_a_running_server(tmp_path: Path, monkeypatch: pytes
     data_dir = tmp_path / "data"
     mcp_server = create_server(str(data_dir))
     text, is_error = call(mcp_server, "list_specs")
-    assert is_error and "Import a PDF first" in text
+    assert is_error and "Import a PDF first" in text and "setup.ps1 -IndexFrom" in text
+    assert "set the plugin's shared index folder" in text
     import_fake(tmp_path, data_dir)
     assert "IEEE Std 802.11zz-2030" in ok(mcp_server, "list_specs")
     monkeypatch.setenv(cli.DATA_DIR_ENV, str(data_dir))

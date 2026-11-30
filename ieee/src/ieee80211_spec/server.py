@@ -20,10 +20,11 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, InputRequiredResult, ToolAnnotations
 from pydantic import Field, ValidationError
 
-from ieee80211_spec.paths import DATA_DIR_ENV, resolve_index_path
+from ieee80211_spec.paths import DATA_DIR_ENV, resolve_data_dir, resolve_index_path
 from ieee80211_spec.render import render_clause, render_hits, render_specs, render_table, render_toc_page
 from ieee80211_spec.store import (MAX_SEARCH_LIMIT, MIN_PAGE_CHARS, TOC_PAGE_CHARS, TOC_PAGE_ENTRIES, SpecError,
                                   SpecIndex, page_text)
+from ieee80211_spec.sync import sync_index
 
 LOGGER = logging.getLogger(__name__)
 SERVER_NAME = "ieee80211-spec"
@@ -205,10 +206,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-dir", help=f"data folder holding the index (default: ${DATA_DIR_ENV})")
     parser.add_argument("--check", action="store_true",
                         help="print the imported standards (as list_specs does) and exit instead of serving")
+    parser.add_argument("--sync-index", metavar="FOLDER",
+                        help="copy FOLDER/ieee80211_spec.sqlite into the data folder when it changed, then exit")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+    if (args.sync_index is not None or args.check) and isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if args.sync_index is not None:
+        try:
+            message = sync_index(args.sync_index, resolve_data_dir(args.data_dir))
+        except SpecError as error:
+            # Exit code 2: Claude Code shows a SessionStart hook's stderr to the user (and starts the session anyway).
+            print(f"ieee80211-spec: {error}", file=sys.stderr)
+            return 2
+        if message:
+            print(message)
+        return 0
     if args.check:
-        if isinstance(sys.stdout, io.TextIOWrapper):
-            sys.stdout.reconfigure(encoding="utf-8")
         try:
             print(render_specs(SpecIndex(resolve_index_path(args.data_dir)).list_specs()))
         except SpecError as error:

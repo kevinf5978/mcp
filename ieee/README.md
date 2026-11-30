@@ -118,6 +118,23 @@ After a re-import, run `make_bundle.ps1 -PublishIndex ...` again; colleagues re-
 block them until IT allows or signs them, and their first start after unpacking can take 10-20 s while they are
 scanned (setup.ps1 gives Codex a 60 s start-up limit).
 
+`make_bundle.ps1 -Plugin` builds a Claude Code marketplace instead (`...-plugin.zip`, from `plugin/claude/` plus the
+server exe inside the plugin; the plugin version is the build time to the second, so `claude plugin update` sees
+each build as new). The plugin declares the MCP server, a skill with the working order, and an `index_folder` setting
+for the shared index folder. A SessionStart hook runs `ieee80211-spec-mcp.exe --sync-index <folder> --data-dir
+${CLAUDE_PLUGIN_DATA}`:
+- it copies `ieee80211_spec.sqlite` when its size or modification time changed, so publish a new index with
+  `make_bundle.ps1 -PublishIndex` (a re-import always changes the file's time);
+- one session at a time copies (the import lock file; a lock older than 10 minutes is reported to the user, never
+  taken over), and a copy replaces the local index only when the shared file did not change meanwhile and the copy
+  passes the checks: schema version, tables, index version, `PRAGMA quick_check`, and every standard's clauses and
+  tables present (the local index gets the same checks without `quick_check` at each start);
+- when the share cannot be reached, a readable local index is used; problems go to stderr with exit code 2, which
+  Claude Code shows to the user, while the one-line messages on stdout reach the model and so carry no paths.
+
+Claude Code runs a plugin from a local-folder marketplace in place, so colleagues unpack the zip on their own disk,
+not on a share (steps in `docs/QUICKSTART_zh.md`).
+
 ## How a PDF is read
 
 - Running header and footer (standard name, copyright, licence watermark) are removed by position.

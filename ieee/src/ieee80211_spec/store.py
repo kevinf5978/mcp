@@ -195,7 +195,7 @@ class SearchPage:
     next_cursor: str | None
 
 
-def _remove_leftover(path: Path) -> bool:
+def remove_leftover(path: Path) -> bool:
     """Delete a temporary or lock file without hiding an error that is already being raised.
 
     Args:
@@ -210,6 +210,33 @@ def _remove_leftover(path: Path) -> bool:
         LOGGER.warning("Could not delete %s (%s); delete it by hand.", path, error.strerror)
         return False
     return True
+
+
+def create_lock(lock_path: Path) -> None:
+    """Create the index lock file "<index>.lock" holding this process id (imports and the plugin's sync share it).
+
+    Args:
+        lock_path: Lock file path.
+
+    Raises:
+        FileExistsError: When another process holds the lock.
+        SpecError: When the lock cannot be created or written (nothing is left behind).
+    """
+    try:
+        descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        raise
+    except OSError as error:
+        raise SpecError(f"Cannot create the index lock {lock_path}: {error.strerror}. "
+                        "Check that the data folder is writable.") from error
+    try:
+        try:
+            os.write(descriptor, str(os.getpid()).encode("ascii"))
+        finally:
+            os.close(descriptor)
+    except OSError as error:
+        remove_leftover(lock_path)
+        raise SpecError(f"Cannot write the index lock {lock_path}: {error.strerror}.") from error
 
 
 @contextmanager
@@ -228,29 +255,18 @@ def _import_lock(db_path: Path) -> Iterator[None]:
     """
     lock_path = db_path.with_name(f"{db_path.name}.lock")
     try:
-        descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        create_lock(lock_path)
     except FileExistsError as error:
         raise SpecError(
             f"Another import is running (lock file {lock_path}). Wait for it to finish; if no import is running, "
             "delete the lock file and import again."
         ) from error
-    except OSError as error:
-        raise SpecError(f"Cannot create the import lock {lock_path}: {error.strerror}. "
-                        "Check that the data folder is writable.") from error
-    try:
-        try:
-            os.write(descriptor, str(os.getpid()).encode("ascii"))
-        finally:
-            os.close(descriptor)
-    except OSError as error:
-        _remove_leftover(lock_path)
-        raise SpecError(f"Cannot write the import lock {lock_path}: {error.strerror}.") from error
     try:
         yield
     except BaseException:
-        _remove_leftover(lock_path)
+        remove_leftover(lock_path)
         raise
-    if not _remove_leftover(lock_path):
+    if not remove_leftover(lock_path):
         raise SpecError(f"The import finished, but the lock file {lock_path} could not be removed. "
                         "Delete it before the next import.")
 
@@ -313,7 +329,7 @@ def import_documents(db_path: Path, imports: list[ImportedSpec]) -> str:
             raise SpecError(f"Cannot write the index in {db_path.parent}: {error.strerror}. "
                             "The existing index was not changed.") from error
         finally:
-            _remove_leftover(temp_path)
+            remove_leftover(temp_path)
     return index_version
 
 
@@ -504,7 +520,11 @@ class SpecIndex:
         """
         self._db_path = db_path.resolve()
         if not self._db_path.exists():
-            raise SpecError(f"No index at {self._db_path}. Import a PDF first: ieee80211-spec import <file.pdf>")
+            raise SpecError(
+                f"No index at {self._db_path}. Import a PDF first: ieee80211-spec import <file.pdf>. "
+                "Or copy in a shared index: setup.ps1 -IndexFrom <folder>, or with the Claude Code plugin, set the "
+                "plugin's shared index folder (/plugin, Configure options) and start a new session."
+            )
         with self._connect() as connection:
             _check_schema_version(connection, self._db_path)
 

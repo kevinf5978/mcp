@@ -262,7 +262,7 @@ def test_lock_create_failure_is_reported(index_path: Path, monkeypatch: pytest.M
         raise PermissionError(13, "Permission denied")
 
     monkeypatch.setattr(os, "open", refuse)
-    with pytest.raises(SpecError, match="Cannot create the import lock"):
+    with pytest.raises(SpecError, match="Cannot create the index lock"):
         import_documents(index_path, [make_spec()])
 
 
@@ -283,7 +283,7 @@ def test_lock_write_failure_closes_and_removes_lock(index_path: Path, monkeypatc
 
     monkeypatch.setattr(os, "write", disk_full)
     monkeypatch.setattr(os, "close", counting_close)
-    with pytest.raises(SpecError, match="Cannot write the import lock"):
+    with pytest.raises(SpecError, match="Cannot write the index lock"):
         import_documents(index_path, [make_spec()])
     assert len(closed) == 1
     assert not index_path.with_name(f"{index_path.name}.lock").exists()
