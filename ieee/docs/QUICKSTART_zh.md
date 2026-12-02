@@ -23,7 +23,8 @@
   | `ieee80211-spec-<日期>-<版本>-antigravity.zip` | Antigravity CLI（agy 1.5.20、1.5.21 測過） | 已內建 |
 
   每種 plugin 都另有**索引已內建**的版本，檔名結尾多 `-index`（例如 `...-plugin-index.zip`、`...-codex-index.zip`）：
-  索引就在 plugin 裡，不需要共用資料夾、不用連 VPN；安裝步驟見各工具段落，索引更新時負責人會給新的 zip。
+  索引就在 plugin 裡，不需要共用資料夾、不用連 VPN；逐步安裝見同一個 zip 裡的 `INSTALL_SOP_zh.md`（含安裝前檢查與完成檢查表），
+  索引更新時負責人會給新的 zip。
 
   另有 **exe 版** `...-exe.zip` 與 **Python 版** `....zip`，用 `setup.ps1` 一次設定 Claude Code 與 Codex（見後面）；
   Python 版需要 Python 3.12（64 位元，從公司軟體中心或 python.org 安裝，勾選「py launcher」）。

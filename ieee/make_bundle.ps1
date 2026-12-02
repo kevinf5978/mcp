@@ -183,6 +183,7 @@ if ($Plugin) {
         }
     }
     Copy-Item (Join-Path $Repo "docs\QUICKSTART_zh.md") $stage
+    if ($WithIndex) { Copy-Item (Join-Path $Repo "docs\INSTALL_SOP_zh.md") $stage }  # step-by-step install of this zip
     Write-Host "Plugin version $version"
 } else {
     Step "Copying documentation and setup.ps1"

@@ -109,7 +109,7 @@ To share without running a server, the maintainer:
 2. gives colleagues the zip, the share path and `docs/QUICKSTART_zh.md`; each runs
    `setup.ps1 -IndexFrom \\server\share\ieee-index -Wheelhouse .\wheels`.
 
-After a re-import, run `make_bundle.ps1 -PublishIndex ...` again; colleagues re-run `setup.ps1` to get the new index.
+After a re-import, follow [Updating the index](#updating-the-index).
 
 `make_bundle.ps1 -Exe` builds Windows programs with PyInstaller instead (`...-exe.zip`; the server folder is about
 47 MB unpacked, and the zip is 54 MB with `-WithCli`, which adds `ieee80211-spec.exe` for importing PDFs). Colleagues then need no Python:
@@ -138,12 +138,14 @@ not on a share (steps in `docs/QUICKSTART_zh.md`).
 
 `make_bundle.ps1 -Plugin [-Client codex|cursor|antigravity] -WithIndex -DataDir <data folder>` builds any of these
 plugins with the index inside (`...-index.zip`): the index must pass the same checks as a new copy (with
-`quick_check`), it is placed at `<plugin>\index\ieee80211_spec.sqlite`, and the server runs as
+`quick_check`), in the data folder and again once copied into the plugin, it is placed at
+`<plugin>\index\ieee80211_spec.sqlite`, and the server runs as
 `ieee80211-spec-mcp.exe --bundled-index`, which serves the index next to the program's own folder (opened read-only),
 so the setting is the same in every AI tool whatever variables or working folder it gives the server; it stops at
 once (code 2) when that index is missing. The Claude Code plugin then has no hook and no `index_folder` setting. No
 shared folder is needed, but the zip itself holds IEEE text (give it only to people covered by the licence), and a
-new index means a new zip.
+new index means a new zip. The zip also holds `INSTALL_SOP_zh.md` (from `docs/`), the step-by-step installation for
+colleagues.
 
 `make_bundle.ps1 -Plugin -Client codex|cursor|antigravity -IndexFrom <shared folder>` builds the plugin for Codex
 (a marketplace, `plugin/codex/`), Cursor (`plugin/cursor/`) or Antigravity CLI (`plugin/antigravity/`, with the
@@ -158,6 +160,52 @@ replaced; the error says how to switch (the record keeps the folder even while a
 starts installed Claude Code plugins, without filling in `${CLAUDE_PLUGIN_DATA}`; the shared-folder Claude Code plugin
 then exits at once (code 2), so only the Cursor plugin's tools are offered there. A Claude Code plugin built with
 -WithIndex does not use that variable, so Cursor may offer its tools as well, each set serving its own plugin's index.
+
+## Updating the index
+
+After a corrected or new standard, or a code change in how PDFs are read, the maintainer:
+
+1. Re-imports into the data folder the zips and the shared index are made from (`-DataDir`), closing first any
+   program that reads that folder directly (an import that finds the index in use says so and changes nothing):
+
+   ```powershell
+   ieee80211-spec --data-dir <data folder> import <PDF folder>\80211-2024.pdf <PDF folder>\80211be-2024.pdf
+   ieee80211-spec --data-dir <data folder> list-specs
+   ```
+
+   An import replaces only the standards it is given; the others stay. A failed import keeps the previous index.
+   When the index format changed (`SCHEMA_VERSION` in `src/ieee80211_spec/store.py`), the import refuses the old
+   index: delete `<data folder>\index\ieee80211_spec.sqlite` and import every PDF again.
+2. Checks the new index with `IEEE80211_SPEC_DATA` and `IEEE80211_SPEC_PDF_DIR` set (see [Checks](#checks)) and
+   `pytest -q -rs`, which lists every skipped test with its reason:
+   - same PDFs, new import code: with both variables set no test is skipped today; a skipped retrieval test means the
+     fixed questions did not run, so a passing run has not checked the index.
+   - a corrected or new edition of a standard the questions cover: every retrieval question is skipped ("does not
+     hold the golden files"), because `tests/golden/retrieval_set.json` records each PDF's SHA-256. Check the
+     expected answers against the new PDF's pages and update the questions as `docs/RETRIEVAL_GOLDEN_SET.md`
+     describes; replacing only the hashes, or a run that passes with the questions skipped, does not check the new
+     file. A newly added standard has no questions until some are written.
+3. Own tools: a Claude Code plugin whose `index_folder` is `<data folder>\index` copies the new index at its next
+   session start; a server reading the data folder directly (`setup.ps1`, `IEEE80211_SPEC_DATA`) uses it at its next
+   call; an `-index` plugin you installed keeps its own index until you install the rebuilt zip (step 4).
+4. Colleagues, by what they installed:
+   - `-index` plugins: rebuild all four and send the new zips; colleagues update as `docs/QUICKSTART_zh.md` (更新)
+     says. The zip name holds the date and commit, so a rebuild on the same day from the same commit overwrites the
+     previous zip.
+
+     ```powershell
+     foreach ($client in "claude", "codex", "cursor", "antigravity") {
+         powershell -ExecutionPolicy Bypass -File make_bundle.ps1 -Plugin -Client $client -WithIndex -DataDir <data folder>
+     }
+     ```
+
+   - shared-folder plugins and `setup.ps1` installs: `make_bundle.ps1 -PublishIndex <shared folder> -DataDir <data
+     folder>`; the plugins copy the new index at their next start, and `setup.ps1` users run `setup.ps1` again. This
+     command first builds the default setup zip, downloading the wheels (internet access needed), and only then
+     copies the index; add `-Exe` or `-Plugin ...` to build that zip instead.
+5. After an index format change, servers built before it refuse the new index ("built by another version";
+   shared-folder plugins keep their previous copy and say so): rebuild and send every zip colleagues use, and update
+   your own plugin too. `-index` zips carry their own program and index, so step 4 already covers them.
 
 ## How a PDF is read
 
