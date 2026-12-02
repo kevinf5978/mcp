@@ -361,3 +361,19 @@ def test_bad_server_arguments_write_nothing_to_stdout() -> None:
         check=False, env={**os.environ, "PYTHONPATH": str(SRC_DIR)},
     )
     assert completed.returncode == 2 and completed.stdout == "" and "--no-such-option" in completed.stderr
+
+
+@pytest.mark.parametrize("arguments", [
+    ["--data-dir", "${CLAUDE_PLUGIN_DATA}"],
+    ["--sync-index", "${user_config.index_folder}", "--data-dir", "${CLAUDE_PLUGIN_DATA}"],
+])
+def test_unfilled_plugin_variable_stops_the_server(arguments: list[str], tmp_path: Path,
+                                                   monkeypatch: pytest.MonkeyPatch,
+                                                   capsys: pytest.CaptureFixture[str]) -> None:
+    """Another AI tool starting the Claude Code plugin without filling in its variables gets no server and no folder."""
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(SystemExit) as stopped:
+        server_module.main(arguments)
+    assert stopped.value.code == 2
+    assert "did not fill in" in capsys.readouterr().err
+    assert not list(tmp_path.iterdir())

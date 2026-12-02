@@ -1,0 +1,20 @@
+{
+  "name": "ieee80211-spec-codex",
+  "interface": {
+    "displayName": "IEEE 802.11 spec tools"
+  },
+  "plugins": [
+    {
+      "name": "ieee80211-spec",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ieee80211-spec"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -20,8 +20,17 @@
     With -Exe, also build ieee80211-spec.exe (the command line, needed to import PDFs; larger).
 
 .PARAMETER Plugin
-    Build the Claude Code marketplace folder (plugin\claude) with the server exe inside the plugin, instead of the
-    setup.ps1 bundle. Colleagues add it with: claude plugin marketplace add <folder>.
+    Build a plugin for the AI tool named by -Client (template plugin\<client>) with the server exe inside the plugin,
+    instead of the setup.ps1 bundle. The answering guide plugin\claude\...\SKILL.md is copied into every client's
+    plugin. docs\QUICKSTART_zh.md describes how colleagues install each one.
+
+.PARAMETER Client
+    With -Plugin: claude (default; each user sets the shared index folder in Claude Code), codex, cursor or
+    antigravity (the shared index folder is built in with -IndexFrom).
+
+.PARAMETER IndexFrom
+    With -Plugin -Client codex, cursor or antigravity: the shared index folder (as published with -PublishIndex) that
+    the server copies from at each start.
 
 .PARAMETER PublishIndex
     Shared folder to copy the index into (optional).
@@ -37,6 +46,9 @@ param(
     [switch]$Exe,
     [switch]$WithCli,
     [switch]$Plugin,
+    [ValidateSet("claude", "codex", "cursor", "antigravity")]
+    [string]$Client = "claude",
+    [string]$IndexFrom = "",
     [string]$PublishIndex = "",
     [string]$DataDir = $env:IEEE80211_SPEC_DATA
 )
@@ -48,6 +60,16 @@ function Step([string]$Text) { Write-Host "==> $Text" -ForegroundColor Cyan }
 function Fail([string]$Text) { Write-Host "ERROR: $Text" -ForegroundColor Red; exit 1 }
 
 if (-not (Test-Path $Python)) { Fail "Run setup.ps1 first: make_bundle.ps1 uses .venv to download the wheels." }
+if ($Plugin -and $Client -ne "claude" -and -not $IndexFrom) {
+    Fail "Give -IndexFrom <shared index folder>: the $Client plugin copies the index from it."
+}
+if ($IndexFrom -and -not ($Plugin -and $Client -ne "claude")) {
+    Fail "-IndexFrom is for -Plugin -Client codex, cursor or antigravity (the Claude Code plugin asks each user)."
+}
+if ($IndexFrom -and -not (Test-Path (Join-Path $IndexFrom "ieee80211_spec.sqlite"))) {
+    Write-Host "Warning: no ieee80211_spec.sqlite in $IndexFrom from this PC; the plugin reports it until it is there." `
+        -ForegroundColor Yellow
+}
 $commit = (& git -C $Repo rev-parse --short HEAD 2>$null)
 if (-not $commit) { $commit = "nogit" }
 $dirty = (& git -C $Repo status --porcelain -- . 2>$null)
@@ -71,22 +93,48 @@ function Build-Exe([string]$Name, [string]$Entry, [string[]]$Excludes, [string]$
 }
 $ServerExcludes = @("mcp.cli", "pdfplumber", "pdfminer", "PIL", "pypdfium2")
 
-$suffix = if ($Plugin) { "-plugin" } elseif ($Exe) { "-exe" } else { "" }
+$suffix = if ($Plugin -and $Client -eq "claude") { "-plugin" } elseif ($Plugin) { "-$Client" } elseif ($Exe) { "-exe" } else { "" }
 $name = "ieee80211-spec-$(Get-Date -Format yyyyMMdd)-$commit$suffix"
 $stage = Join-Path $OutDir $name
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force $stage | Out-Null
 
+function Set-Placeholder([string]$Path, [string]$Pattern, [string]$Value) {
+    $text = [IO.File]::ReadAllText($Path)
+    if ($text -notmatch $Pattern) { Fail "No $Pattern in $Path." }
+    [IO.File]::WriteAllText($Path, ($text -replace $Pattern, $Value.Replace('$', '$$')),
+        (New-Object Text.UTF8Encoding($false)))
+}
+
 if ($Plugin) {
-    Step "Copying the Claude Code marketplace and plugin"
-    Copy-Item (Join-Path $Repo "plugin\claude\*") $stage -Recurse
-    $pluginDir = Join-Path $stage "plugins\ieee80211-spec"
+    # Plugin folder inside the template, plugin manifest and MCP configuration (built-in shared folder) per client.
+    $layout = @{
+        claude      = @("plugins\ieee80211-spec", ".claude-plugin\plugin.json", "")
+        codex       = @("plugins\ieee80211-spec", "plugin.json", "mcp.json")
+        cursor      = @("ieee80211-spec", ".cursor-plugin\plugin.json", "mcp.json")
+        antigravity = @("ieee80211-spec", "plugin.json", "mcp_config.json")
+    }[$Client]
+    Step "Copying the $Client plugin template"
+    Copy-Item (Join-Path $Repo "plugin\$Client\*") $stage -Recurse
+    $pluginDir = Join-Path $stage $layout[0]
+    if ($Client -ne "claude") {
+        $skill = Join-Path $Repo "plugin\claude\plugins\ieee80211-spec\skills\ieee80211-spec\SKILL.md"
+        $skillDir = Join-Path $pluginDir "skills\ieee80211-spec"
+        New-Item -ItemType Directory -Force $skillDir | Out-Null
+        Copy-Item $skill $skillDir
+        if ($Client -eq "antigravity") {
+            # Antigravity rules take the guide's body (without the skill's front matter).
+            $body = [IO.File]::ReadAllText($skill) -replace '(?s)\A---.*?---\s*', ''
+            New-Item -ItemType Directory -Force (Join-Path $pluginDir "rules") | Out-Null
+            [IO.File]::WriteAllText((Join-Path $pluginDir "rules\AGENTS.md"), $body, (New-Object Text.UTF8Encoding($false)))
+        }
+        $indexFromJson = ConvertTo-Json $IndexFrom
+        Set-Placeholder (Join-Path $pluginDir $layout[2]) '"__INDEX_FROM__"' $indexFromJson
+    }
     Build-Exe "ieee80211-spec-mcp" "server_entry.py" $ServerExcludes $pluginDir
     $now = Get-Date
     $version = "0.$($now.ToString('yyyyMMdd')).$([int]$now.ToString('HHmmss'))"
-    $manifest = Join-Path $pluginDir ".claude-plugin\plugin.json"
-    $text = [IO.File]::ReadAllText($manifest) -replace '"version": "0\.0\.0"', "`"version`": `"$version`""
-    [IO.File]::WriteAllText($manifest, $text, (New-Object Text.UTF8Encoding($false)))
+    Set-Placeholder (Join-Path $pluginDir $layout[1]) '"version": "0\.0\.0"' "`"version`": `"$version`""
     Copy-Item (Join-Path $Repo "docs\QUICKSTART_zh.md") $stage
     Write-Host "Plugin version $version"
 } else {

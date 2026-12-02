@@ -2,9 +2,11 @@
 
 The tools return the same text as the CLI (both use render.py). The data folder comes from --data-dir or the
 IEEE80211_SPEC_DATA environment variable; every call opens the index anew, so a re-import is used by the next call
-and the server starts even before anything is imported. Tool errors say what is wrong and how to fix it without
-quoting the caller's arguments, and the server logs at WARNING, so tool arguments and standard text stay out of the
-log.
+and the server starts even before anything is imported. With --index-from the server copies a shared index in a
+background thread while it serves (see sync.py); tools then explain a missing index by that copy, and add a note to
+their answers when this session's copy did not confirm the index is current. Tool errors say what is wrong and how to
+fix it without quoting the caller's arguments, and the server logs at WARNING, so tool arguments and standard text
+stay out of the log.
 """
 from __future__ import annotations
 
@@ -12,7 +14,9 @@ import argparse
 import io
 import logging
 import sys
+import threading
 from collections.abc import Callable
+from pathlib import Path
 from typing import Annotated, Any
 
 from mcp.server.mcpserver import Context, MCPServer
@@ -20,11 +24,12 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, InputRequiredResult, ToolAnnotations
 from pydantic import Field, ValidationError
 
-from ieee80211_spec.paths import DATA_DIR_ENV, resolve_data_dir, resolve_index_path
+from ieee80211_spec.paths import (DATA_DIR_ENV, SYNC_DIR_NAME, resolve_data_dir, resolve_index_path,
+                                  resolve_sync_dir)
 from ieee80211_spec.render import render_clause, render_hits, render_specs, render_table, render_toc_page
 from ieee80211_spec.store import (MAX_SEARCH_LIMIT, MIN_PAGE_CHARS, TOC_PAGE_CHARS, TOC_PAGE_ENTRIES, SpecError,
                                   SpecIndex, page_text)
-from ieee80211_spec.sync import sync_index
+from ieee80211_spec.sync import SyncResult, SyncState, index_problem, sync_index
 
 LOGGER = logging.getLogger(__name__)
 SERVER_NAME = "ieee80211-spec"
@@ -64,6 +69,82 @@ Local IEEE 802.11 standard text (only the standards the user imported). Answer f
   before citing that clause.
 - Pages before clause 1 (title page, abstract, introduction) are not indexed.
 """
+NOT_YET = ("Do not answer questions about the standard from memory; tell the user that the IEEE 802.11 index is not "
+           "available yet and to ask again a little later.")
+
+
+class BackgroundSync:
+    """Copy the shared index in a background thread and tell the tools how this session's copy went.
+
+    Tools still open the index anew on every call, so an index that this or another process copies in is used at
+    once; this class only explains a missing index and adds a note when the copy did not confirm the index.
+    """
+
+    def __init__(self, source_folder: str, data_dir: Path) -> None:
+        """Prepare the copy (not started).
+
+        Args:
+            source_folder: Shared index folder built into the package.
+            data_dir: Local data folder (see resolve_sync_dir()).
+        """
+        self._source_folder = source_folder
+        self._data_dir = data_dir
+        self._done = threading.Event()
+        self._result: SyncResult | None = None
+        self._error = ""
+
+    def start(self) -> None:
+        """Start the copy in a daemon thread, so that the server ends with stdin without waiting for it (an
+        interrupted copy leaves the local index as it was; the next start copies again)."""
+        threading.Thread(target=self.run, name="index-sync", daemon=True).start()
+
+    def run(self) -> None:
+        """Copy the shared index (sync_index() with the source built in) and record the outcome."""
+        try:
+            self._result = sync_index(self._source_folder, self._data_dir, fixed_source=True)
+            if self._result.state is not SyncState.CURRENT:
+                LOGGER.warning("Index sync: %s", self._result.message)
+        except SpecError as error:
+            self._error = str(error)
+            LOGGER.warning("Index sync failed: %s", error)
+        except Exception as error:  # pylint: disable=broad-exception-caught
+            # The thread must still record an outcome, or the tools would report a copy in progress for ever.
+            self._error = f"Copying the shared IEEE 802.11 index failed unexpectedly ({type(error).__name__})."
+            LOGGER.error("Index sync failed unexpectedly (%s).", type(error).__name__)
+        finally:
+            self._done.set()
+
+    def explain_missing(self, error: SpecError) -> SpecError:
+        """Explain why the local index cannot be opened, by this session's copy.
+
+        Args:
+            error: The error from opening the local index.
+
+        Returns:
+            The error to report: the copy is running or another process was copying when this session started (ask
+            again later; restart if that copy does not finish), the copy failed (its message), or the original error
+            when the copy finished without a problem.
+        """
+        if not self._done.is_set():
+            return SpecError(f"The IEEE 802.11 index is being copied from the shared folder. {NOT_YET}")
+        if self._error:
+            return SpecError(f"{self._error} {NOT_YET}")
+        if self._result is not None and self._result.state is SyncState.BUSY:
+            return SpecError("Another session was copying the IEEE 802.11 index from the shared folder when this "
+                             f"session started. {NOT_YET} If this answer repeats, the user should restart the AI tool.")
+        return error
+
+    def note(self) -> str:
+        """Return the line added to every answer when this session's copy did not confirm the index ("" otherwise)."""
+        if not self._done.is_set():
+            return ""
+        if self._error:
+            message = self._error
+        elif self._result is not None and self._result.state in (SyncState.UNCONFIRMED, SyncState.STAMP_FAILED):
+            message = self._result.message
+        else:
+            return ""
+        return f"\n\nIndex update note for the user (from the start of this session): {message}"
 
 
 class SpecServer(MCPServer[Any]):
@@ -95,7 +176,7 @@ class SpecServer(MCPServer[Any]):
             raise ToolError(f"Invalid arguments for {name}: {problems}.") from cause
 
 
-def _call(tool: str, query: Callable[[], str]) -> str:
+def _call_tool(tool: str, query: Callable[[], str]) -> str:
     """Run one tool query and turn failures into tool errors that quote nothing the caller typed.
 
     Args:
@@ -119,12 +200,13 @@ def _call(tool: str, query: Callable[[], str]) -> str:
                         "re-import the PDFs.") from None
 
 
-def create_server(data_dir: str | None = None) -> SpecServer:
+def create_server(data_dir: str | None = None, index_sync: BackgroundSync | None = None) -> SpecServer:
     """Create the MCP server with its five retrieval tools.
 
     Args:
         data_dir: Data folder holding the index, or None to use the IEEE80211_SPEC_DATA environment variable
             (read on every call).
+        index_sync: The background copy of a shared index into data_dir (--index-from), or None.
 
     Returns:
         The server (not yet running).
@@ -132,7 +214,25 @@ def create_server(data_dir: str | None = None) -> SpecServer:
     server = SpecServer(SERVER_NAME, instructions=AGENT_RULES, log_level="WARNING")
 
     def index() -> SpecIndex:
-        return SpecIndex(resolve_index_path(data_dir))
+        """Open the index for one call; with a background copy, the index must also pass the copy's checks (without
+        the integrity check), and a missing or unusable index is explained by that copy."""
+        try:
+            path = resolve_index_path(data_dir)
+            opened = SpecIndex(path)
+            if index_sync is not None:
+                problem = index_problem(path, integrity=False)
+                if problem:
+                    raise SpecError(f"The local IEEE 802.11 index {path} cannot be used ({problem}).")
+            return opened
+        except SpecError as error:
+            if index_sync is None:
+                raise
+            raise index_sync.explain_missing(error) from error
+
+    def _call(tool: str, query: Callable[[], str]) -> str:
+        """Run one tool query (see _call_tool()) and add the background copy's note to the answer."""
+        text = _call_tool(tool, query)
+        return text + index_sync.note() if index_sync is not None else text
 
     @server.tool(annotations=READ_ONLY, structured_output=False)
     def list_specs() -> str:
@@ -193,6 +293,31 @@ def create_server(data_dir: str | None = None) -> SpecServer:
     return server
 
 
+def _sync_for_hook(source_folder: str, data_dir: str | None) -> int:
+    """Run --sync-index for the Claude Code plugin's session-start hook.
+
+    Args:
+        source_folder: Shared index folder from the plugin setting.
+        data_dir: Value of --data-dir, or None.
+
+    Returns:
+        0 after printing the result line for the model (if any); 2 after printing a failure, or an update whose
+        record could not be written, to stderr (Claude Code shows a SessionStart hook's stderr to the user with exit
+        code 2, and starts the session anyway).
+    """
+    try:
+        result = sync_index(source_folder, resolve_data_dir(data_dir))
+    except SpecError as error:
+        print(f"ieee80211-spec: {error}", file=sys.stderr)
+        return 2
+    if result.state is SyncState.STAMP_FAILED:
+        print(f"ieee80211-spec: {result.message}", file=sys.stderr)
+        return 2
+    if result.message:
+        print(result.message)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Start the server on stdio.
 
@@ -208,18 +333,31 @@ def main(argv: list[str] | None = None) -> int:
                         help="print the imported standards (as list_specs does) and exit instead of serving")
     parser.add_argument("--sync-index", metavar="FOLDER",
                         help="copy FOLDER/ieee80211_spec.sqlite into the data folder when it changed, then exit")
+    parser.add_argument("--index-from", metavar="FOLDER",
+                        help="serve while copying FOLDER/ieee80211_spec.sqlite in the background when it changed; "
+                             f"the data folder is then --data-dir or %%LOCALAPPDATA%%\\{SYNC_DIR_NAME} "
+                             f"(${DATA_DIR_ENV} is not used)")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+    if args.data_dir and args.data_dir.startswith("${"):
+        # Cursor also starts the Claude Code plugin's server, without filling in ${CLAUDE_PLUGIN_DATA}; not starting
+        # keeps its unusable tools away from the model there.
+        parser.error(f"--data-dir is {args.data_dir}: the AI tool that started this program did not fill in that "
+                     "variable. This is the Claude Code plugin's server; in another AI tool, use the ieee80211-spec "
+                     "plugin made for that tool (QUICKSTART_zh.md).")
     if (args.sync_index is not None or args.check) and isinstance(sys.stdout, io.TextIOWrapper):
         sys.stdout.reconfigure(encoding="utf-8")
     if args.sync_index is not None:
+        return _sync_for_hook(args.sync_index, args.data_dir)
+    if args.index_from is not None:
         try:
-            message = sync_index(args.sync_index, resolve_data_dir(args.data_dir))
+            data_dir = resolve_sync_dir(args.data_dir)
         except SpecError as error:
-            # Exit code 2: Claude Code shows a SessionStart hook's stderr to the user (and starts the session anyway).
-            print(f"ieee80211-spec: {error}", file=sys.stderr)
+            print(f"Error: {error}", file=sys.stderr)
             return 2
-        if message:
-            print(message)
+        index_sync = BackgroundSync(args.index_from, data_dir)
+        server = create_server(str(data_dir), index_sync)
+        index_sync.start()
+        server.run("stdio")
         return 0
     if args.check:
         try:

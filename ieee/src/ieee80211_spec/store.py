@@ -213,7 +213,7 @@ def remove_leftover(path: Path) -> bool:
 
 
 def create_lock(lock_path: Path) -> None:
-    """Create the index lock file "<index>.lock" holding this process id (imports and the plugin's sync share it).
+    """Create the import lock file "<index>.lock" holding this process id.
 
     Args:
         lock_path: Lock file path.

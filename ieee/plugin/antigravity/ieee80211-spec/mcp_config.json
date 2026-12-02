@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ieee80211-spec-plugin": {
+      "command": "ieee80211-spec-mcp/ieee80211-spec-mcp.exe",
+      "args": ["--index-from", "__INDEX_FROM__"],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

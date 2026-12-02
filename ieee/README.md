@@ -125,15 +125,29 @@ for the shared index folder. A SessionStart hook runs `ieee80211-spec-mcp.exe --
 ${CLAUDE_PLUGIN_DATA}`:
 - it copies `ieee80211_spec.sqlite` when its size or modification time changed, so publish a new index with
   `make_bundle.ps1 -PublishIndex` (a re-import always changes the file's time);
-- one session at a time copies (the import lock file; a lock older than 10 minutes is reported to the user, never
-  taken over), and a copy replaces the local index only when the shared file did not change meanwhile and the copy
-  passes the checks: schema version, tables, index version, `PRAGMA quick_check`, and every standard's clauses and
-  tables present (the local index gets the same checks without `quick_check` at each start);
+- one session at a time copies (an operating-system lock on `ieee80211_spec.sqlite.sync.lock`, released when the
+  process ends, so a killed session never blocks the next; a session that finds it held keeps the local index), and
+  a copy replaces the local index only when the shared file did not change meanwhile and the copy passes the checks:
+  schema version, tables, index version, `PRAGMA quick_check`, and every standard's clauses and tables present (the
+  local index gets the same checks without `quick_check` at each start);
 - when the share cannot be reached, a readable local index is used; problems go to stderr with exit code 2, which
   Claude Code shows to the user, while the one-line messages on stdout reach the model and so carry no paths.
 
 Claude Code runs a plugin from a local-folder marketplace in place, so colleagues unpack the zip on their own disk,
 not on a share (steps in `docs/QUICKSTART_zh.md`).
+
+`make_bundle.ps1 -Plugin -Client codex|cursor|antigravity -IndexFrom <shared folder>` builds the plugin for Codex
+(a marketplace, `plugin/codex/`), Cursor (`plugin/cursor/`) or Antigravity CLI (`plugin/antigravity/`, with the
+skill body also as `rules/AGENTS.md`), each with the same skill. These tools have no per-user plugin setting, so the
+shared folder is built in and the server runs as `ieee80211-spec-mcp.exe --index-from <folder>`: it answers at once
+and copies, with the same checks and lock, in a background thread into `%LOCALAPPDATA%\ieee80211-spec-sync` (one copy
+for all three tools; `IEEE80211_SPEC_DATA` is not used). Every tool call opens the local index anew and checks it as
+a new copy is checked (without `quick_check`). Until a usable copy is there, the tools say the index is being copied
+and not to answer from memory; when this session's update failed or could not be confirmed, every answer carries a
+note for the user. A copy made from another shared folder, or a usable one without a record of its folder, is not
+replaced; the error says how to switch (the record keeps the folder even while an update is under way). Cursor also
+starts installed Claude Code plugins, without filling in `${CLAUDE_PLUGIN_DATA}`; the server then exits at once
+(code 2), so only the Cursor plugin's tools are offered there.
 
 ## How a PDF is read
 

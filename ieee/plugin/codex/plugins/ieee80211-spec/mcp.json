@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "ieee80211-spec-plugin": {
+      "type": "stdio",
+      "command": "./ieee80211-spec-mcp/ieee80211-spec-mcp.exe",
+      "args": ["--index-from", "__INDEX_FROM__"]
+    }
+  }
+}
