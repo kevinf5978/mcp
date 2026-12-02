@@ -35,6 +35,22 @@ def fixture_anyio_backend() -> str:
     return "asyncio"
 
 
+@pytest.fixture(name="app_data", autouse=True)
+def fixture_app_data(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Point LOCALAPPDATA at a temporary folder so the tests' GUI record stays out of the user's folder.
+
+    Args:
+        tmp_path: pytest temporary folder.
+        monkeypatch: Sets LOCALAPPDATA for the test.
+
+    Returns:
+        Path: The folder used as LOCALAPPDATA (not created).
+    """
+    app_data = tmp_path / "appdata"
+    monkeypatch.setenv("LOCALAPPDATA", str(app_data))
+    return app_data
+
+
 @pytest.fixture(name="settings_file")
 def fixture_settings_file(tmp_path: Path) -> Path:
     """Write a valid settings file.
@@ -218,7 +234,8 @@ async def test_measure_tx_tool(fake_settings: Path, monkeypatch: pytest.MonkeyPa
     assert content["gui"]["browser_opened"] is True
     assert opened_urls == ["http://127.0.0.1/deviceui/workspace"]
     assert second.structured_content is not None
-    assert second.structured_content["gui"] == {"url": "http://127.0.0.1/deviceui/workspace"}
+    assert second.structured_content["gui"] == {"url": "http://127.0.0.1/deviceui/workspace",
+                                                "note": server_module.GUI_ALREADY_OPENED_NOTE}
 
 
 async def test_measure_tx_invalid_parameters(fake_settings: Path, fake: FakeCmp180) -> None:
@@ -565,3 +582,159 @@ async def test_measure_tx_reports_dut_state(dut_settings: Path, monkeypatch: pyt
         result = await client.call_tool("cmp180_measure_tx", HE20)
     assert result.structured_content is not None and not result.is_error
     assert result.structured_content["dut_state"]["tx"]["state"] == "unknown"
+
+
+def record_browser(monkeypatch: pytest.MonkeyPatch, opens: bool = True) -> list[str]:
+    """Replace webbrowser.open with a recorder so no browser starts.
+
+    Args:
+        monkeypatch: Replaces webbrowser.open.
+        opens: What the fake browser reports (False: no desktop session).
+
+    Returns:
+        list[str]: URLs the server asked the browser to open, in order.
+    """
+    opened_urls: list[str] = []
+
+    def fake_open(url: str) -> bool:
+        """Record the URL.
+
+        Args:
+            url: URL the server opens.
+
+        Returns:
+            bool: The configured outcome.
+        """
+        opened_urls.append(url)
+        return opens
+
+    monkeypatch.setattr(server_module.webbrowser, "open", fake_open)
+    return opened_urls
+
+
+async def test_measure_tx_gui_opens_once_across_servers(fake_settings: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A new server (bench: one process per measurement) does not open the GUI again on the same Windows start.
+
+    Args:
+        fake_settings: Settings file pointing at the fake CMP180.
+        monkeypatch: Replaces webbrowser.open.
+    """
+    opened_urls = record_browser(monkeypatch)
+    results = []
+    for _ in range(3):
+        async with Client(server_module.create_server(fake_settings)) as client:
+            results.append(await client.call_tool("cmp180_measure_tx", HE20))
+    assert opened_urls == ["http://127.0.0.1/deviceui/workspace"]
+    assert all(not result.is_error and result.structured_content is not None for result in results)
+    assert [result.structured_content["gui"].get("note") for result in results] == [
+        "Opened in the default browser.", server_module.GUI_ALREADY_OPENED_NOTE,
+        server_module.GUI_ALREADY_OPENED_NOTE]
+
+
+async def test_measure_tx_gui_opens_again_after_restart(fake_settings: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """After Windows starts again the browser is gone, so the first measurement opens the GUI again.
+
+    Args:
+        fake_settings: Settings file pointing at the fake CMP180.
+        monkeypatch: Replaces webbrowser.open and the boot time.
+    """
+    opened_urls = record_browser(monkeypatch)
+    for boot in (1_000_000.0, 1_000_050.0, 1_090_000.0):  # start, same start after a clock adjustment, restart
+        monkeypatch.setattr(server_module, "boot_time", lambda boot=boot: boot)
+        async with Client(server_module.create_server(fake_settings)) as client:
+            await client.call_tool("cmp180_measure_tx", HE20)
+    assert opened_urls == ["http://127.0.0.1/deviceui/workspace"] * 2
+    assert server_module.gui_records_this_boot() == {"http://127.0.0.1/deviceui/workspace": 1_090_000.0}
+
+
+async def test_measure_tx_gui_retried_when_browser_fails(fake_settings: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A browser that did not open is not noted, so the next measurement tries again.
+
+    Args:
+        fake_settings: Settings file pointing at the fake CMP180.
+        monkeypatch: Replaces webbrowser.open.
+    """
+    failed_urls = record_browser(monkeypatch, opens=False)
+    async with Client(server_module.create_server(fake_settings)) as client:
+        first = await client.call_tool("cmp180_measure_tx", HE20)
+    assert first.structured_content is not None and first.structured_content["gui"]["browser_opened"] is False
+    assert failed_urls == ["http://127.0.0.1/deviceui/workspace"]
+    opened_urls = record_browser(monkeypatch)
+    async with Client(server_module.create_server(fake_settings)) as client:
+        second = await client.call_tool("cmp180_measure_tx", HE20)
+    assert second.structured_content is not None and second.structured_content["gui"]["browser_opened"] is True
+    assert opened_urls == ["http://127.0.0.1/deviceui/workspace"]
+
+
+async def test_show_gui_reopens_after_measurement(fake_settings: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """show_cmp180_gui opens the GUI although a measurement opened it before (the user closed the tab).
+
+    Args:
+        fake_settings: Settings file pointing at the fake CMP180.
+        monkeypatch: Replaces webbrowser.open.
+    """
+    opened_urls = record_browser(monkeypatch)
+    async with Client(server_module.create_server(fake_settings)) as client:
+        await client.call_tool("cmp180_measure_tx", HE20)
+    async with Client(server_module.create_server(fake_settings)) as client:
+        shown = await client.call_tool("show_cmp180_gui")
+        await client.call_tool("cmp180_measure_tx", HE20)
+    assert shown.structured_content is not None and shown.structured_content["browser_opened"] is True
+    assert opened_urls == ["http://127.0.0.1/deviceui/workspace"] * 2
+
+
+def test_gui_record_per_instrument(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Each CMP180 has its own entry: opening one GUI does not count for another instrument.
+
+    Args:
+        monkeypatch: Replaces webbrowser.open.
+    """
+    opened_urls = record_browser(monkeypatch)
+    server_module.open_gui("http://10.0.0.5/deviceui/workspace")
+    assert server_module.gui_opened_this_boot("http://10.0.0.5/deviceui/workspace")
+    assert not server_module.gui_opened_this_boot("http://10.0.0.6/deviceui/workspace")
+    server_module.open_gui("http://10.0.0.6/deviceui/workspace")
+    assert sorted(server_module.gui_records_this_boot()) == ["http://10.0.0.5/deviceui/workspace",
+                                                            "http://10.0.0.6/deviceui/workspace"]
+    assert len(opened_urls) == 2
+
+
+@pytest.mark.parametrize("content", ["{not json", "[1, 2]", '{"http://10.0.0.5/deviceui/workspace": "yes"}'])
+def test_gui_record_damaged(content: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A damaged record counts as "not opened" and is replaced by a valid one when the GUI opens.
+
+    Args:
+        content: Damaged file content.
+        monkeypatch: Replaces webbrowser.open.
+    """
+    record_browser(monkeypatch)
+    path = server_module.gui_record_path()
+    path.parent.mkdir(parents=True)
+    path.write_text(content, encoding="utf-8")
+    assert not server_module.gui_opened_this_boot("http://10.0.0.5/deviceui/workspace")
+    server_module.open_gui("http://10.0.0.5/deviceui/workspace")
+    assert server_module.gui_opened_this_boot("http://10.0.0.5/deviceui/workspace")
+    assert [item.name for item in path.parent.iterdir()] == ["gui_opened.json"]
+
+
+def test_gui_record_write_error_is_not_fatal(monkeypatch: pytest.MonkeyPatch, app_data: Path) -> None:
+    """When the record cannot be written, the GUI result is still returned (it opens again next time).
+
+    Args:
+        monkeypatch: Replaces webbrowser.open.
+        app_data: Folder used as LOCALAPPDATA; a file is put where the server folder belongs.
+    """
+    record_browser(monkeypatch)
+    app_data.mkdir()
+    (app_data / "qcom-cmp180-mcp").write_text("not a folder", encoding="utf-8")
+    result = server_module.open_gui("http://10.0.0.5/deviceui/workspace")
+    assert result["browser_opened"] is True
+    assert not server_module.gui_opened_this_boot("http://10.0.0.5/deviceui/workspace")
+
+
+def test_boot_time_is_stable() -> None:
+    """The boot time lies in the past and two readings agree within the same-start tolerance."""
+    first = server_module.boot_time()
+    second = server_module.boot_time()
+    assert first < server_module.time.time()
+    assert abs(first - second) < server_module.SAME_BOOT_TOLERANCE_S

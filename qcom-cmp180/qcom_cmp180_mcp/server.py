@@ -4,7 +4,10 @@ stdout carries the MCP protocol, so logs go to a file (and stderr, which agents 
 """
 
 import argparse
+import ctypes
+import json
 import logging
+import os
 import threading
 import time
 import webbrowser
@@ -36,8 +39,19 @@ logger = logging.getLogger(__name__)
 SHOW_GUI_DESCRIPTION = (
     "Open the R&S CMP180 web GUI (Workspace page) in the default browser of this computer and return its URL. "
     "Use it when the user wants to see the instrument. Squares added in the GUI are stored per browser; "
-    "the result explains which squares show the TX measurement and the RX generator."
+    "the result explains which squares show the TX measurement and the RX generator. It always opens a new tab, "
+    "also when the GUI was opened before (for example after the user closed it)."
 )
+GUI_ALREADY_OPENED_NOTE = (
+    "The CMP180 web GUI of this instrument was already opened since this computer started, so it was not opened "
+    "again. If the user closed it, call show_cmp180_gui to open it again."
+)
+# Two boot-time computations of one Windows start differ by clock adjustments (NTP) only.
+SAME_BOOT_TOLERANCE_S = 120.0
+
+_KERNEL32 = ctypes.WinDLL("kernel32")
+_KERNEL32.GetTickCount64.argtypes = []
+_KERNEL32.GetTickCount64.restype = ctypes.c_ulonglong
 GUI_HINTS = [
     "TX measurement: Squares > WLAN > WLAN TX Meas 1 MEV > check TX Measurement.",
     "RX generator: Squares > GPRF > GPRF Gen 1 > check ARB Sequencer (finite bursts, shows the repetition count) "
@@ -54,7 +68,8 @@ MEASURE_TX_DESCRIPTION = (
     "verdict is at best NOT JUDGED; frequency and symbol clock errors are judged. channel is the IEEE channel "
     "number of the channel center (5 GHz 40 MHz: 38, 46, ...; 80 MHz: 42, 58, 106, 122, 138, 155, 171). "
     "Takes about 2-20 s; other calls are refused while it runs. Settings changed in the CMP180 web GUI during "
-    "the measurement change the instrument. The first CMP180 call opens the CMP180 web GUI."
+    "the measurement change the instrument. The first measurement on an instrument after this computer starts "
+    "opens its CMP180 web GUI, once (also when the server restarts in between); show_cmp180_gui opens it again."
 )
 ENTER_FTM_DESCRIPTION = (
     "Prepare the Qualcomm DUT for testing: put it into FTM (factory test mode) and wait until QUTS lists it. Call it "
@@ -160,8 +175,87 @@ def gui_url(settings: Settings) -> str:
     return f"http://{settings.cmp180_host}/deviceui/workspace"
 
 
+def boot_time() -> float:
+    """Return when Windows started, as a time.time() value (same within SAME_BOOT_TOLERANCE_S for one start).
+
+    Returns:
+        float: Seconds since the epoch.
+
+    Depends on: kernel32 GetTickCount64 (milliseconds since start, sleep and hibernation included).
+    """
+    uptime_ms: int = _KERNEL32.GetTickCount64()
+    return time.time() - uptime_ms / 1000
+
+
+def gui_record_path() -> Path:
+    """Return the file where the server notes which CMP180 web GUIs it opened since this computer started.
+
+    Returns:
+        Path: `<data_dir>/gui_opened.json`, shared by every server process of this Windows user.
+    """
+    return data_dir() / "gui_opened.json"
+
+
+def gui_records_this_boot() -> dict[str, float]:
+    """Read the GUI record and keep the entries written since this computer started.
+
+    A missing, unreadable or damaged file counts as empty (the GUI just opens once more).
+
+    Returns:
+        dict[str, float]: Workspace URL -> boot time noted when it was opened.
+    """
+    path = gui_record_path()
+    try:
+        records = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as error:
+        logger.warning("Cannot read %s (%s); the CMP180 web GUI counts as not opened", path, error)
+        return {}
+    if not isinstance(records, dict):
+        logger.warning("Ignoring %s: not a JSON object", path)
+        return {}
+    now_boot = boot_time()
+    return {url: opened_boot for url, opened_boot in records.items()
+            if isinstance(opened_boot, (int, float)) and abs(opened_boot - now_boot) < SAME_BOOT_TOLERANCE_S}
+
+
+def gui_opened_this_boot(url: str) -> bool:
+    """Tell whether a server process already opened this CMP180 web GUI since this computer started.
+
+    Args:
+        url: Workspace URL (one per instrument).
+
+    Returns:
+        bool: True when the record lists the URL for this start of Windows.
+    """
+    return url in gui_records_this_boot()
+
+
+def record_gui_opened(url: str) -> None:
+    """Note that the GUI was opened; entries of earlier starts of Windows are dropped.
+
+    A write error is logged only: the GUI then opens again on the next measurement.
+
+    Args:
+        url: Workspace URL that the browser opened.
+    """
+    path = gui_record_path()
+    records = gui_records_this_boot()
+    records[url] = boot_time()
+    temp_path = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temp_path.write_text(json.dumps(records, indent=1), encoding="utf-8")
+        os.replace(temp_path, path)  # readers never see a half-written file
+    except OSError as error:
+        logger.warning("Cannot write %s (%s); the CMP180 web GUI will open again on the next measurement",
+                       path, error)
+        temp_path.unlink(missing_ok=True)
+
+
 def open_gui(url: str) -> GuiResult:
-    """Open the CMP180 web GUI in the default browser.
+    """Open the CMP180 web GUI in the default browser and note it when the browser opened.
 
     Args:
         url: Workspace URL.
@@ -176,6 +270,8 @@ def open_gui(url: str) -> GuiResult:
     except webbrowser.Error as error:
         logger.warning("Opening %s in the browser failed: %s", url, error)
         opened = False
+    if opened:
+        record_gui_opened(url)
     note = "Opened in the default browser." if opened else (
         "Could not open a browser on this computer (for example no desktop session); open the URL manually."
     )
@@ -262,7 +358,6 @@ def create_server(config_path: Path | None) -> MCPServer:  # pylint: disable=too
             raise ToolError(str(error)) from error
 
     guard = BusyGuard()
-    gui_shown = threading.Event()
     dut_states: dict[str, DutState] = {}
 
     def dut_context() -> tuple[Settings, DutConfig, DutState]:
@@ -306,7 +401,6 @@ def create_server(config_path: Path | None) -> MCPServer:  # pylint: disable=too
         Raises:
             ToolError: The settings file is missing or wrong.
         """
-        gui_shown.set()
         return open_gui(gui_url(settings_or_tool_error()))
 
     @server.tool(description=MEASURE_TX_DESCRIPTION)
@@ -332,7 +426,8 @@ def create_server(config_path: Path | None) -> MCPServer:  # pylint: disable=too
             rate_mbps: Data rate for 11a / 11g.
 
         Returns:
-            dict[str, Any]: tx_result() plus "gui" (URL; the browser opens on the first CMP180 call).
+            dict[str, Any]: tx_result() plus "gui": open_gui() on the first measurement on this instrument since
+            this computer started, otherwise the URL and GUI_ALREADY_OPENED_NOTE.
 
         Raises:
             ToolError: Wrong settings file or parameters, another operation running, or a CMP180 error.
@@ -359,10 +454,9 @@ def create_server(config_path: Path | None) -> MCPServer:  # pylint: disable=too
         if dut_state is not None:
             result["dut_state"] = dut_state
         logger.info("cmp180_measure_tx %s -> %s", tx_settings, result["verdict"])
-        if gui_shown.is_set():
-            result["gui"] = {"url": url}
+        if gui_opened_this_boot(url):
+            result["gui"] = {"url": url, "note": GUI_ALREADY_OPENED_NOTE}
         else:
-            gui_shown.set()
             result["gui"] = open_gui(url)
         return result
 
