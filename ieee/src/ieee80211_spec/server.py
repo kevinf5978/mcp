@@ -4,7 +4,9 @@ The tools return the same text as the CLI (both use render.py). The data folder 
 IEEE80211_SPEC_DATA environment variable; every call opens the index anew, so a re-import is used by the next call
 and the server starts even before anything is imported. With --index-from the server copies a shared index in a
 background thread while it serves (see sync.py); tools then explain a missing index by that copy, and add a note to
-their answers when this session's copy did not confirm the index is current. Tool errors say what is wrong and how to
+their answers when this session's copy did not confirm the index is current. With --bundled-index the data folder is
+the plugin folder holding this program's folder, where make_bundle.ps1 -WithIndex puts the index (the same setting
+works in every AI tool, whatever variables it fills in). Tool errors say what is wrong and how to
 fix it without quoting the caller's arguments, and the server logs at WARNING, so tool arguments and standard text
 stay out of the log.
 """
@@ -337,7 +339,20 @@ def main(argv: list[str] | None = None) -> int:
                         help="serve while copying FOLDER/ieee80211_spec.sqlite in the background when it changed; "
                              f"the data folder is then --data-dir or %%LOCALAPPDATA%%\\{SYNC_DIR_NAME} "
                              f"(${DATA_DIR_ENV} is not used)")
+    parser.add_argument("--bundled-index", action="store_true",
+                        help="for the packaged exe in a plugin: serve the index inside the plugin "
+                             "(index\\ieee80211_spec.sqlite next to the folder holding this program), as "
+                             "make_bundle.ps1 -WithIndex builds it")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+    if args.bundled_index:
+        if args.data_dir or args.sync_index is not None or args.index_from is not None:
+            parser.error("--bundled-index serves the index inside the plugin: it does not take --data-dir, "
+                         "--sync-index or --index-from.")
+        args.data_dir = str(Path(sys.executable).resolve().parent.parent)
+        bundled = resolve_index_path(args.data_dir)
+        if not bundled.exists():
+            parser.error(f"--bundled-index: there is no index at {bundled}. Unpack the plugin zip that holds the "
+                         "index (...-index.zip) again, or ask the tool maintainer for it (QUICKSTART_zh.md).")
     if args.data_dir and args.data_dir.startswith("${"):
         # Cursor also starts the Claude Code plugin's server, without filling in ${CLAUDE_PLUGIN_DATA}; not starting
         # keeps its unusable tools away from the model there.

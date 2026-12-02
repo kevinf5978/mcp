@@ -4,8 +4,9 @@
 
 .DESCRIPTION
     The zip holds the code, setup.ps1, the documentation and the package wheels (Python 3.12, 64-bit Windows), so
-    setup.ps1 installs without internet access. The zip never holds the index or any IEEE text: the index is
-    published separately, with -PublishIndex, to a folder whose access is limited to people covered by the licence.
+    setup.ps1 installs without internet access. The zip never holds the index or any IEEE text (except a plugin built
+    with -WithIndex): the index is published separately, with -PublishIndex, to a folder whose access is limited to
+    people covered by the licence.
 
     With -Exe the zip holds Windows programs built with PyInstaller instead of the code and wheels, so colleagues need
     no Python at all.
@@ -26,11 +27,16 @@
 
 .PARAMETER Client
     With -Plugin: claude (default; each user sets the shared index folder in Claude Code), codex, cursor or
-    antigravity (the shared index folder is built in with -IndexFrom).
+    antigravity (the shared index folder is built in with -IndexFrom). With -WithIndex no client needs a shared folder.
 
 .PARAMETER IndexFrom
     With -Plugin -Client codex, cursor or antigravity: the shared index folder (as published with -PublishIndex) that
     the server copies from at each start.
+
+.PARAMETER WithIndex
+    With -Plugin (any -Client): put the index from -DataDir inside the plugin, and the server serves it with
+    --bundled-index, so colleagues need no shared folder (nothing to enter at install, no copy at start). The zip then
+    holds IEEE text: give it only to people covered by the licence, and build a new zip when the index changes.
 
 .PARAMETER PublishIndex
     Shared folder to copy the index into (optional).
@@ -49,6 +55,7 @@ param(
     [ValidateSet("claude", "codex", "cursor", "antigravity")]
     [string]$Client = "claude",
     [string]$IndexFrom = "",
+    [switch]$WithIndex,
     [string]$PublishIndex = "",
     [string]$DataDir = $env:IEEE80211_SPEC_DATA
 )
@@ -58,13 +65,29 @@ $Python = Join-Path $Repo ".venv\Scripts\python.exe"
 
 function Step([string]$Text) { Write-Host "==> $Text" -ForegroundColor Cyan }
 function Fail([string]$Text) { Write-Host "ERROR: $Text" -ForegroundColor Red; exit 1 }
+function Assert-Index([string]$Path) {
+    # Full check (complete, current schema, SQLite integrity), as the shared-folder copy checks its copies.
+    $env:PYTHONPATH = Join-Path $Repo "src"
+    $problem = & $Python -c "import sys; from pathlib import Path; from ieee80211_spec.sync import index_problem; print(index_problem(Path(sys.argv[1]), integrity=True))" $Path
+    if ($LASTEXITCODE -ne 0 -or $problem) { Fail "The index $Path cannot be bundled: $problem" }
+}
 
 if (-not (Test-Path $Python)) { Fail "Run setup.ps1 first: make_bundle.ps1 uses .venv to download the wheels." }
-if ($Plugin -and $Client -ne "claude" -and -not $IndexFrom) {
-    Fail "Give -IndexFrom <shared index folder>: the $Client plugin copies the index from it."
+if ($Plugin -and $Client -ne "claude" -and -not $IndexFrom -and -not $WithIndex) {
+    Fail "Give -IndexFrom <shared index folder> (the $Client plugin copies the index from it), or -WithIndex."
 }
 if ($IndexFrom -and -not ($Plugin -and $Client -ne "claude")) {
     Fail "-IndexFrom is for -Plugin -Client codex, cursor or antigravity (the Claude Code plugin asks each user)."
+}
+if ($WithIndex -and -not $Plugin) { Fail "-WithIndex is for -Plugin." }
+if ($WithIndex -and $IndexFrom) { Fail "Give -WithIndex or -IndexFrom, not both: a plugin has one index source." }
+$bundledIndex = ""
+$allowedIndex = ""  # with -WithIndex: full path of the checked index copy in the plugin, the only IEEE file allowed
+if ($WithIndex) {
+    if (-not $DataDir) { Fail "Give -DataDir (or set IEEE80211_SPEC_DATA): -WithIndex takes the index from it." }
+    $bundledIndex = Join-Path $DataDir "index\ieee80211_spec.sqlite"
+    if (-not (Test-Path $bundledIndex)) { Fail "No index at $bundledIndex." }
+    Assert-Index $bundledIndex  # fail before the long build; the copy in the plugin is checked again below
 }
 if ($IndexFrom -and -not (Test-Path (Join-Path $IndexFrom "ieee80211_spec.sqlite"))) {
     Write-Host "Warning: no ieee80211_spec.sqlite in $IndexFrom from this PC; the plugin reports it until it is there." `
@@ -94,6 +117,7 @@ function Build-Exe([string]$Name, [string]$Entry, [string[]]$Excludes, [string]$
 $ServerExcludes = @("mcp.cli", "pdfplumber", "pdfminer", "PIL", "pypdfium2")
 
 $suffix = if ($Plugin -and $Client -eq "claude") { "-plugin" } elseif ($Plugin) { "-$Client" } elseif ($Exe) { "-exe" } else { "" }
+if ($WithIndex) { $suffix += "-index" }
 $name = "ieee80211-spec-$(Get-Date -Format yyyyMMdd)-$commit$suffix"
 $stage = Join-Path $OutDir $name
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
@@ -128,13 +152,36 @@ if ($Plugin) {
             New-Item -ItemType Directory -Force (Join-Path $pluginDir "rules") | Out-Null
             [IO.File]::WriteAllText((Join-Path $pluginDir "rules\AGENTS.md"), $body, (New-Object Text.UTF8Encoding($false)))
         }
-        $indexFromJson = ConvertTo-Json $IndexFrom
-        Set-Placeholder (Join-Path $pluginDir $layout[2]) '"__INDEX_FROM__"' $indexFromJson
+        if ($WithIndex) {
+            Set-Placeholder (Join-Path $pluginDir $layout[2]) '"--index-from", "__INDEX_FROM__"' '"--bundled-index"'
+        } else {
+            $indexFromJson = ConvertTo-Json $IndexFrom
+            Set-Placeholder (Join-Path $pluginDir $layout[2]) '"__INDEX_FROM__"' $indexFromJson
+        }
     }
     Build-Exe "ieee80211-spec-mcp" "server_entry.py" $ServerExcludes $pluginDir
     $now = Get-Date
     $version = "0.$($now.ToString('yyyyMMdd')).$([int]$now.ToString('HHmmss'))"
     Set-Placeholder (Join-Path $pluginDir $layout[1]) '"version": "0\.0\.0"' "`"version`": `"$version`""
+    if ($WithIndex) {
+        # The server finds the index next to its own folder (--bundled-index): no copy at start, no folder to enter.
+        Step "Putting the index inside the plugin"
+        New-Item -ItemType Directory -Force (Join-Path $pluginDir "index") | Out-Null
+        Copy-Item $bundledIndex (Join-Path $pluginDir "index")
+        # Check the copy that goes into the zip: the source may have changed during the build.
+        $allowedIndex = (Get-Item (Join-Path $pluginDir "index\ieee80211_spec.sqlite")).FullName
+        Assert-Index $allowedIndex
+        if ($Client -eq "claude") {
+            # Drop the session-start copy and the shared folder setting.
+            Remove-Item (Join-Path $pluginDir "hooks") -Recurse -Force
+            $manifestPath = Join-Path $pluginDir $layout[1]
+            $manifest = [IO.File]::ReadAllText($manifestPath) | ConvertFrom-Json
+            $manifest.PSObject.Properties.Remove("userConfig")
+            $manifest.mcpServers."ieee80211-spec".args = [string[]]@("--bundled-index")
+            [IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 10),
+                (New-Object Text.UTF8Encoding($false)))
+        }
+    }
     Copy-Item (Join-Path $Repo "docs\QUICKSTART_zh.md") $stage
     Write-Host "Plugin version $version"
 } else {
@@ -158,7 +205,8 @@ if ($Plugin) {
     }
 }
 
-$forbidden = Get-ChildItem $stage -Recurse -File | Where-Object { $_.Extension -in ".pdf", ".sqlite", ".sqlite3", ".db" }
+$forbidden = Get-ChildItem $stage -Recurse -File |
+    Where-Object { $_.Extension -in ".pdf", ".sqlite", ".sqlite3", ".db" -and $_.FullName -ne $allowedIndex }
 if ($forbidden) { Fail "The bundle must not contain IEEE material: $($forbidden.FullName -join ', ')" }
 
 Step "Writing the zip"
@@ -166,6 +214,9 @@ $zip = "$stage.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip
 Write-Host "Bundle: $zip"
+if ($WithIndex) {
+    Write-Host "The zip holds the IEEE index: give it only to people covered by the licence." -ForegroundColor Yellow
+}
 
 if ($PublishIndex) {
     if (-not $DataDir) { Fail "Give -DataDir (or set IEEE80211_SPEC_DATA) to publish the index." }

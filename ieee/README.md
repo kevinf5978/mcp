@@ -136,6 +136,15 @@ ${CLAUDE_PLUGIN_DATA}`:
 Claude Code runs a plugin from a local-folder marketplace in place, so colleagues unpack the zip on their own disk,
 not on a share (steps in `docs/QUICKSTART_zh.md`).
 
+`make_bundle.ps1 -Plugin [-Client codex|cursor|antigravity] -WithIndex -DataDir <data folder>` builds any of these
+plugins with the index inside (`...-index.zip`): the index must pass the same checks as a new copy (with
+`quick_check`), it is placed at `<plugin>\index\ieee80211_spec.sqlite`, and the server runs as
+`ieee80211-spec-mcp.exe --bundled-index`, which serves the index next to the program's own folder (opened read-only),
+so the setting is the same in every AI tool whatever variables or working folder it gives the server; it stops at
+once (code 2) when that index is missing. The Claude Code plugin then has no hook and no `index_folder` setting. No
+shared folder is needed, but the zip itself holds IEEE text (give it only to people covered by the licence), and a
+new index means a new zip.
+
 `make_bundle.ps1 -Plugin -Client codex|cursor|antigravity -IndexFrom <shared folder>` builds the plugin for Codex
 (a marketplace, `plugin/codex/`), Cursor (`plugin/cursor/`) or Antigravity CLI (`plugin/antigravity/`, with the
 skill body also as `rules/AGENTS.md`), each with the same skill. These tools have no per-user plugin setting, so the
@@ -146,8 +155,9 @@ a new copy is checked (without `quick_check`). Until a usable copy is there, the
 and not to answer from memory; when this session's update failed or could not be confirmed, every answer carries a
 note for the user. A copy made from another shared folder, or a usable one without a record of its folder, is not
 replaced; the error says how to switch (the record keeps the folder even while an update is under way). Cursor also
-starts installed Claude Code plugins, without filling in `${CLAUDE_PLUGIN_DATA}`; the server then exits at once
-(code 2), so only the Cursor plugin's tools are offered there.
+starts installed Claude Code plugins, without filling in `${CLAUDE_PLUGIN_DATA}`; the shared-folder Claude Code plugin
+then exits at once (code 2), so only the Cursor plugin's tools are offered there. A Claude Code plugin built with
+-WithIndex does not use that variable, so Cursor may offer its tools as well, each set serving its own plugin's index.
 
 ## How a PDF is read
 

@@ -5,7 +5,8 @@
 
 ## 使用前
 
-- IEEE 標準受版權保護，公司授權只限內部人員依授權用途使用。不要把索引檔、查到的原文或這個工具轉給公司以外的人。
+- IEEE 標準受版權保護，公司授權只限內部人員依授權用途使用。不要把索引檔、查到的原文或這個工具轉給公司以外的人；
+  檔名結尾是 `-index.zip` 的安裝包本身就含索引（IEEE 原文），同樣只能留在公司內部。
 - 查詢結果會送到你使用的 AI 服務（Claude / Codex / Cursor / Antigravity）。請使用公司核准的帳號。
 
 ## 需要
@@ -21,6 +22,9 @@
   | `ieee80211-spec-<日期>-<版本>-cursor.zip` | Cursor（cursor-agent 2026.11.22、2026.12.01 測過；IDE 待確認） | 已內建 |
   | `ieee80211-spec-<日期>-<版本>-antigravity.zip` | Antigravity CLI（agy 1.5.20、1.5.21 測過） | 已內建 |
 
+  每種 plugin 都另有**索引已內建**的版本，檔名結尾多 `-index`（例如 `...-plugin-index.zip`、`...-codex-index.zip`）：
+  索引就在 plugin 裡，不需要共用資料夾、不用連 VPN；安裝步驟見各工具段落，索引更新時負責人會給新的 zip。
+
   另有 **exe 版** `...-exe.zip` 與 **Python 版** `....zip`，用 `setup.ps1` 一次設定 Claude Code 與 Codex（見後面）；
   Python 版需要 Python 3.12（64 位元，從公司軟體中心或 python.org 安裝，勾選「py launcher」）。
 - 同一個 AI 工具只用一種。改用 plugin 前，若已用 `setup.ps1` 設定過 Claude Code，先執行
@@ -28,7 +32,7 @@
 
 ## 安裝 Claude Code plugin
 
-1. 把 zip 解壓到自己電腦上的固定位置，例如 `C:\Tools\ieee80211-spec-plugin`。
+1. 把 zip 解壓到自己電腦上的固定位置，例如 `C:\Tools\ieee80211-spec-plugin`（路徑不要超過約 100 個字元）。
    不要放在網路磁碟：Claude Code 每次都從這個資料夾執行程式。
 2. 開 PowerShell，執行下面兩行。第二行的共用路徑換成負責人給你的；路徑含空白時要用引號括起來：
 
@@ -43,6 +47,16 @@
 
 共用路徑打錯或之後要改：在 Claude Code 輸入 `/plugin`，選 Installed → ieee80211-spec → Configure options。
 
+**索引已內建的版本（`...-plugin-index.zip`）**：不需要共用資料夾，也不用連 VPN。步驟同上，但第二行不加 `--config`：
+
+```powershell
+claude plugin marketplace add "C:\Tools\ieee80211-spec-plugin"
+claude plugin install ieee80211-spec@ieee80211-spec-tools
+```
+
+重新開啟 Claude Code 後就能查。索引更新時負責人會給新的 zip（見「更新」）。已經裝了需要共用路徑的版本，要改用這個版本時，
+先照「移除」把它移除，再解壓到新的空資料夾安裝。
+
 ## 安裝 Codex、Cursor、Antigravity plugin
 
 這三個 plugin 已內建共用索引路徑，不用輸入。每次啟動時，plugin 在背景檢查共用索引，有變動才複製到本機
@@ -50,7 +64,10 @@
 第一次啟動、還在複製時，agent 會說索引還沒好、請稍後再問（通常幾秒）；共用資料夾連不到時（例如沒連 VPN），
 照常使用之前複製的索引，答案最後會附一行說明。
 
-先把 zip 解壓到自己電腦上的固定位置（不要放網路磁碟），再依工具執行：
+索引已內建的版本（`...-codex-index.zip`、`...-cursor-index.zip`、`...-antigravity-index.zip`）直接讀 plugin 裡的索引，
+不複製、不需要共用資料夾，安裝步驟和下面相同。要從需要共用路徑的版本改用它，先照「移除」把舊的移除再安裝。
+
+先把 zip 解壓到自己電腦上的固定位置（不要放網路磁碟，路徑不要超過約 100 個字元），再依工具執行：
 
 - **Codex**（CLI 與桌面版共用）：
 
@@ -119,7 +136,7 @@
   - Cursor：刪除 `%USERPROFILE%\.cursor\plugins\local\ieee80211-spec`，再把新的 `ieee80211-spec` 資料夾複製進去。
   - Antigravity CLI：對新解壓的資料夾再執行一次 `agy plugin install "...\ieee80211-spec"`（會取代舊版）。
 
-  最後重新開啟 AI 工具。
+  最後重新開啟 AI 工具。索引已內建的版本（`...-index.zip`）不會自動更新索引：負責人更新索引時會給新的 zip，照上面的方式更新。
 - **exe 版 / Python 版**：負責人更新共用索引或發新版 zip 時，關掉 Claude Code / Codex，重新執行同一行 `setup.ps1`。
   索引沒變就不會重複複製；client 設定已存在就不會重複加。
 
@@ -128,6 +145,7 @@
 | 狀況 | 處理 |
 | --- | --- |
 | `Python 3.12 is not installed` | 改用 exe 版；或安裝 Python 3.12（64 位元），含 py launcher。 |
+| server 啟動失敗，log 有 `DLL load failed ... The filename or extension is too long` | 解壓資料夾的路徑太長（程式裡的檔案路徑超過 Windows 的 260 字元上限）。移除後解壓到較短的路徑，例如 `C:\Tools\ieee80211-spec-plugin`，再安裝。 |
 | exe 被防毒擋下或刪除 | 聯絡 IT 把解壓資料夾加入允許清單，或向負責人索取已簽章的版本。 |
 | 第一次問問題等很久 | 剛解壓的 exe 第一次啟動會被防毒掃描（約 10–20 秒），之後約 1–2 秒。 |
 | `Cannot replace ... it is in use` | 關掉 Claude Code / Codex 後重跑。 |
@@ -140,7 +158,9 @@
 | `The local IEEE 802.11 index ... cannot be used (...)` | 本機的索引複本壞了或不完整。關掉所有 AI 工具、刪除 `%LOCALAPPDATA%\ieee80211-spec-sync`，再重開（會重新複製）。 |
 | `No ieee80211_spec.sqlite in ...` | 共用路徑打錯，或沒有該資料夾的權限。 |
 | agent 說沒有這個工具 | 重開 AI 工具，或在新的 session 再問一次（Codex 實測偶爾會漏找 plugin 的工具）。用 `setup.ps1` 設定的 Claude Code 可用 `claude mcp get ieee80211-spec` 檢查設定。 |
-| Cursor 顯示 `ieee80211-spec` server 啟動失敗（`--data-dir is ${CLAUDE_PLUGIN_DATA}`） | Cursor 會一併載入 Claude Code 已安裝的 plugin，但它在 Cursor 裡不能用，所以啟動時就自行結束。Cursor 用的是 `ieee80211-spec-plugin` 這組工具，不影響使用。 |
+| Cursor 顯示 `ieee80211-spec` server 啟動失敗（`--data-dir is ${CLAUDE_PLUGIN_DATA}`） | Cursor 會一併載入 Claude Code 已安裝的 plugin；需要共用路徑的 Claude Code plugin（`...-plugin.zip`）在 Cursor 裡不能用，所以啟動時就自行結束。Cursor 用的是 `ieee80211-spec-plugin` 這組工具，不影響使用。 |
+| Cursor 裡有兩組 IEEE 工具（`ieee80211-spec` 與 `ieee80211-spec-plugin`） | 同一台電腦裝了索引已內建的 Claude Code plugin（`...-plugin-index.zip`）時，Cursor 也可能載入它，兩組都能查，但各用自己 plugin 裡的索引，版本可能不同。請向負責人確認兩個 zip 含同一份索引，索引更新時兩個一起更新；兩組 `list_specs` 結果相同只能初步核對，不保證索引完全相同。 |
+| AI 工具顯示 server 啟動失敗（`--bundled-index: there is no index at ...`） | 索引已內建的 plugin 裡少了索引（例如被防毒移走、解壓不完整）。重新解壓同一個 zip 覆蓋；Codex、Antigravity 再執行一次安裝指令（它們用安裝時複製的那份）；再重開 AI 工具。 |
 | 已經設定過但路徑錯了 | 先移除（見下方）再重跑 `setup.ps1`。 |
 
 ## 移除
@@ -153,7 +173,7 @@ claude plugin marketplace remove ieee80211-spec-tools
 ```
 
 解除安裝會一併刪除本機索引複本。最後刪除解壓資料夾，以及 `%USERPROFILE%\.claude\plugins\cache\ieee80211-spec-tools`：
-Claude Code 每次安裝或更新都會在這裡留一份約 47 MB 的複本，解除安裝時不會刪。
+Claude Code 每次安裝或更新都會在這裡留一份約 47 MB（索引已內建的版本約 96 MB）的複本，解除安裝時不會刪。
 
 Codex、Cursor、Antigravity plugin（先關掉該 AI 工具）：
 

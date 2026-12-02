@@ -5,6 +5,7 @@ import asyncio
 import logging
 import os
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -376,4 +377,35 @@ def test_unfilled_plugin_variable_stops_the_server(arguments: list[str], tmp_pat
         server_module.main(arguments)
     assert stopped.value.code == 2
     assert "did not fill in" in capsys.readouterr().err
+    assert not list(tmp_path.iterdir())
+
+
+def test_bundled_index_is_found_next_to_the_program(data_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                                    capsys: pytest.CaptureFixture[str]) -> None:
+    """--bundled-index serves <plugin>/index next to the program's folder, whatever folder the AI tool starts it in."""
+    plugin = tmp_path / "plugin"
+    (plugin / "ieee80211-spec-mcp").mkdir(parents=True)
+    shutil.copytree(data_dir / "index", plugin / "index")
+    monkeypatch.setattr(sys, "executable", str(plugin / "ieee80211-spec-mcp" / "ieee80211-spec-mcp.exe"))
+    monkeypatch.chdir(data_dir)
+    assert server_module.main(["--bundled-index", "--check"]) == 0
+    assert "IEEE Std 802.11zz-2030" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("arguments", "message"), [
+    (["--bundled-index"], "Unpack the plugin zip that holds the index"),
+    (["--bundled-index", "--data-dir", "elsewhere"], "does not take"),
+    (["--bundled-index", "--index-from", "elsewhere"], "does not take"),
+    (["--bundled-index", "--sync-index", "elsewhere"], "does not take"),
+])
+def test_bundled_index_must_be_the_only_source(arguments: list[str], message: str, tmp_path: Path,
+                                               monkeypatch: pytest.MonkeyPatch,
+                                               capsys: pytest.CaptureFixture[str]) -> None:
+    """A plugin without its index, or a second index source, stops the server at once and creates nothing."""
+    monkeypatch.setattr(sys, "executable", str(tmp_path / "plugin" / "ieee80211-spec-mcp" / "ieee80211-spec-mcp.exe"))
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(SystemExit) as stopped:
+        server_module.main(arguments)
+    assert stopped.value.code == 2
+    assert message in capsys.readouterr().err
     assert not list(tmp_path.iterdir())
