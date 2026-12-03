@@ -5,7 +5,7 @@
 （每列：`id`、條件、來源、核對 / 發布 / 判定能力狀態），由匯出程式讀取；這份文件說明範圍、ID 規則與理由。
 
 依據版本（使用者 2026-11-25 裁決）：VHT / HE = IEEE Std 802.11-2024 第 21 / 27 章；EHT = IEEE Std 802.11be-2024 第 36 章。
-範圍裁決（同日）：頻譜遮罩含 80+80、preamble puncturing、non-HT duplicate；TB PPDU 要求全收；EHT-MCS 8 EVM 缺列等勘誤再發布。
+範圍裁決（同日）：頻譜遮罩含 80+80、preamble puncturing、non-HT duplicate；TB PPDU 要求全收；EHT-MCS 8 EVM 缺列：2026-12-03 使用者裁定採用廠商文件的 -30 dB（見第 1 節 11be 列），勘誤補上該列後重新核對。
 原文歧義的解讀（同日）：見契約第 10 節；下表的狀態已依裁定填寫。
 rev 6（2026-11-26）：第 4 節 RSSI 依頻段的接收位準範圍拆成 4 筆、excluded 補齊；遮罩依原文改寫第 3 節（320 MHz 只在 6 GHz；HE non-HT duplicate 依第 3 章定義建記錄；80+80 打洞與 non-HT duplicate 80+80 依使用者裁定）。
 rev 5（2026-11-26）：VHT non-HT duplicate EVM 依第 17 章建記錄（使用者：WLAN spec 工具要給通用回答，章節範圍與 schema 不是不答的理由）；`invalid_combinations` 每項標 `metrics`（schema 0.2）；機器可讀清單為 `limits/coverage.json`。
@@ -28,7 +28,7 @@ rev 5（2026-11-26）：VHT non-HT duplicate EVM 依第 17 章建記錄（使用
 | 11ac | MCS 0–9（Table 21-24） | 10 | |
 | 11ac | non-HT duplicate：每個 20 MHz 子通道依 17.3.9.7.4 Table 17-20，以 `non_ht_rate_mbps` 6–54 Mb/s 區分（Table 17-4） | 8 | |
 | 11ax | MCS 0–11 無 DCM、MCS 0/1/3/4 有 DCM，× SU/ER SU/MU、TB above、TB at_or_below（Table 27-56） | 16 × 3 = 48 | MCS 10/11 為 `any_of` + compensation 條件；DCM 與上一級 MCS 同列共用限值 |
-| 11be | MCS 0–13、14、15 × MU、TB above、TB at_or_below（Table 36-65） | 16 × 3 = 48 | MCS 8 三欄 `missing_source` / `source_row_missing`（等勘誤）；MCS 14 TB 兩欄 `not_applicable`（表中 N/A） |
+| 11be | MCS 0–13、14、15 × MU、TB above、TB at_or_below（Table 36-65） | 16 × 3 = 48 | MCS 8 三欄為 `verified` + `interpretation`（2026-12-03 使用者裁定：Table 36-65 沒有該列，MU 取自 Anritsu MT8862A 說明文件（11be D7.0 表）與 LitePoint 說明文件的 -30 dB，TB 兩欄沿用 MU 值與 HE-MCS 8 的 TB 值；勘誤後重新核對）；MCS 14 TB 兩欄 `not_applicable`（表中 N/A） |
 
 ## 2. 中心頻率與 symbol clock 容差
 

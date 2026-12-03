@@ -1,9 +1,11 @@
 {
  "schema_version": "0.2",
- "dataset_version": "2026-11-26.2",
+ "dataset_version": "2026-12-03.1",
  "sources": [
   {"doc_id": "IEEE Std 802.11-2024", "file_sha256": "1da33cbb3810b5312c3ff903cb5dab157659533d8fbb7483f70c544e6a21486c", "pages": 5956, "corrigenda": []},
-  {"doc_id": "IEEE Std 802.11be-2024", "file_sha256": "41b4c62af4b6127d04998c12e85e1099efe7cf5be7f1b74d4a8682e047783a71", "pages": 1020, "corrigenda": []}
+  {"doc_id": "IEEE Std 802.11be-2024", "file_sha256": "41b4c62af4b6127d04998c12e85e1099efe7cf5be7f1b74d4a8682e047783a71", "pages": 1020, "corrigenda": []},
+  {"doc_id": "Anritsu MT8862A application note: IEEE 802.11be Compliant TRx Characteristics Evaluation", "file_sha256": "ea15b862b01671998e09145e28d93e9b9bde1325ccb7f4357e63f88fad6e0d9f", "pages": 14, "corrigenda": []},
+  {"doc_id": "LitePoint application note: EVM: Why it Matters and how it's Measured", "file_sha256": "94c40c9fea6b025ec0f45bf69f0e01d7d93735610cea7e1139a553af9ef44a47", "pages": 8, "corrigenda": []}
  ],
  "invalid_combinations": [
   {"id": "11ac.invalid.bw20_mcs9", "standard": "11ac", "metrics": ["evm", "min_sensitivity"], "applies_to": {"bandwidth_mhz": [20], "ppdu_format": ["VHT"], "segments": "contiguous", "mcs": [9], "nss": [1, 2, 4, 5, 7, 8]}, "source_refs": [{"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-29", "locator": "row VHT-MCS 9: Not valid", "pdf_pages": [3664], "printed_pages": ["3663"]}, {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-30", "locator": "row VHT-MCS 9: Not valid", "pdf_pages": [3664], "printed_pages": ["3663"]}, {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-32", "locator": "row VHT-MCS 9: Not valid", "pdf_pages": [3665], "printed_pages": ["3664"]}, {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-33", "locator": "row VHT-MCS 9: Not valid", "pdf_pages": [3666], "printed_pages": ["3665"]}, {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-35", "locator": "row VHT-MCS 9: Not valid", "pdf_pages": [3667], "printed_pages": ["3666"]}, {"role": "condition", "doc_id": "IEEE Std 802.11-2024", "clause": "21.5", "table": "21-36", "locator": "row VHT-MCS 9: Not valid", "pdf_pages": [3667], "printed_pages": ["3666"]}]},

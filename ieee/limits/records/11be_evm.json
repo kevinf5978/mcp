@@ -148,14 +148,25 @@
   "standard": "11be",
   "metric": "evm",
   "applies_to": {"ppdu_format": ["EHT_MU"], "mcs": [8]},
-  "status": "missing_source",
-  "reason": "source_row_missing",
+  "limit": {"id": "r1", "kind": "max", "value": -30, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {
+   "rule": "Use -30 dB for EHT-MCS 8 (256-QAM 3/4) in an EHT MU PPDU. The published 802.11be-2024 Table 36-65 has no 256-QAM 3/4 row, so the value comes from the vendor documents listed as limit sources: the 802.11be D7.0 EVM table in the Anritsu note, and the same -30 in the LitePoint note.",
+   "reason": "The user decided to adopt the draft-based value from these documents until a corrigendum adds the missing row; it is not text of the published standard.",
+   "decided_by": "user",
+   "date": "2026-12-03"
+  },
   "source_refs": [
-   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.3", "table": "36-65", "locator": "between rows 64-QAM 5/6 (p865) and 256-QAM 5/6 (p866): no 256-QAM 3/4 row; column EHT MU PPDU", "pdf_pages": [865, 866], "printed_pages": ["864", "865"]},
+   {"role": "limit", "doc_id": "Anritsu MT8862A application note: IEEE 802.11be Compliant TRx Characteristics Evaluation", "clause": "36.3.20.4.3 as cited by the note (802.11be D7.0)", "table": "Table 1", "locator": "row MCS 8, 256QAM, coding rate 3/4, EVM <= -30 dB (EVMrms <= 3.2 %); the note applies the table to 20 / 40 / 80 / 160 / 320 MHz", "pdf_pages": [7], "printed_pages": ["7"]},
+   {"role": "limit", "doc_id": "LitePoint application note: EVM: Why it Matters and how it's Measured", "clause": "IEEE EVM Requirements", "table": "Table 1", "locator": "row 256-QAM, coding rate 3/4, MCS8, EVM -30 dB; the table does not name the standard version", "pdf_pages": [5], "printed_pages": ["5"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.3", "table": "36-65", "locator": "between rows 64-QAM 5/6 (p865) and 256-QAM 5/6 (p866): no 256-QAM 3/4 row; the other EHT-MCS rows of column EHT MU PPDU show the table applies to 20 / 40 / 80 / 160 / 320 MHz contiguous transmissions", "pdf_pages": [865, 866], "printed_pages": ["864", "865"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.4", "locator": "test method: occupied data subcarriers only, local oscillator leakage at the tone-plan center and ±3 subcarriers excluded", "pdf_pages": [866], "printed_pages": ["865"]},
    {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
   ],
-  "verification_id": "v-11be.evm.mu.mcs8-2",
-  "summary": "EHT MU PPDU：Table 36-65 沒有 256-QAM 3/4（EHT-MCS 8）這一列，11be-2024 其他地方也沒有補值；不得用 HE 的值補，等勘誤。"
+  "verification_id": "v-11be.evm.mu.mcs8-3",
+  "summary": "EHT MU PPDU，EHT-MCS 8（256-QAM 3/4）的 EVM 上限 -30 dB：已發行的 11be-2024 Table 36-65 沒有這一列，數值來自 Anritsu MT8862A 說明文件（11be D7.0 表）與 LitePoint 說明文件，使用者 2026-12-03 裁定採用；勘誤補上這一列後要重新核對。"
  },
  {
   "id": "11be.evm.mu.mcs9",
@@ -441,14 +452,25 @@
   "standard": "11be",
   "metric": "evm",
   "applies_to": {"ppdu_format": ["EHT_TB"], "mcs": [8], "tx_power_case": "above_mcs7_max"},
-  "status": "missing_source",
-  "reason": "source_row_missing",
+  "limit": {"id": "r1", "kind": "max", "value": -30, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {
+   "rule": "Use -30 dB for EHT-MCS 8 (256-QAM 3/4) in an EHT TB PPDU when transmit power is above the maximum power of EHT-MCS 7. The published 802.11be-2024 Table 36-65 has no 256-QAM 3/4 row, and neither vendor document lists a TB column; the value is the EHT MU value of the vendor documents, which equals the value of HE-MCS 8 (256-QAM 3/4) in both TB columns of 802.11-2024 Table 27-56.",
+   "reason": "The user decided on 2026-12-03 to fill the TB columns of EHT-MCS 8 with -30 until a corrigendum adds the missing row; no cited document states a TB value for EHT-MCS 8.",
+   "decided_by": "user",
+   "date": "2026-12-03"
+  },
   "source_refs": [
-   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.3", "table": "36-65", "locator": "between rows 64-QAM 5/6 (p865) and 256-QAM 5/6 (p866): no 256-QAM 3/4 row; column EHT TB PPDU, transmit power above the maximum power of EHT-MCS 7", "pdf_pages": [865, 866], "printed_pages": ["864", "865"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row 256-QAM 3/4, column HE TB PPDU when transmit power is larger than maximum power of HE-MCS 7 (HE value used as the basis, see interpretation)", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "Anritsu MT8862A application note: IEEE 802.11be Compliant TRx Characteristics Evaluation", "clause": "36.3.20.4.3 as cited by the note (802.11be D7.0)", "table": "Table 1", "locator": "row MCS 8, 256QAM, coding rate 3/4, EVM <= -30 dB; single EVM column, no TB columns", "pdf_pages": [7], "printed_pages": ["7"]},
+   {"role": "condition", "doc_id": "LitePoint application note: EVM: Why it Matters and how it's Measured", "clause": "IEEE EVM Requirements", "table": "Table 1", "locator": "row 256-QAM, coding rate 3/4, MCS8, EVM -30 dB; single EVM column, no TB columns", "pdf_pages": [5], "printed_pages": ["5"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.3", "table": "36-65", "locator": "between rows 64-QAM 5/6 (p865) and 256-QAM 5/6 (p866): no 256-QAM 3/4 row; column EHT TB PPDU, transmit power above the maximum power of EHT-MCS 7", "pdf_pages": [865, 866], "printed_pages": ["864", "865"]},
    {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
   ],
-  "verification_id": "v-11be.evm.tb_above.mcs8-1",
-  "summary": "EHT TB PPDU 發射功率高於 EHT-MCS 7 最大功率時：Table 36-65 沒有 256-QAM 3/4（EHT-MCS 8）這一列，11be-2024 其他地方也沒有補值；不得用 HE 的值補，等勘誤。"
+  "verification_id": "v-11be.evm.tb_above.mcs8-2",
+  "summary": "EHT TB PPDU 發射功率高於 EHT-MCS 7 最大功率時，EHT-MCS 8（256-QAM 3/4）的 EVM 上限 -30 dB：已發行的 11be-2024 沒有這一列，兩份說明文件也沒有 TB 欄；數值沿用 MU 值與 HE-MCS 8 的 TB 值，使用者 2026-12-03 裁定採用；勘誤補上這一列後要重新核對。"
  },
  {
   "id": "11be.evm.tb_above.mcs9",
@@ -734,14 +756,25 @@
   "standard": "11be",
   "metric": "evm",
   "applies_to": {"ppdu_format": ["EHT_TB"], "mcs": [8], "tx_power_case": "at_or_below_mcs7_max"},
-  "status": "missing_source",
-  "reason": "source_row_missing",
+  "limit": {"id": "r1", "kind": "max", "value": -30, "unit": "dB"},
+  "status": "verified",
+  "evaluation": "automatic",
+  "requirement_level": "shall",
+  "interpretation": {
+   "rule": "Use -30 dB for EHT-MCS 8 (256-QAM 3/4) in an EHT TB PPDU when transmit power is at or below the maximum power of EHT-MCS 7. The published 802.11be-2024 Table 36-65 has no 256-QAM 3/4 row, and neither vendor document lists a TB column; the value is the EHT MU value of the vendor documents, which equals the value of HE-MCS 8 (256-QAM 3/4) in both TB columns of 802.11-2024 Table 27-56.",
+   "reason": "The user decided on 2026-12-03 to fill the TB columns of EHT-MCS 8 with -30 until a corrigendum adds the missing row; no cited document states a TB value for EHT-MCS 8.",
+   "decided_by": "user",
+   "date": "2026-12-03"
+  },
   "source_refs": [
-   {"role": "limit", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.3", "table": "36-65", "locator": "between rows 64-QAM 5/6 (p865) and 256-QAM 5/6 (p866): no 256-QAM 3/4 row; column EHT TB PPDU, transmit power at or below the maximum power of EHT-MCS 7", "pdf_pages": [865, 866], "printed_pages": ["864", "865"]},
+   {"role": "limit", "doc_id": "IEEE Std 802.11-2024", "clause": "27.3.21.4.3", "table": "27-56", "locator": "row 256-QAM 3/4, column HE TB PPDU when transmit power is less than or equal to maximum power of HE-MCS 7 (HE value used as the basis, see interpretation)", "pdf_pages": [4326], "printed_pages": ["4325"]},
+   {"role": "condition", "doc_id": "Anritsu MT8862A application note: IEEE 802.11be Compliant TRx Characteristics Evaluation", "clause": "36.3.20.4.3 as cited by the note (802.11be D7.0)", "table": "Table 1", "locator": "row MCS 8, 256QAM, coding rate 3/4, EVM <= -30 dB; single EVM column, no TB columns", "pdf_pages": [7], "printed_pages": ["7"]},
+   {"role": "condition", "doc_id": "LitePoint application note: EVM: Why it Matters and how it's Measured", "clause": "IEEE EVM Requirements", "table": "Table 1", "locator": "row 256-QAM, coding rate 3/4, MCS8, EVM -30 dB; single EVM column, no TB columns", "pdf_pages": [5], "printed_pages": ["5"]},
+   {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.3.20.4.3", "table": "36-65", "locator": "between rows 64-QAM 5/6 (p865) and 256-QAM 5/6 (p866): no 256-QAM 3/4 row; column EHT TB PPDU, transmit power at or below the maximum power of EHT-MCS 7", "pdf_pages": [865, 866], "printed_pages": ["864", "865"]},
    {"role": "condition", "doc_id": "IEEE Std 802.11be-2024", "clause": "36.5.1", "table": "36-71", "locator": "row EHT-MCS 8 (256-QAM, R = 3/4)", "pdf_pages": [893], "printed_pages": ["892"]}
   ],
-  "verification_id": "v-11be.evm.tb_at_or_below.mcs8-1",
-  "summary": "EHT TB PPDU 發射功率不高於 EHT-MCS 7 最大功率時：Table 36-65 沒有 256-QAM 3/4（EHT-MCS 8）這一列，11be-2024 其他地方也沒有補值；不得用 HE 的值補，等勘誤。"
+  "verification_id": "v-11be.evm.tb_at_or_below.mcs8-2",
+  "summary": "EHT TB PPDU 發射功率不高於 EHT-MCS 7 最大功率時，EHT-MCS 8（256-QAM 3/4）的 EVM 上限 -30 dB：已發行的 11be-2024 沒有這一列，兩份說明文件也沒有 TB 欄；數值沿用 MU 值與 HE-MCS 8 的 TB 值，使用者 2026-12-03 裁定採用；勘誤補上這一列後要重新核對。"
  },
  {
   "id": "11be.evm.tb_at_or_below.mcs9",

@@ -24,8 +24,8 @@ rev 8 升 schema 0.2（使用者 2026-11-26 裁定，Codex 第 26 輪建議）�
     （載入端一律回「需人工判定」並附出處，不得判 pass）。
 - 原文有歧義而使用者裁定了解讀時，記錄可以是 `verified`，但必須帶 `interpretation`；原文歧義不因此消失，`summary` 要寫明。
 - 正式匯出（`release_status: "released"`）依覆蓋清單逐項檢查：清單內任何一項缺記錄或不是 `verified` / `not_applicable` 就失敗並
-  列出缺項，不留下新成品。覆蓋統計分列「已核對」與「可自動判定」。schema 可以表達 `missing_source`；但依此規則，EHT-MCS 8、
-  峰值不同的 VHT 80+80、HE 80+80 打洞、6 GHz HE / EHT STA 的 40 MHz non-HT duplicate 等 `missing_source` 未解決前，資料集不能正式發布（縮小範圍先發布要使用者裁決，不得自行略過）。
+  列出缺項，不留下新成品。覆蓋統計分列「已核對」與「可自動判定」。schema 可以表達 `missing_source`；但依此規則，
+  峰值不同的 VHT 80+80、HE 80+80 打洞、6 GHz HE / EHT STA 的 40 MHz non-HT duplicate 等 `missing_source` 未解決前，資料集不能正式發布（縮小範圍先發布要使用者裁決，不得自行略過）。EHT-MCS 8 EVM 已由使用者裁定採用廠商文件的值（見第 10 節），不再是缺口。
 
 ## 2. 檔案層
 
@@ -323,7 +323,7 @@ symbol clock 誤差「依 CFO 相同 ppm 補償」是非數值要求，列在覆
 | 「nominal (room) temperature」的適用範圍；「specified transmit power」指哪個量 | 只在室溫判定（縮小適用範圍，不宣稱原文只限室溫）；絕對功率準確度 `manual_required` |
 | EHT puncturing 的內插域、是否仍與絕對限制取大、混合打洞的組合 | 依第 5 節 `eht_puncture` 的工程解讀（`interpretation`） |
 | HE puncturing 打洞區段接到 PPDU 邊緣時「距邊界 0.5 MHz」的邊界（Fig 27-62 與文字不一致） | 只從與 occupied 子通道相鄰的邊界量（第 5 節 `he_puncture`，`interpretation`） |
-| EHT-MCS 8 EVM 缺列 | `missing_source` / `source_row_missing`，等勘誤（不是歧義） |
+| EHT-MCS 8 EVM 缺列（Table 36-65 沒有 256-QAM 3/4；2026-12-03 使用者裁定） | `verified` + `interpretation`：MU 欄 -30 dB 取自 Anritsu MT8862A 說明文件（11be D7.0 Table 1）與 LitePoint 說明文件（兩份都列為 `limit` 出處，`sources` 另列這兩份文件）；兩份文件都沒有 TB 欄，TB 兩欄沿用 MU 值與 802.11-2024 Table 27-56 的 HE-MCS 8 TB 值（-30 / -30）；已發行標準沒有此列，勘誤補上後要重新核對 |
 | HE 80+80 打洞（Bandwidth 6 / 7）只給遮罩頻寬 160 MHz，沒定義放在不相鄰兩段上的方式（2026-11-26） | `missing_source` / `source_ambiguous` |
 | HE STA 的 40 MHz non-HT duplicate 依第 3 章定義套第 19 章：40 MHz 段落沒重述量測頻寬與內插；第 19 章沒有 6 GHz（2026-11-26） | 2.4 / 5 GHz：VBW 30 kHz、dB 直線連接（`interpretation`）；6 GHz：`missing_source` / `dependency_unavailable` |
 | non-HT duplicate 80+80 與 VHT 80+80 同段原文（2026-11-26） | 沿用 VHT 80+80 裁定，依 `segment_peaks` 拆兩筆 |
