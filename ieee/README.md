@@ -161,6 +161,14 @@ starts installed Claude Code plugins, without filling in `${CLAUDE_PLUGIN_DATA}`
 then exits at once (code 2), so only the Cursor plugin's tools are offered there. A Claude Code plugin built with
 -WithIndex does not use that variable, so Cursor may offer its tools as well, each set serving its own plugin's index.
 
+`make_bundle.ps1 -Plugin -Client oep -DataDir <data folder>` builds the Claude Code plugin for OEP on this PC
+(`...-oep.zip`): the plugin itself at the zip root (`.claude-plugin/plugin.json`, the server exe and the skill), as
+OEP installs one plugin per zip, without the SessionStart hook (OEP runs no hooks) and the `index_folder` setting.
+OEP refuses a plugin larger than 64 MiB unpacked, so the index stays out of the zip: the index in the data folder
+must pass the same checks as for -WithIndex (with `quick_check`), and the server runs as
+`ieee80211-spec-mcp.exe --data-dir <data folder>` (the full path, built in), reading that index in place, so a
+re-import there is used without a new zip, while moving the data folder needs one. Not with -WithIndex or -IndexFrom.
+
 ## Updating the index
 
 After a corrected or new standard, or a code change in how PDFs are read, the maintainer:
