@@ -64,6 +64,11 @@ Local IEEE 802.11 standard text (only the standards the user imported). Answer f
   answering.
 - Figures, equations and superscripts split across lines need the PDF page given in the answer. If you cannot view
   it, say the point is unchecked rather than guessing.
+- Transmit spectral masks: the figures are examples not drawn to scale; take the levels and breakpoints from the
+  clause text, never from figure labels, and give them as a table. When you can draw charts, plot the mask from
+  that table in the shape the clause states for that PHY (slopes or steps, outer level) and label the plot as
+  redrawn from the text, not the IEEE figure. Where the text leaves part of the shape to a figure
+  (for example EHT preamble puncturing), draw only what the text defines and say the rest is unchecked.
 - Marks: in an amendment, [+text+] / [-text-] are insertions / deletions; read them with the editing instruction
   above them. In a base standard they only show text printed underlined or struck through. ^(...) is a superscript:
   an exponent, a footnote reference or a footnote letter; check the table's footnotes before reading it as a power.

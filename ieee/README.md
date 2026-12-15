@@ -290,6 +290,11 @@ After a corrected or new standard, or a code change in how PDFs are read, the ma
   Table 33-1 is wider than the page: its outer columns are cut off at the page edges in the PDF itself, so
   their text lies outside the table and the second part is stored as "33-1#2" (`get-table` points to it; read
   both, and the PDF page for the cut-off columns).
+- Figures are not extracted. The text just before a "[Figure ...]" marker may hold labels from the drawing, also from
+  an unrelated drawing on the same page. Spectral mask figures are examples not drawn to scale and their clauses
+  state the mask levels and breakpoints, so the answering guide (SKILL.md and the server's rules) has the agent
+  redraw a mask from the text in the shape its clause states, labelled as not the IEEE figure; where the text leaves
+  part of the shape to a figure (EHT preamble puncturing), and for all other figures, read the PDF page.
 - The pages before clause 1 (title page, abstract, introduction) are not indexed. For an amendment, the
   standard it amends is stated on its title page.
 - `search` lists only clauses and tables that contain every word. No match does not show that the standard

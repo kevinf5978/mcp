@@ -309,6 +309,7 @@ def test_tools_are_read_only_and_described() -> None:
     for tool in tools:
         assert tool.description and tool.annotations.read_only_hint and not tool.annotations.destructive_hint
     assert "No match does not show" in server_module.AGENT_RULES
+    assert "redrawn from the text, not the IEEE figure" in server_module.AGENT_RULES
 
 
 def test_stdio_server_runs_as_a_child_process(data_dir: Path, capfd: pytest.CaptureFixture[str]) -> None:
