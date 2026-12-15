@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import os
 import re
@@ -22,6 +23,7 @@ from ieee80211_spec import cli, server as server_module
 from ieee80211_spec.pdf_layout import PageLayout
 from ieee80211_spec.render import render_table
 from ieee80211_spec.server import create_server
+from ieee80211_spec.session_context import SESSION_CONTEXT, hook_output
 from ieee80211_spec.store import SpecIndex
 from tests.conftest import make_page
 
@@ -353,6 +355,44 @@ def test_check_option_lists_specs_without_serving(data_dir: Path, tmp_path: Path
     assert "IEEE Std 802.11zz-2030" in capsys.readouterr().out
     assert server_module.main(["--check", "--data-dir", str(tmp_path / "empty")]) == 2
     assert "Import a PDF first" in capsys.readouterr().err
+
+
+
+def test_session_context_option_prints_the_hook_output(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                                       capsys: pytest.CaptureFixture[str]) -> None:
+    """--session-context prints only the SessionStart context, grants nothing and creates nothing."""
+    monkeypatch.chdir(tmp_path)
+    assert server_module.main(["--session-context"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert json.loads(captured.out) == {"hookSpecificOutput": {
+        "hookEventName": "SessionStart", "additionalContext": SESSION_CONTEXT}}
+    assert not list(tmp_path.iterdir())
+
+
+
+def test_packaged_entry_prints_the_session_context_without_the_mcp_library() -> None:
+    """The exe's entry point answers the hook at every session start without the slow MCP library import."""
+    entry = Path(__file__).resolve().parents[1] / "packaging" / "server_entry.py"
+    code = ("import runpy, sys\n"
+            "sys.argv = [sys.argv[1], '--session-context']\n"
+            "try:\n"
+            "    runpy.run_path(sys.argv[0], run_name='__main__')\n"
+            "except SystemExit as stop:\n"
+            "    print(stop.code, 'mcp' in sys.modules, file=sys.stderr)\n")
+    completed = subprocess.run([sys.executable, "-c", code, str(entry)], capture_output=True, text=True, check=False,
+                               env={**os.environ, "PYTHONPATH": str(SRC_DIR)})
+    assert completed.stderr.split() == ["0", "False"]
+    assert completed.stdout.strip() == hook_output()
+
+
+def test_claude_plugin_hooks_add_the_session_context() -> None:
+    """The Claude Code plugin template runs the plugin's own exe (exec form, no shell) for the session context."""
+    hooks_file = Path(__file__).resolve().parents[1] / "plugin/claude/plugins/ieee80211-spec/hooks/hooks.json"
+    commands = [hook for entry in json.loads(hooks_file.read_text(encoding="utf-8"))["hooks"]["SessionStart"]
+                for hook in entry["hooks"]]
+    assert {"type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/ieee80211-spec-mcp/ieee80211-spec-mcp.exe",
+            "args": ["--session-context"], "timeout": 30} in commands
 
 
 def test_bad_server_arguments_write_nothing_to_stdout() -> None:

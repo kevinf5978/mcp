@@ -10,6 +10,16 @@
             "timeout": 300
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/ieee80211-spec-mcp/ieee80211-spec-mcp.exe",
+            "args": ["--session-context"],
+            "timeout": 30
+          }
+        ]
       }
     ]
   }

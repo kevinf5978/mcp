@@ -29,6 +29,7 @@ from pydantic import Field, ValidationError
 from ieee80211_spec.paths import (DATA_DIR_ENV, SYNC_DIR_NAME, resolve_data_dir, resolve_index_path,
                                   resolve_sync_dir)
 from ieee80211_spec.render import render_clause, render_hits, render_specs, render_table, render_toc_page
+from ieee80211_spec.session_context import hook_output
 from ieee80211_spec.store import (MAX_SEARCH_LIMIT, MIN_PAGE_CHARS, TOC_PAGE_CHARS, TOC_PAGE_ENTRIES, SpecError,
                                   SpecIndex, page_text)
 from ieee80211_spec.sync import SyncResult, SyncState, index_problem, sync_index
@@ -339,11 +340,17 @@ def main(argv: list[str] | None = None) -> int:
                         help="serve while copying FOLDER/ieee80211_spec.sqlite in the background when it changed; "
                              f"the data folder is then --data-dir or %%LOCALAPPDATA%%\\{SYNC_DIR_NAME} "
                              f"(${DATA_DIR_ENV} is not used)")
+    parser.add_argument("--session-context", action="store_true",
+                        help="print the Claude Code SessionStart hook output that adds the plugin's fixed hint to the "
+                             "session context, and exit")
     parser.add_argument("--bundled-index", action="store_true",
                         help="for the packaged exe in a plugin: serve the index inside the plugin "
                              "(index\\ieee80211_spec.sqlite next to the folder holding this program), as "
                              "make_bundle.ps1 -WithIndex builds it")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+    if args.session_context:
+        print(hook_output())
+        return 0
     if args.bundled_index:
         if args.data_dir or args.sync_index is not None or args.index_from is not None:
             parser.error("--bundled-index serves the index inside the plugin: it does not take --data-dir, "

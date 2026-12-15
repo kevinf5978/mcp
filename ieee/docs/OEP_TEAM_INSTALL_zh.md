@@ -1,6 +1,6 @@
 # OEP、Claude Code 與 Cursor 團隊版安裝 SOP｜IEEE 802.11 標準查詢
 
-適用於 Windows 64 位元上的 OEP 1.0.57、Claude Code CLI 與 Cursor。三份安裝包對應 commit `8d23867`。OEP 與 Claude Code 外掛版本為 `0.20261211.154825`，Cursor 為 `0.20261211.161247`。
+適用於 Windows 64 位元上的 OEP 1.0.57、Claude Code CLI 與 Cursor。OEP 與 Claude Code 安裝包檔名含 `20261215-8d7682f`，外掛版本分別為 `0.20261215.140037` 與 `0.20261215.135924`；Cursor 安裝包檔名含 `8d23867`，版本為 `0.20261211.161247`。
 
 ## 1. 準備安裝檔與索引
 
@@ -8,8 +8,8 @@
 
 | 檔案 | 用途 |
 | --- | --- |
-| `ieee80211-spec-20261211-8d23867-oep.zip` | 在 OEP 介面直接選取此 ZIP，保留壓縮格式。 |
-| `ieee80211-spec-20261211-8d23867-claude-team.zip` | 解壓到固定資料夾，再由 Claude Code 加入本機 marketplace。 |
+| `ieee80211-spec-20261215-8d7682f-oep.zip` | 在 OEP 介面直接選取此 ZIP，保留壓縮格式。 |
+| `ieee80211-spec-20261215-8d7682f-claude-team.zip` | 解壓到固定資料夾，再由 Claude Code 加入本機 marketplace。 |
 | `ieee80211-spec-20261211-8d23867-cursor.zip` | 解壓後將外掛資料夾放入 Cursor 的本機外掛目錄。 |
 | `ieee80211_spec.sqlite` | 放到電腦上的固定位置，供外掛查詢。 |
 
@@ -30,7 +30,7 @@ Test-Path -LiteralPath 'C:\IEEE80211\index\ieee80211_spec.sqlite' -PathType Leaf
 ## 3. 在 OEP 安裝
 
 1. 開啟 OEP，依序點選 **能力 → 外掛 → 安裝外掛**。
-2. 選取第 1 步的 `-oep.zip`。在預覽中核對外掛名稱 `ieee80211-spec`、版本 `0.20261211.154825`，以及 MCP 啟動參數 `--data-dir C:\IEEE80211`。
+2. 選取第 1 步的 `-oep.zip`。在預覽中核對外掛名稱 `ieee80211-spec`、版本 `0.20261215.140037`，以及 MCP 啟動參數 `--data-dir C:\IEEE80211`。
 3. **若預覽顯示「找不到程式」**，先核對上一步資訊。OEP 1.0.57 會在檔案寫入前檢查預定的 EXE 路徑，因此這時可能出現紅色標籤。資訊相符即可確認安裝。
 4. 安裝完成後，到要使用的智能體設定中啟用 `ieee80211-spec` 外掛，再開啟該智能體的對話。
 
@@ -40,11 +40,11 @@ Test-Path -LiteralPath 'C:\IEEE80211\index\ieee80211_spec.sqlite' -PathType Leaf
 
 ### 首次安裝
 
-1. 將 `ieee80211-spec-20261211-8d23867-claude-team.zip` 存入或複製到 Windows 的「下載」資料夾，用檔案總管在該資料夾空白處按右鍵，選擇「在終端機中開啟」。在 PowerShell 解壓並驗證 marketplace：
+1. 將 `ieee80211-spec-20261215-8d7682f-claude-team.zip` 存入或複製到 Windows 的「下載」資料夾，用檔案總管在該資料夾空白處按右鍵，選擇「在終端機中開啟」。在 PowerShell 解壓並驗證 marketplace：
 
    ```powershell
    $market = Join-Path $env:LOCALAPPDATA 'ieee80211-spec-plugin-index'
-   Expand-Archive -LiteralPath '.\ieee80211-spec-20261211-8d23867-claude-team.zip' -DestinationPath $market
+   Expand-Archive -LiteralPath '.\ieee80211-spec-20261215-8d7682f-claude-team.zip' -DestinationPath $market
    claude plugin validate "$market"
    ```
 
@@ -76,7 +76,9 @@ claude plugin list --json | ConvertFrom-Json |
     Select-Object id, version, scope, enabled
 ```
 
-本版預期為 `version = 0.20261211.154825`、`scope = user`、`enabled = True`。在新開的 Claude Code 對話中完成第 6 節的查詢。
+本版預期為 `version = 0.20261215.135924`、`scope = user`、`enabled = True`。在新開的 Claude Code 對話中完成第 6 節的查詢。
+
+安裝啟用後不必修改個人 `CLAUDE.md` 或設定，也不必在問題中點名外掛：此版外掛在每個新對話開始時加入一段固定提示，詢問 IEEE 802.11 標準條文、表格、限值等問題時，Claude 會優先使用本外掛查原文；其他問題不受影響。這段提示不讀取對話內容、不更改權限，第一次呼叫外掛工具時仍依各自的權限設定詢問。
 
 ## 5. 在 Cursor 安裝或更新
 
@@ -104,11 +106,13 @@ claude plugin list --json | ConvertFrom-Json |
 
 此版團隊索引的第一筆應為 **36.3.20.4.4 Transmitter modulation accuracy (EVM) test**。兩項都成功即完成安裝。
 
+Claude Code 另可在新對話直接輸入「查詢EHT BW320 所有MCS的EVM規範」（不提外掛名稱），確認回答前有呼叫 `ieee80211-spec` 的工具，且回答引用 IEEE Std 802.11be-2024 的條款或表格。
+
 ## 常見狀況
 
 | 狀況 | 處理方式 |
 | --- | --- |
-| 安裝預覽顯示版本 `0.20261211.153427` | 這是前一版。返回選檔畫面，改選檔名含 `8d23867` 的 OEP ZIP。 |
+| 安裝預覽顯示版本 `0.20261211.154825` 或更早 | 這是前一版。返回選檔畫面，改選檔名含 `20261215-8d7682f` 的 OEP ZIP。 |
 | 出現 `The plugin is larger than 64 MiB` | 重新選取第 1 步的 `-oep.zip`。OEP 限制 ZIP 和展開後的大小，索引應依第 2 步單獨放置。 |
 | 已確認安裝，重新開啟外掛詳情後仍顯示「找不到程式」 | 查看「安裝後實際執行」列出的完整 EXE 路徑，用檔案總管確認該檔案存在。若缺檔，請將外掛版本、路徑與畫面截圖交給團隊負責人。 |
 | OEP 對話中沒有外掛工具 | 確認目前對話使用的智能體已啟用此外掛，再開新對話重試。 |

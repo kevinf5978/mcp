@@ -31,6 +31,11 @@
     oep: a plugin for OEP on this PC (the Claude Code plugin itself at the zip root, without the session-start hook
     and the shared folder setting); the server reads the index in -DataDir in place (--data-dir), so the zip holds no
     index and stays under OEP's 64 MiB limit. Not with -WithIndex or -IndexFrom.
+    claude-team: the Claude Code marketplace of claude, whose server reads the index in -DataDir in place as oep does
+    (the team install, docs\OEP_TEAM_INSTALL_zh.md); no shared folder setting and no session-start copy. Not with
+    -WithIndex or -IndexFrom.
+    Every Claude Code plugin (claude, claude-team) keeps the session-start hook that adds the plugin's fixed hint to
+    the session context (ieee80211-spec-mcp.exe --session-context); OEP runs no hooks.
 
 .PARAMETER IndexFrom
     With -Plugin -Client codex, cursor or antigravity: the shared index folder (as published with -PublishIndex) that
@@ -45,8 +50,8 @@
     Shared folder to copy the index into (optional).
 
 .PARAMETER DataDir
-    Data folder holding the index to publish, to put inside the plugin (-WithIndex), or for the OEP plugin to read
-    (-Client oep) (default: the IEEE80211_SPEC_DATA environment variable).
+    Data folder holding the index to publish, to put inside the plugin (-WithIndex), or for the plugin to read
+    (-Client oep or claude-team) (default: the IEEE80211_SPEC_DATA environment variable).
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File make_bundle.ps1 -PublishIndex \\server\share\ieee-index -DataDir C:\ieee-data
@@ -56,7 +61,7 @@ param(
     [switch]$Exe,
     [switch]$WithCli,
     [switch]$Plugin,
-    [ValidateSet("claude", "codex", "cursor", "antigravity", "oep")]
+    [ValidateSet("claude", "claude-team", "codex", "cursor", "antigravity", "oep")]
     [string]$Client = "claude",
     [string]$IndexFrom = "",
     [switch]$WithIndex,
@@ -77,10 +82,10 @@ function Assert-Index([string]$Path) {
 }
 
 if (-not (Test-Path $Python)) { Fail "Run setup.ps1 first: make_bundle.ps1 uses .venv to download the wheels." }
-if ($Plugin -and $Client -notin "claude", "oep" -and -not $IndexFrom -and -not $WithIndex) {
+if ($Plugin -and $Client -notin "claude", "claude-team", "oep" -and -not $IndexFrom -and -not $WithIndex) {
     Fail "Give -IndexFrom <shared index folder> (the $Client plugin copies the index from it), or -WithIndex."
 }
-if ($IndexFrom -and -not ($Plugin -and $Client -notin "claude", "oep")) {
+if ($IndexFrom -and -not ($Plugin -and $Client -notin "claude", "claude-team", "oep")) {
     Fail "-IndexFrom is for -Plugin -Client codex, cursor or antigravity (the Claude Code plugin asks each user)."
 }
 if ($WithIndex -and -not $Plugin) { Fail "-WithIndex is for -Plugin." }
@@ -93,15 +98,15 @@ if ($WithIndex) {
     if (-not (Test-Path $bundledIndex)) { Fail "No index at $bundledIndex." }
     Assert-Index $bundledIndex  # fail before the long build; the copy in the plugin is checked again below
 }
-$oepDataDir = ""  # with -Client oep: full path of the data folder the plugin's server reads (--data-dir)
-if ($Client -eq "oep") {
-    if (-not $Plugin) { Fail "-Client oep is for -Plugin." }
-    if ($WithIndex) { Fail "-Client oep does not take -WithIndex: OEP refuses plugins over 64 MiB; the plugin reads -DataDir." }
-    if (-not $DataDir) { Fail "Give -DataDir (or set IEEE80211_SPEC_DATA): the OEP plugin reads the index in it." }
-    $oepIndex = Join-Path $DataDir "index\ieee80211_spec.sqlite"
-    if (-not (Test-Path $oepIndex)) { Fail "No index at $oepIndex." }
-    Assert-Index $oepIndex
-    $oepDataDir = (Resolve-Path $DataDir).Path
+$readDataDir = ""  # with -Client oep or claude-team: full path of the data folder the plugin's server reads (--data-dir)
+if ($Client -in "oep", "claude-team") {
+    if (-not $Plugin) { Fail "-Client $Client is for -Plugin." }
+    if ($WithIndex) { Fail "-Client $Client does not take -WithIndex: the plugin reads the index in -DataDir in place." }
+    if (-not $DataDir) { Fail "Give -DataDir (or set IEEE80211_SPEC_DATA): the $Client plugin reads the index in it." }
+    $readIndex = Join-Path $DataDir "index\ieee80211_spec.sqlite"
+    if (-not (Test-Path $readIndex)) { Fail "No index at $readIndex." }
+    Assert-Index $readIndex
+    $readDataDir = (Resolve-Path $DataDir).Path
 }
 if ($IndexFrom -and -not (Test-Path (Join-Path $IndexFrom "ieee80211_spec.sqlite"))) {
     Write-Host "Warning: no ieee80211_spec.sqlite in $IndexFrom from this PC; the plugin reports it until it is there." `
@@ -150,6 +155,7 @@ if ($Plugin) {
     # Plugin folder inside the template, plugin manifest and MCP configuration (built-in shared folder) per client.
     $layout = @{
         claude      = @("plugins\ieee80211-spec", ".claude-plugin\plugin.json", "")
+        "claude-team" = @("plugins\ieee80211-spec", ".claude-plugin\plugin.json", "")
         codex       = @("plugins\ieee80211-spec", "plugin.json", "mcp.json")
         cursor      = @("ieee80211-spec", ".cursor-plugin\plugin.json", "mcp.json")
         antigravity = @("ieee80211-spec", "plugin.json", "mcp_config.json")
@@ -159,11 +165,13 @@ if ($Plugin) {
     if ($Client -eq "oep") {
         # OEP installs one plugin from the zip root (.claude-plugin\plugin.json there), not a marketplace.
         Copy-Item (Join-Path $Repo "plugin\claude\plugins\ieee80211-spec\*") $stage -Recurse
+    } elseif ($Client -eq "claude-team") {
+        Copy-Item (Join-Path $Repo "plugin\claude\*") $stage -Recurse
     } else {
         Copy-Item (Join-Path $Repo "plugin\$Client\*") $stage -Recurse
     }
     $pluginDir = Join-Path $stage $layout[0]
-    if ($Client -notin "claude", "oep") {
+    if ($Client -notin "claude", "claude-team", "oep") {
         $skill = Join-Path $Repo "plugin\claude\plugins\ieee80211-spec\skills\ieee80211-spec\SKILL.md"
         $skillDir = Join-Path $pluginDir "skills\ieee80211-spec"
         New-Item -ItemType Directory -Force $skillDir | Out-Null
@@ -194,14 +202,24 @@ if ($Plugin) {
         $allowedIndex = (Get-Item (Join-Path $pluginDir "index\ieee80211_spec.sqlite")).FullName
         Assert-Index $allowedIndex
     }
-    if (($Client -eq "claude" -and $WithIndex) -or $Client -eq "oep") {
-        # Drop the session-start copy and the shared folder setting (OEP runs no hooks); the server reads the index
-        # inside the plugin (-WithIndex) or the -DataDir index in place (OEP).
-        Remove-Item (Join-Path $pluginDir "hooks") -Recurse -Force
+    if (($Client -eq "claude" -and $WithIndex) -or $Client -in "oep", "claude-team") {
+        # Drop the session-start copy and the shared folder setting; the server reads the index inside the plugin
+        # (-WithIndex) or the -DataDir index in place (oep, claude-team). OEP runs no hooks; Claude Code keeps the
+        # session-context hook.
+        $hooksDir = Join-Path $pluginDir "hooks"
+        if ($Client -eq "oep") {
+            Remove-Item $hooksDir -Recurse -Force
+        } else {
+            $hooksPath = Join-Path $hooksDir "hooks.json"
+            $hooks = [IO.File]::ReadAllText($hooksPath) | ConvertFrom-Json
+            $hooks.hooks.SessionStart = @($hooks.hooks.SessionStart | Where-Object { $_.hooks[0].args[0] -ne "--sync-index" })
+            if ($hooks.hooks.SessionStart.Count -ne 1) { Fail "Unexpected SessionStart hooks in $hooksPath." }
+            [IO.File]::WriteAllText($hooksPath, ($hooks | ConvertTo-Json -Depth 10), (New-Object Text.UTF8Encoding($false)))
+        }
         $manifestPath = Join-Path $pluginDir $layout[1]
         $manifest = [IO.File]::ReadAllText($manifestPath) | ConvertFrom-Json
         $manifest.PSObject.Properties.Remove("userConfig")
-        $serverArgs = if ($WithIndex) { @("--bundled-index") } else { @("--data-dir", $oepDataDir) }
+        $serverArgs = if ($WithIndex) { @("--bundled-index") } else { @("--data-dir", $readDataDir) }
         $manifest.mcpServers."ieee80211-spec".args = [string[]]$serverArgs
         [IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 10),
             (New-Object Text.UTF8Encoding($false)))

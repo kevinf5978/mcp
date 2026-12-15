@@ -142,7 +142,8 @@ plugins with the index inside (`...-index.zip`): the index must pass the same ch
 `<plugin>\index\ieee80211_spec.sqlite`, and the server runs as
 `ieee80211-spec-mcp.exe --bundled-index`, which serves the index next to the program's own folder (opened read-only),
 so the setting is the same in every AI tool whatever variables or working folder it gives the server; it stops at
-once (code 2) when that index is missing. The Claude Code plugin then has no hook and no `index_folder` setting. No
+once (code 2) when that index is missing. The Claude Code plugin then has no index copy hook and no `index_folder`
+setting (it keeps the session-context hook, see below). No
 shared folder is needed, but the zip itself holds IEEE text (give it only to people covered by the licence), and a
 new index means a new zip. The zip also holds `INSTALL_SOP_zh.md` (from `docs/`), the step-by-step installation for
 colleagues.
@@ -168,6 +169,21 @@ OEP refuses a plugin larger than 64 MiB unpacked, so the index stays out of the 
 must pass the same checks as for -WithIndex (with `quick_check`), and the server runs as
 `ieee80211-spec-mcp.exe --data-dir <data folder>` (the full path, built in), reading that index in place, so a
 re-import there is used without a new zip, while moving the data folder needs one. Not with -WithIndex or -IndexFrom.
+
+`make_bundle.ps1 -Plugin -Client claude-team -DataDir <data folder>` builds the team Claude Code marketplace
+(`...-claude-team.zip`, installed as `docs/OEP_TEAM_INSTALL_zh.md` describes): the server reads the data folder in
+place as the OEP plugin does, without the index copy hook and the `index_folder` setting, but with the session-context
+hook. Not with -WithIndex or -IndexFrom.
+
+Every Claude Code plugin (`claude`, `claude-team`, with or without -WithIndex) has a SessionStart hook that runs
+`ieee80211-spec-mcp.exe --session-context` (exec form, no shell; the exe answers it without loading the MCP library).
+It prints a fixed hint (`SESSION_CONTEXT` in `src/ieee80211_spec/session_context.py`) as the hook's
+`additionalContext`: questions on what an IEEE 802.11 standard defines
+or requires go to the skill and tools first, also without naming the plugin, and other questions are unaffected.
+Claude Code has no declarative way for a plugin to add context to every session (a plugin `CLAUDE.md` is not
+loaded; a skill loads only when its description matches), so colleagues need no `CLAUDE.md` rule. The hook reads no
+input, writes nothing and grants no permission: tool calls still go through the user's permission settings. OEP runs
+no hooks; the Codex, Cursor and Antigravity plugins rely on their skill or rules as before.
 
 ## Updating the index
 
