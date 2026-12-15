@@ -13,10 +13,17 @@ and PDF page. The server's instructions carry the full answering rules; this is 
    tool answers that the standard is not found.
 2. Find where the answer is. When the clause or table is known, read it directly (step 3) without searching:
    - EHT (11be) TX EVM / constellation error, any bandwidth (20 / 40 / 80 / 160 / 320 MHz):
-     `get_clause` with spec "11be", clause "36.3.20.4.3" (which bandwidths and test conditions apply), then
+     `get_clause` with spec "11be", clause "36.3.20.4.3" (which bandwidths and test conditions apply) and
      `get_table` with spec "11be", table "36-65" (column headings and notes). Only if either is not found,
      `search_spec` with query "transmitter constellation error", spec "11be". In the answer, say which PPDU column
      (MU, or TB with its EHT-MCS 7 power condition) the values come from and give the table's notes.
+     Table 36-65 lists modulation and coding rate, not EHT-MCS numbers (only EHT-MCS 14 / 15 are named). When the
+     question names EHT-MCS numbers or asks for all MCSs, also read the EHT-MCS table for the bandwidth's RU:
+     `get_table` spec "11be", table "36-76" (20 MHz, 242-tone), "36-77" (40 MHz, 484-tone), "36-79" (80 MHz,
+     996-tone), "36-82" (160 MHz, 2×996-tone) or "36-86" (320 MHz, 4×996-tone); plus "36-87" (EHT-MCS 14, EHT DUP
+     mode) for 80 / 160 / 320 MHz. None of these reads depends on another: send the clause, Table 36-65 and these
+     tables as parallel tool calls in one message, without a search first. Map each EHT-MCS to its Table 36-65 row by modulation and coding rate; an EHT-MCS with
+     no matching row has no value in Table 36-65: say so and do not fill it in.
    Otherwise:
    - `search_spec` with 2-5 English keywords in the standard's terms; every word must occur. Translate Chinese or
      shorthand first: EVM -> "transmitter constellation error" / "relative constellation error", preamble puncturing
