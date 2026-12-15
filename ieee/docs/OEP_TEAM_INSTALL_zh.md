@@ -1,6 +1,6 @@
 # OEP、Claude Code 與 Cursor 團隊版安裝 SOP｜IEEE 802.11 標準查詢
 
-適用於 Windows 64 位元上的 OEP 1.0.57、Claude Code CLI 與 Cursor。OEP 與 Claude Code 安裝包檔名含 `20261215-8d7682f`，外掛版本分別為 `0.20261215.140037` 與 `0.20261215.135924`；Cursor 安裝包檔名含 `8d23867`，版本為 `0.20261211.161247`。
+適用於 Windows 64 位元上的 OEP 1.0.57、Claude Code CLI 與 Cursor。OEP 與 Claude Code 安裝包檔名含 `20261215-8d7682f`，外掛版本分別為 `0.20261215.140037` 與 `0.20261215.135924`；Cursor 安裝包檔名含 `20261215-bba974f`，外掛版本為 `0.20261215.155826`。
 
 ## 1. 準備安裝檔與索引
 
@@ -10,7 +10,7 @@
 | --- | --- |
 | `ieee80211-spec-20261215-8d7682f-oep.zip` | 在 OEP 介面直接選取此 ZIP，保留壓縮格式。 |
 | `ieee80211-spec-20261215-8d7682f-claude-team.zip` | 解壓到固定資料夾，再由 Claude Code 加入本機 marketplace。 |
-| `ieee80211-spec-20261211-8d23867-cursor.zip` | 解壓後將外掛資料夾放入 Cursor 的本機外掛目錄。 |
+| `ieee80211-spec-20261215-bba974f-cursor.zip` | 解壓後將外掛資料夾放入 Cursor 的本機外掛目錄。 |
 | `ieee80211_spec.sqlite` | 放到電腦上的固定位置，供外掛查詢。 |
 
 ## 2. 放置索引
@@ -83,16 +83,16 @@ claude plugin list --json | ConvertFrom-Json |
 ## 5. 在 Cursor 安裝或更新
 
 1. 先完成第 2 節。Cursor 版會在 MCP 啟動時從 `C:\IEEE80211\index` 同步索引到本機快取。之後若替換索引，請重新啟動 Cursor，讓 MCP 重新同步。
-2. 關閉 Cursor，將 `ieee80211-spec-20261211-8d23867-cursor.zip` 解壓到暫存資料夾。打開解壓結果，找到內含 `.cursor-plugin` 和 `mcp.json` 的 `ieee80211-spec` 資料夾。
+2. 關閉 Cursor，將 `ieee80211-spec-20261215-bba974f-cursor.zip` 解壓到暫存資料夾。打開解壓結果，找到內含 `.cursor-plugin`、`mcp.json`、`rules` 與 `skills` 的 `ieee80211-spec` 資料夾。
 3. 在檔案總管的位址列輸入 `%USERPROFILE%\.cursor\plugins\local`。若資料夾尚未建立，請先建立。若已安裝舊版，先把現有的 `ieee80211-spec` 移到此外掛目錄以外備份，再將第 2 步的整個 `ieee80211-spec` 資料夾複製進來。
-4. 用 PowerShell 檢查安裝位置。以下指令應顯示版本 `0.20261211.161247`；若找不到檔案，檢查是否多複製了一層解壓資料夾。
+4. 用 PowerShell 檢查安裝位置。以下指令應顯示版本 `0.20261215.155826`；若找不到檔案，檢查是否多複製了一層解壓資料夾。
 
    ```powershell
    $plugin = Join-Path $env:USERPROFILE '.cursor\plugins\local\ieee80211-spec'
    (Get-Content -Raw -LiteralPath (Join-Path $plugin '.cursor-plugin\plugin.json') | ConvertFrom-Json).version
    ```
 
-5. 重新開啟 Cursor，在新對話中依第 6 節測試，並指定使用 **`ieee80211-spec-plugin`** 這組 MCP 工具。若同時看到 Claude Code 的 `ieee80211-spec`，可從工具呼叫紀錄辨識實際使用的伺服器。
+5. 重新開啟 Cursor，在新對話中依第 6 節測試。此版外掛附帶一律套用的規則 `rules\ieee80211-provider.mdc`：查詢 IEEE 802.11 條文、表格、限值時，Cursor 會優先使用 **`ieee80211-spec-plugin`** 這組 MCP 工具，問題中不必點名外掛或伺服器。若同時看到 Claude Code 的 `ieee80211-spec`，只有在 `ieee80211-spec-plugin` 無法使用時才會改用它；可從工具呼叫紀錄確認實際使用的伺服器。
 
 ## 6. 確認可以查詢（OEP、Claude Code 與 Cursor 通用）
 
@@ -106,7 +106,7 @@ claude plugin list --json | ConvertFrom-Json |
 
 此版團隊索引的第一筆應為 **36.3.20.4.4 Transmitter modulation accuracy (EVM) test**。兩項都成功即完成安裝。
 
-Claude Code 另可在新對話直接輸入「查詢EHT BW320 所有MCS的EVM規範」（不提外掛名稱），確認回答前有呼叫 `ieee80211-spec` 的工具，且回答引用 IEEE Std 802.11be-2024 的條款或表格。
+Claude Code 與 Cursor 另可在新對話直接輸入「查詢EHT BW320 所有MCS的EVM規範」（不提外掛名稱），確認回答前有呼叫外掛的工具（Claude Code 為 `ieee80211-spec`，Cursor 為 `ieee80211-spec-plugin`），且回答引用 IEEE Std 802.11be-2024 的條款或表格。
 
 ## 常見狀況
 

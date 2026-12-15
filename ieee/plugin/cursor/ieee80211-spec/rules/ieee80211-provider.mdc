@@ -1,0 +1,5 @@
+---
+description: Choose the Cursor-native MCP server for IEEE 802.11 standard lookups
+alwaysApply: true
+---
+For IEEE 802.11 clause, table, and limit lookups, use the Cursor plugin's MCP server `ieee80211-spec-plugin` first (provider `plugin-ieee80211-spec-ieee80211-spec-plugin`). Use the bundled ieee80211-spec skill for lookup guidance. Use the alternate `ieee80211-spec` server only if the preferred server is unavailable.
