@@ -88,8 +88,9 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
   numbers or letters are never searched alone, and an English-only query keeps every word. Remaining places go to
   vector candidates when they are set up (next item). Hits of an exact search are never changed, and the Python API
   `SpecIndex.search` stays strict by default.
-- Vector candidates (optional, source installs only; not in the exe or the plugin zips): install the extra
-  (`pip install ".[vectors]"`: numpy, onnxruntime, tokenizers) and set `IEEE80211_SPEC_VECTOR_DIR` to a vector folder
+- Vector candidates (optional; the default exe and plugin zips leave them out, see "Vector plugins" below for the
+  local vector builds): install the extra (`pip install ".[vectors]"`: numpy, onnxruntime, tokenizers) and set
+  `IEEE80211_SPEC_VECTOR_DIR` (or start the MCP server with `--vector-dir <absolute path>`) to a vector folder
   holding `model\model.onnx` and `model\tokenizer.json` (multilingual-e5-small ONNX, provided by you; nothing is
   downloaded) and `bench\vectors_full.npy` / `.json` (vectors with doc_id, kind and ref only, no standard text). Keep
   the folder outside the repository. The vectors are loaded on the first search that needs them (a few seconds,
@@ -105,6 +106,15 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
   python -m ieee80211_spec.vectors build --data-dir <data folder> --vector-dir <vector folder>
   python -m ieee80211_spec.vectors check --data-dir <data folder> --vector-dir <vector folder>
   ```
+
+- Vector plugins (this PC only): `make_bundle.ps1 -Plugin -Client claude-team|codex|cursor -DataDir <local folder>
+  -VectorDir <local folder> [-BuildPython <python with .[vectors] and PyInstaller>]` builds a `-vectors` zip whose
+  server reads the index in `-DataDir` in place (`--data-dir`, no `--index-from` copy) and gets `--vector-dir`; its exe
+  holds numpy, onnxruntime and tokenizers, never the model, the vectors or the index. Both paths must be absolute
+  paths on a local drive and are built into the zip, so it works only on this PC (or one with the same folders); do
+  not hand it out. The vectors are checked against the index before the build (it stops if they do not fit), and
+  must be rebuilt after every re-import, or every search falls back to word candidates with a note. Each AI tool's
+  server loads the vectors separately (about 0.5 GB each). Without `-VectorDir` every build is as before.
 - `toc` prints the whole list unless `--max-entries N` or `--cursor` is given; then it prints one page (default
   250 clauses, kept to about 20,000 characters by an estimate; a page holds at least one clause) ending with a cursor. The pages joined without their cursor lines
   equal the whole list.

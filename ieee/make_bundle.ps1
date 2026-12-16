@@ -51,7 +51,18 @@
 
 .PARAMETER DataDir
     Data folder holding the index to publish, to put inside the plugin (-WithIndex), or for the plugin to read
-    (-Client oep or claude-team) (default: the IEEE80211_SPEC_DATA environment variable).
+    (-Client oep or claude-team, or -VectorDir) (default: the IEEE80211_SPEC_DATA environment variable).
+
+.PARAMETER VectorDir
+    With -Plugin -Client claude-team, codex or cursor: absolute local path of the vector folder (model\ and bench\,
+    see README) for loose candidates after No match. The server reads the index in -DataDir in place (no
+    --index-from copy) and gets --vector-dir; the exe then holds numpy, onnxruntime and tokenizers, but never the
+    model, the vectors or the index. The paths are built in: for this PC (or PCs with the same local folders) only.
+    The vectors are checked against the -DataDir index before the build.
+
+.PARAMETER BuildPython
+    Python that builds the exe and checks the vectors (default: .venv). With -VectorDir it must hold the optional
+    vector packages and PyInstaller; it is not installed into.
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File make_bundle.ps1 -PublishIndex \\server\share\ieee-index -DataDir C:\ieee-data
@@ -66,11 +77,14 @@ param(
     [string]$IndexFrom = "",
     [switch]$WithIndex,
     [string]$PublishIndex = "",
-    [string]$DataDir = $env:IEEE80211_SPEC_DATA
+    [string]$DataDir = $env:IEEE80211_SPEC_DATA,
+    [string]$VectorDir = "",
+    [string]$BuildPython = ""
 )
 $ErrorActionPreference = "Stop"
 $Repo = $PSScriptRoot
 $Python = Join-Path $Repo ".venv\Scripts\python.exe"
+$BuildPy = if ($BuildPython) { $BuildPython } else { $Python }
 
 function Step([string]$Text) { Write-Host "==> $Text" -ForegroundColor Cyan }
 function Fail([string]$Text) { Write-Host "ERROR: $Text" -ForegroundColor Red; exit 1 }
@@ -82,7 +96,23 @@ function Assert-Index([string]$Path) {
 }
 
 if (-not (Test-Path $Python)) { Fail "Run setup.ps1 first: make_bundle.ps1 uses .venv to download the wheels." }
-if ($Plugin -and $Client -notin "claude", "claude-team", "oep" -and -not $IndexFrom -and -not $WithIndex) {
+if ($BuildPython -and -not (Test-Path $BuildPython)) { Fail "No Python at -BuildPython $BuildPython." }
+if ($VectorDir) {
+    # Checked before anything is built or copied: the paths go into the plugin as they are.
+    if (-not $Plugin -or $Client -notin "claude-team", "codex", "cursor") {
+        Fail "-VectorDir is for -Plugin -Client claude-team, codex or cursor."
+    }
+    if ($WithIndex -or $IndexFrom) { Fail "-VectorDir reads -DataDir in place: it does not take -WithIndex or -IndexFrom." }
+    foreach ($path in @($VectorDir, $DataDir)) {
+        if ($path -notmatch '^[A-Za-z]:[\\/]') {
+            Fail "-VectorDir and -DataDir must be absolute paths on a local drive of this PC (e.g. C:\IEEE80211), not '$path'."
+        }
+    }
+    if (-not (Test-Path (Join-Path $VectorDir "model")) -or -not (Test-Path (Join-Path $VectorDir "bench"))) {
+        Fail "No model\ and bench\ in -VectorDir $VectorDir."
+    }
+}
+if ($Plugin -and $Client -notin "claude", "claude-team", "oep" -and -not $IndexFrom -and -not $WithIndex -and -not $VectorDir) {
     Fail "Give -IndexFrom <shared index folder> (the $Client plugin copies the index from it), or -WithIndex."
 }
 if ($IndexFrom -and -not ($Plugin -and $Client -notin "claude", "claude-team", "oep")) {
@@ -98,8 +128,8 @@ if ($WithIndex) {
     if (-not (Test-Path $bundledIndex)) { Fail "No index at $bundledIndex." }
     Assert-Index $bundledIndex  # fail before the long build; the copy in the plugin is checked again below
 }
-$readDataDir = ""  # with -Client oep or claude-team: full path of the data folder the plugin's server reads (--data-dir)
-if ($Client -in "oep", "claude-team") {
+$readDataDir = ""  # with -Client oep or claude-team, or -VectorDir: data folder the plugin's server reads (--data-dir)
+if ($Client -in "oep", "claude-team" -or $VectorDir) {
     if (-not $Plugin) { Fail "-Client $Client is for -Plugin." }
     if ($WithIndex) { Fail "-Client $Client does not take -WithIndex: the plugin reads the index in -DataDir in place." }
     if (-not $DataDir) { Fail "Give -DataDir (or set IEEE80211_SPEC_DATA): the $Client plugin reads the index in it." }
@@ -107,6 +137,14 @@ if ($Client -in "oep", "claude-team") {
     if (-not (Test-Path $readIndex)) { Fail "No index at $readIndex." }
     Assert-Index $readIndex
     $readDataDir = (Resolve-Path $DataDir).Path
+}
+$vectorDirFull = ""  # with -VectorDir: the vector folder the plugin's server gets (--vector-dir)
+if ($VectorDir) {
+    $vectorDirFull = (Resolve-Path $VectorDir).Path
+    Step "Checking the vectors against the index (with $BuildPy)"
+    $env:PYTHONPATH = Join-Path $Repo "src"
+    & $BuildPy -X utf8 -m ieee80211_spec.vectors check --data-dir $readDataDir --vector-dir $vectorDirFull
+    if ($LASTEXITCODE -ne 0) { Fail "The vectors in $vectorDirFull do not fit the index in $readDataDir (see above)." }
 }
 if ($IndexFrom -and -not (Test-Path (Join-Path $IndexFrom "ieee80211_spec.sqlite"))) {
     Write-Host "Warning: no ieee80211_spec.sqlite in $IndexFrom from this PC; the plugin reports it until it is there." `
@@ -117,9 +155,10 @@ if (-not $commit) { $commit = "nogit" }
 $dirty = (& git -C $Repo status --porcelain -- . 2>$null)
 if ($dirty) { Write-Host "Warning: the working tree has uncommitted changes; the zip contains them." -ForegroundColor Yellow }
 
-function Build-Exe([string]$Name, [string]$Entry, [string[]]$Excludes, [string]$Dist) {
-    & $Python -m PyInstaller --version *> $null
+function Build-Exe([string]$Name, [string]$Entry, [string[]]$Excludes, [string]$Dist, [string[]]$Extra = @()) {
+    & $BuildPy -m PyInstaller --version *> $null
     if ($LASTEXITCODE -ne 0) {
+        if ($BuildPython) { Fail "No PyInstaller in -BuildPython $BuildPython (it is not installed into)." }
         Step "Installing PyInstaller into .venv"
         & $Python -m pip install --disable-pip-version-check -q "pyinstaller==6.22.3"
         if ($LASTEXITCODE -ne 0) { Fail "Cannot install PyInstaller." }
@@ -129,8 +168,8 @@ function Build-Exe([string]$Name, [string]$Entry, [string[]]$Excludes, [string]$
     $excludeArgs = @($Excludes | ForEach-Object { "--exclude-module"; $_ })
     # The search term file is read next to terms.py (ieee80211_spec\ in the exe's _internal folder).
     $terms = Join-Path $Repo "src\ieee80211_spec\search_terms.json"
-    & $Python -m PyInstaller --noconfirm --clean --log-level WARN --onedir --console --name $Name `
-        --paths (Join-Path $Repo "src") @excludeArgs --add-data "$terms;ieee80211_spec" --distpath $Dist `
+    & $BuildPy -m PyInstaller --noconfirm --clean --log-level WARN --onedir --console --name $Name `
+        --paths (Join-Path $Repo "src") @excludeArgs @Extra --add-data "$terms;ieee80211_spec" --distpath $Dist `
         --workpath (Join-Path $work "build") --specpath $work (Join-Path $Repo "packaging\$Entry")
     if ($LASTEXITCODE -ne 0) { Fail "PyInstaller failed for $Name." }
     if (-not (Test-Path (Join-Path $Dist "$Name\_internal\ieee80211_spec\search_terms.json"))) {
@@ -142,11 +181,23 @@ function Build-Exe([string]$Name, [string]$Entry, [string[]]$Excludes, [string]$
 # (about 0.3 s of the exe's start-up).
 # numpy, onnxruntime, tokenizers: optional vector candidates (vectors.py, ".[vectors]"), for source installs only;
 # vectors.py imports them lazily, so the exe reports them as not installed.
+# With -VectorDir the server exe keeps them (the onnxruntime hook adds its DLLs); vectors.py imports them inside
+# functions, so they are named as hidden imports, and onnxruntime's tools / training / model-conversion parts, which
+# inference does not use, are left out.
 $OptionalExcludes = @("numpy", "onnxruntime", "tokenizers")
-$ServerExcludes = @("mcp.cli", "pdfplumber", "pdfminer", "PIL", "pypdfium2", "setuptools") + $OptionalExcludes
+$ServerExcludes = @("mcp.cli", "pdfplumber", "pdfminer", "PIL", "pypdfium2", "setuptools")
+$ServerExtra = @()
+if ($VectorDir) {
+    $ServerExcludes += @("onnxruntime.training", "onnxruntime.tools", "onnxruntime.transformers",
+        "onnxruntime.quantization")
+    $ServerExtra = @("--hidden-import", "numpy", "--hidden-import", "onnxruntime", "--hidden-import", "tokenizers")
+} else {
+    $ServerExcludes += $OptionalExcludes
+}
 
 $suffix = if ($Plugin -and $Client -eq "claude") { "-plugin" } elseif ($Plugin) { "-$Client" } elseif ($Exe) { "-exe" } else { "" }
 if ($WithIndex) { $suffix += "-index" }
+if ($VectorDir) { $suffix += "-vectors" }
 $name = "ieee80211-spec-$(Get-Date -Format yyyyMMdd)-$commit$suffix"
 $stage = Join-Path $OutDir $name
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
@@ -192,12 +243,17 @@ if ($Plugin) {
         }
         if ($WithIndex) {
             Set-Placeholder (Join-Path $pluginDir $layout[2]) '"--index-from", "__INDEX_FROM__"' '"--bundled-index"'
+        } elseif ($VectorDir) {
+            # The index in -DataDir is read in place (no copy at start) and the vector folder named explicitly.
+            $vectorArgs = '"--data-dir", ' + (ConvertTo-Json $readDataDir) + ', "--vector-dir", ' +
+                (ConvertTo-Json $vectorDirFull)
+            Set-Placeholder (Join-Path $pluginDir $layout[2]) '"--index-from", "__INDEX_FROM__"' $vectorArgs
         } else {
             $indexFromJson = ConvertTo-Json $IndexFrom
             Set-Placeholder (Join-Path $pluginDir $layout[2]) '"__INDEX_FROM__"' $indexFromJson
         }
     }
-    Build-Exe "ieee80211-spec-mcp" "server_entry.py" $ServerExcludes $pluginDir
+    Build-Exe "ieee80211-spec-mcp" "server_entry.py" $ServerExcludes $pluginDir $ServerExtra
     $now = Get-Date
     $version = "0.$($now.ToString('yyyyMMdd')).$([int]$now.ToString('HHmmss'))"
     Set-Placeholder (Join-Path $pluginDir $layout[1]) '"version": "0\.0\.0"' "`"version`": `"$version`""
@@ -228,6 +284,7 @@ if ($Plugin) {
         $manifest = [IO.File]::ReadAllText($manifestPath) | ConvertFrom-Json
         $manifest.PSObject.Properties.Remove("userConfig")
         $serverArgs = if ($WithIndex) { @("--bundled-index") } else { @("--data-dir", $readDataDir) }
+        if ($VectorDir) { $serverArgs += @("--vector-dir", $vectorDirFull) }
         $manifest.mcpServers."ieee80211-spec".args = [string[]]$serverArgs
         [IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 10),
             (New-Object Text.UTF8Encoding($false)))
@@ -260,6 +317,11 @@ if ($Plugin) {
 $forbidden = Get-ChildItem $stage -Recurse -File -Force |
     Where-Object { $_.Extension -in ".pdf", ".sqlite", ".sqlite3", ".db" -and $_.FullName -ne $allowedIndex }
 if ($forbidden) { Fail "The bundle must not contain IEEE material: $($forbidden.FullName -join ', ')" }
+# The model and the vectors stay in the vector folder (-VectorDir); none goes into any zip. Checked by the vector
+# folder's file names: package data (onnxruntime samples, numpy test files) may use the same extensions.
+$vectorFiles = Get-ChildItem $stage -Recurse -File -Force |
+    Where-Object { $_.Name -in "model.onnx", "tokenizer.json" -or $_.Name -like "vectors_full*" }
+if ($vectorFiles) { Fail "The bundle must not contain the model or vectors: $($vectorFiles.FullName -join ', ')" }
 
 Step "Writing the zip"
 $zip = "$stage.zip"

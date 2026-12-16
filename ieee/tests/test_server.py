@@ -432,6 +432,22 @@ def test_unfilled_plugin_variable_stops_the_server(arguments: list[str], tmp_pat
     assert not list(tmp_path.iterdir())
 
 
+def test_vector_dir_argument_sets_the_folder_for_this_server(data_dir: Path, tmp_path: Path,
+                                                            monkeypatch: pytest.MonkeyPatch,
+                                                            capsys: pytest.CaptureFixture[str]) -> None:
+    """--vector-dir takes an absolute path only and points this server's searches to it, not depending on the
+    environment the AI tool starts it with."""
+    monkeypatch.setenv(server_module.VECTOR_DIR_ENV, "set by the AI tool")  # restored after the test
+    for wrong in ("vectors", "${CLAUDE_PLUGIN_DATA}"):
+        with pytest.raises(SystemExit) as stopped:
+            server_module.main(["--vector-dir", wrong, "--check", "--data-dir", str(data_dir)])
+        assert stopped.value.code == 2 and "absolute path" in capsys.readouterr().err
+    assert os.environ[server_module.VECTOR_DIR_ENV] == "set by the AI tool"
+    folder = str(tmp_path / "vectors")
+    assert server_module.main(["--vector-dir", folder, "--check", "--data-dir", str(data_dir)]) == 0
+    assert os.environ[server_module.VECTOR_DIR_ENV] == folder
+
+
 def test_bundled_index_is_found_next_to_the_program(data_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
                                                     capsys: pytest.CaptureFixture[str]) -> None:
     """--bundled-index serves <plugin>/index next to the program's folder, whatever folder the AI tool starts it in."""

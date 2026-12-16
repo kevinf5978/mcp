@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import io
 import logging
+import os
 import sys
 import threading
 from collections.abc import Callable
@@ -34,6 +35,7 @@ from ieee80211_spec.session_context import hook_output
 from ieee80211_spec.store import (MAX_SEARCH_LIMIT, MIN_PAGE_CHARS, TOC_PAGE_CHARS, TOC_PAGE_ENTRIES, SpecError,
                                   SpecIndex, page_text)
 from ieee80211_spec.sync import SyncResult, SyncState, index_problem, sync_index
+from ieee80211_spec.vectors import VECTOR_DIR_ENV
 
 LOGGER = logging.getLogger(__name__)
 SERVER_NAME = "ieee80211-spec"
@@ -349,6 +351,20 @@ def _sync_for_hook(source_folder: str, data_dir: str | None) -> int:
     return 0
 
 
+def _use_vector_dir(parser: argparse.ArgumentParser, folder: str | None) -> None:
+    """Point this server's searches to the vector folder of --vector-dir (whatever environment the AI tool passes).
+
+    Args:
+        parser: The argument parser, to stop with a usage error.
+        folder: Value of --vector-dir, or None (then the environment decides, as before).
+    """
+    if folder is None:
+        return
+    if folder.startswith("${") or not Path(folder).is_absolute():
+        parser.error("--vector-dir must be the absolute path of a folder on this PC.")
+    os.environ[VECTOR_DIR_ENV] = folder  # read by vectors.vector_dir() on each search
+
+
 def main(argv: list[str] | None = None) -> int:
     """Start the server on stdio.
 
@@ -375,7 +391,11 @@ def main(argv: list[str] | None = None) -> int:
                         help="for the packaged exe in a plugin: serve the index inside the plugin "
                              "(index\\ieee80211_spec.sqlite next to the folder holding this program), as "
                              "make_bundle.ps1 -WithIndex builds it")
+    parser.add_argument("--vector-dir", metavar="FOLDER",
+                        help=f"absolute path of the local vector folder for loose candidates after No match (sets "
+                             f"${VECTOR_DIR_ENV} for this server; needs the optional vector packages, see README)")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+    _use_vector_dir(parser, args.vector_dir)
     if args.session_context:
         print(hook_output())
         return 0
