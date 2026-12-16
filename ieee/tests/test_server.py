@@ -103,6 +103,8 @@ def test_tools_return_the_cli_text(data_dir: Path) -> None:
          ["get-clause", "11zz", "9.2", "--max-chars", "500"]),
         ("get_table", {"spec": "11zz", "table": "9-7"}, ["get-table", "11zz", "9-7"]),
         ("search_spec", {"query": "spectral mask", "limit": 1}, ["search", "spectral", "mask", "--limit", "1"]),
+        ("search_spec", {"query": "頻譜遮罩", "limit": 1}, ["search", "頻譜遮罩", "--limit", "1"]),
+        ("search_spec", {"query": "頻譜遮罩", "expand": False}, ["search", "頻譜遮罩", "--strict"]),
     ]
     for tool, arguments, cli_args in pairs:
         assert ok(mcp_server, tool, arguments) == run_cli(data_dir, *cli_args), tool

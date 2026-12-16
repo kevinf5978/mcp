@@ -29,6 +29,9 @@ and PDF page. The server's instructions carry the full answering rules; this is 
    - `search_spec` with 2-5 English keywords in the standard's terms; every word must occur. Translate Chinese or
      shorthand first: EVM -> "transmitter constellation error" / "relative constellation error", preamble puncturing
      -> "punctured", "11ax" -> HE (clause 27), "11be" -> EHT (802.11be-2024 clause 36), units as printed ("µs").
+     A few known terms (EVM, SEM, CFO, RX sensitivity and their Chinese names) are also searched in the standard's
+     wording; the answer lists them at the top. Other words, Chinese included, must occur as typed; give the
+     standard with `spec`, not in the query.
    - `get_toc` with a clause prefix and depth to browse, or go straight to a clause or table number you know.
 3. Read the source: `get_clause` (follow the cursor while the answer says it is incomplete) and `get_table`
    (read its notes and any same-numbered parts it points to).

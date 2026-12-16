@@ -121,3 +121,16 @@ $env:IEEE80211_SPEC_DATA = "C:\path\to\ieee80211-spec-data"
     11be 0 張（第 42 輪子代理審查以全頁掃描確認；17-19 的腳註字母與內文之間沒有空格）。
 - 用 3.5b 修正前的程式與索引跑同一組題，G05（E-1）、G21（clause 1）、G22（Table 10-10）、G23（E-4）、G24（重號）、G25（4.3.16a）都會失敗，
   題組能抓到這些回歸。
+
+## 6. 術語擴展（2026-12-16，Phase 1）
+
+CLI `search` 與 MCP `search_spec` 預設會擴展 `src/ieee80211_spec/search_terms.json` 裡的已知術語（EVM、SEM、CFO、
+RX sensitivity 與其中文名）；`SpecIndex.search()` 預設仍是原本的嚴格搜尋。題組檔記錄的 `cli_zh` / `agent_en` 結果
+（含 `no_match`、`absent`）**一律是嚴格搜尋的基準，不因擴展而改期望值**。擴展另外驗：
+
+- `test_agent_english_search_expanded`：`agent_en` 每筆正向 `expect`（42 筆）在擴展模式下仍要在前 5 筆。
+  `absent` 與 `no_match` 只描述嚴格搜尋，擴展後找到算改善，不算失敗（例：G28「HE-MCS 11 EVM」）。
+- `test_chinese_terms_expanded`：中文名 / 縮寫（`EVM 限制`、`最低靈敏度`、`頻譜遮罩`、`中心頻率誤差` 等）要找到同主題英文查詢
+  找到的條文或表格，且嚴格搜尋的結果都在擴展結果裡。題目寫在 `tests/test_golden_retrieval.py` 的 `EXPANDED_CHINESE`
+  （不改題組檔格式）。
+- 未對應的詞照原樣必須出現：「11be EVM 限制」不帶 `--spec` 時 11be 是必要詞，多半沒有結果；請用 `--spec 11be` 查「EVM 限制」。

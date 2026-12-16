@@ -127,10 +127,15 @@ function Build-Exe([string]$Name, [string]$Entry, [string[]]$Excludes, [string]$
     $work = Join-Path ([IO.Path]::GetTempPath()) "ieee80211-spec-build-$PID"
     Step "Building $Name.exe (PyInstaller, one folder)"
     $excludeArgs = @($Excludes | ForEach-Object { "--exclude-module"; $_ })
+    # The search term file is read next to terms.py (ieee80211_spec\ in the exe's _internal folder).
+    $terms = Join-Path $Repo "src\ieee80211_spec\search_terms.json"
     & $Python -m PyInstaller --noconfirm --clean --log-level WARN --onedir --console --name $Name `
-        --paths (Join-Path $Repo "src") @excludeArgs --distpath $Dist --workpath (Join-Path $work "build") `
-        --specpath $work (Join-Path $Repo "packaging\$Entry")
+        --paths (Join-Path $Repo "src") @excludeArgs --add-data "$terms;ieee80211_spec" --distpath $Dist `
+        --workpath (Join-Path $work "build") --specpath $work (Join-Path $Repo "packaging\$Entry")
     if ($LASTEXITCODE -ne 0) { Fail "PyInstaller failed for $Name." }
+    if (-not (Test-Path (Join-Path $Dist "$Name\_internal\ieee80211_spec\search_terms.json"))) {
+        Fail "$Name.exe was built without ieee80211_spec\search_terms.json."
+    }
     Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
 }
 # setuptools: the server never imports it, but once collected PyInstaller's runtime hook imports it at every start

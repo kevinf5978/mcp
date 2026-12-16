@@ -23,6 +23,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from ieee80211_spec import terms
+
 if TYPE_CHECKING:
     from ieee80211_spec.document import SpecDocument
 
@@ -188,11 +190,13 @@ class SearchPage:
         hits: Hits on this page, best first.
         first_number: Rank of the first hit (1-based).
         next_cursor: Cursor for the next page, or None when there are no more hits.
+        notes: How known terms were expanded (terms.Expansion.notes); empty for a search of the words as typed.
     """
 
     hits: list[SearchHit]
     first_number: int
     next_cursor: str | None
+    notes: tuple[str, ...] = ()
 
 
 def remove_leftover(path: Path) -> bool:
@@ -431,6 +435,31 @@ def build_fts_query(query: str) -> str:
     if not words:
         raise SpecError("The search needs at least one word, for example: search \"transmit spectral mask\".")
     return " ".join(f'"{word}"' for word in words)
+
+
+def search_query(query: str, expand: bool) -> tuple[str, tuple[str, ...]]:
+    """Turn free text into the FTS5 query of a search, with known terms expanded on request.
+
+    Args:
+        query: Search words as typed.
+        expand: Expand known terms (terms.expand_query()); a query without one gives the same text as without.
+
+    Returns:
+        (FTS5 query text, expansion notes; no notes when nothing was expanded).
+
+    Raises:
+        SpecError: When the query contains no word characters, or the term file cannot be used (the message says to
+            correct it or to search the words as typed; it quotes no query text).
+    """
+    if expand:
+        try:
+            expansion = terms.expand_query(query)
+        except terms.TermsError as error:
+            raise SpecError(f"The search term file {terms.TERMS_FILE} {error}. Correct the file, or search the words "
+                            "as typed: CLI search --strict, MCP search_spec with expand false.") from None
+        if expansion:
+            return expansion.fts_query, expansion.notes
+    return build_fts_query(query), ()
 
 
 def _scope_token(*parts: str) -> str:
@@ -759,7 +788,8 @@ class SpecIndex:
         return TableRecord(resolved, row[0], row[1], row[2], json.loads(row[3]), json.loads(row[4]),
                            json.loads(row[5]), json.loads(row[6]), others)
 
-    def search(self, query: str, doc_id: str | None = None, limit: int = 10, cursor: str | None = None) -> SearchPage:
+    def search(self, query: str, doc_id: str | None = None, limit: int = 10, cursor: str | None = None,
+               expand: bool = False) -> SearchPage:
         """Full-text search over clause bodies and tables (BM25, titles weighted higher, stable tie order).
 
         Args:
@@ -767,14 +797,17 @@ class SpecIndex:
             doc_id: Restrict to one standard (or a unique part of its designation).
             limit: Maximum hits per page (1-50).
             cursor: Cursor from the previous page of the same search, or None for the first page.
+            expand: Also search known terms (search_terms.json) in the standard's wording (terms.expand_query()).
+                A query without a known term is searched as typed either way, with the same cursors.
 
         Returns:
-            One page of hits with the cursor for the next page.
+            One page of hits with the cursor for the next page, and the expansion notes.
 
         Raises:
-            SpecError: For an empty query, an unknown standard, or a cursor from another search or index version.
+            SpecError: For an empty query, an unknown standard, a cursor from another search or index version, or
+                (with expand) an unusable term file.
         """
-        fts_query = build_fts_query(query)
+        fts_query, notes = search_query(query, expand)
         resolved = self.resolve_doc_id(doc_id) if doc_id else ""
         page_size = max(1, min(limit, MAX_SEARCH_LIMIT))
         sql = (
@@ -796,4 +829,4 @@ class SpecIndex:
             for hit_doc, kind, ref, title, snippet in rows[:page_size]
         ]
         next_cursor = f"{token}:{offset + page_size}" if len(rows) > page_size else None
-        return SearchPage(hits, offset + 1, next_cursor)
+        return SearchPage(hits, offset + 1, next_cursor, notes)

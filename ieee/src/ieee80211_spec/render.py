@@ -148,12 +148,17 @@ def render_hits(page: SearchPage) -> str:
         page: Result of SpecIndex.search().
 
     Returns:
-        Numbered hits with snippets and a continuation hint, or a hint when nothing matched.
+        Numbered hits with snippets and a continuation hint, or a hint when nothing matched; after known terms were
+        expanded, first a short list of what was searched.
     """
+    expanded = ""
+    if page.notes:
+        expanded = "\n".join(["Searched known terms also in the standard's wording (search_terms.json):",
+                              *(f"- {note}" for note in page.notes)]) + "\n\n"
     if not page.hits:
-        return ("No match: no clause or table contains every word. This does not show the standard lacks the topic; "
-                "try fewer or other English keywords (2-5), for example: spectral mask 2.4 GHz.")
-    blocks = []
+        return expanded + ("No match: no clause or table contains every word. This does not show the standard lacks "
+                           "the topic; try fewer or other English keywords (2-5), for example: spectral mask 2.4 GHz.")
+    blocks = [expanded.removesuffix("\n")] if expanded else []
     for number, hit in enumerate(page.hits, start=page.first_number):
         label = "clause" if hit.kind == "clause" else "Table"
         blocks.append(f"{number}. {hit.doc_id}, {label} {hit.ref} {hit.title}\n   {hit.snippet.replace(chr(10), ' ')}")

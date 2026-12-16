@@ -113,11 +113,15 @@ def build_parser() -> argparse.ArgumentParser:
     table.add_argument("spec")
     table.add_argument("table", help="table number, e.g. 27-56")
 
-    search = commands.add_parser("search", help="full-text search (2-5 English keywords; all must occur)")
+    search = commands.add_parser("search", help="full-text search: every word must occur; for a known term of "
+                                                "search_terms.json (EVM, SEM, CFO, RX sensitivity and their Chinese "
+                                                "names) one of its wordings must occur; give the standard with --spec")
     search.add_argument("query", nargs="+")
     search.add_argument("--spec", help="restrict to one standard")
     search.add_argument("--limit", type=int, default=10, help="hits per page (1-50, default 10)")
     search.add_argument("--cursor", help="cursor printed at the end of the previous page of the same search")
+    search.add_argument("--strict", action="store_true",
+                        help="search only the words as typed (no expansion of known terms from search_terms.json)")
 
     for name, help_text in (("limits-check", "validate the limits sources, verifications and coverage"),
                             ("limits-export", "write the limits dataset JSON (draft, or --release)")):
@@ -246,7 +250,7 @@ def run_query(args: argparse.Namespace, index: SpecIndex) -> str:
         return render_clause(record, body_page, next_cursor)
     if args.command == "get-table":
         return render_table(index.get_table(args.spec, args.table))
-    return render_hits(index.search(" ".join(args.query), args.spec, args.limit, args.cursor))
+    return render_hits(index.search(" ".join(args.query), args.spec, args.limit, args.cursor, expand=not args.strict))
 
 
 def main(argv: list[str] | None = None) -> int:

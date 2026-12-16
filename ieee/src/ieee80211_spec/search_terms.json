@@ -1,0 +1,43 @@
+{
+  "format": "ieee80211-spec search terms 1",
+  "about": "Search term expansion for search / search_spec (see src/ieee80211_spec/terms.py and README 'Search terms'). Each term: aliases are what users type (Chinese, abbreviations, common English; letters match whole words in any case, Chinese also inside longer Chinese text, spaces between Chinese and letters optional); search lists the standard's own wording, searched as phrases. A matched alias is searched as typed OR any search phrase; every other word of the query stays required. Search phrases are not expanded again. An alias may belong to one term only. Keep aliases narrow: a broad alias (for example a single word like 限制 or 上限) would widen every search that contains it.",
+  "terms": [
+    {
+      "id": "evm",
+      "aliases": ["EVM", "error vector magnitude", "誤差向量幅度", "發射端誤差向量幅度", "發射誤差向量幅度", "误差向量幅度",
+                  "发射端误差向量幅度", "EVM 限制", "EVM 上限", "誤差向量幅度 上限", "誤差向量幅度 限制",
+                  "發射端誤差向量幅度 上限", "發射端誤差向量幅度 限制", "發射誤差向量幅度 上限", "發射誤差向量幅度 限制"],
+      "search": ["transmitter constellation error", "relative constellation error", "error vector magnitude", "EVM"]
+    },
+    {
+      "id": "rx_sensitivity",
+      "aliases": ["RX sensitivity", "receiver sensitivity", "receive sensitivity", "接收靈敏度", "最低靈敏度", "最小靈敏度",
+                  "接收端靈敏度", "接收灵敏度", "最低灵敏度", "最小灵敏度"],
+      "search": ["receiver minimum input sensitivity", "minimum input sensitivity",
+                 "receiver minimum input level sensitivity", "minimum input level sensitivity"]
+    },
+    {
+      "id": "spectral_mask",
+      "aliases": ["SEM", "spectrum emission mask", "spectral emission mask", "頻譜遮罩", "發射頻譜遮罩", "頻譜模板", "频谱遮罩",
+                  "频谱模板"],
+      "search": ["transmit spectral mask", "spectral mask"]
+    },
+    {
+      "id": "center_frequency_tolerance",
+      "aliases": ["center frequency error", "中心頻率誤差", "中心頻率容差", "頻率容差", "中心频率误差", "中心频率容差", "频率容差"],
+      "search": ["transmit center frequency tolerance", "center frequency tolerance"]
+    },
+    {
+      "id": "cfo",
+      "note": "Carrier frequency offset. Related to, but not the same as, the transmit center frequency tolerance: not mapped to it.",
+      "aliases": ["CFO", "carrier frequency offset", "載波頻率偏移", "载波频率偏移"],
+      "search": ["carrier frequency offset", "CFO"]
+    },
+    {
+      "id": "residual_cfo",
+      "note": "Kept apart from cfo so that residual CFO keeps its meaning (the residual offset after pre-correction).",
+      "aliases": ["residual CFO", "residual carrier frequency offset", "殘餘 CFO", "殘餘載波頻率偏移", "残余 CFO", "残余载波频率偏移"],
+      "search": ["residual CFO", "residual carrier frequency offset"]
+    }
+  ]
+}

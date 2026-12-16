@@ -47,7 +47,9 @@ ieee80211-spec list-specs
 ieee80211-spec toc 802.11-2024 --clause 27.3.21 --depth 5
 ieee80211-spec get-clause 802.11-2024 27.3.21.4.3          # long clauses: --max-chars / --cursor
 ieee80211-spec get-table 11be 36-65
-ieee80211-spec search spectral mask 2.4 GHz --spec 11be      # 2-5 English keywords, all must occur
+ieee80211-spec search spectral mask 2.4 GHz --spec 11be      # 2-5 keywords, every word must occur
+ieee80211-spec search EVM 限制 --spec 11be                    # known terms also in the standard's wording (Table 36-65)
+ieee80211-spec search 頻譜遮罩 --strict                        # only the words as typed (no expansion)
 ieee80211-spec get-clause 11be B                              # an annex by its letter
 ```
 
@@ -55,6 +57,21 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
 - Every answer starts with the standard, clause / table number and the PDF page plus printed page.
 - Long answers end with a cursor (`get-clause --cursor`, `search --cursor`). A cursor only works for the same
   clause or search and the same index; after a re-import, repeat the request without it.
+- Search terms (Chinese and abbreviations): `search` (and MCP `search_spec`, unless `expand` is false) also searches
+  the known terms of `src/ieee80211_spec/search_terms.json` in the standard's wording, and lists what it searched at
+  the top of the answer. Each known term needs one of its wordings to occur; every other word must occur as typed.
+  For example `EVM 限制` / `EVM限制` / `誤差向量幅度上限` -> transmitter / relative constellation error;
+  `接收靈敏度` / `最低靈敏度` / `RX sensitivity` -> receiver minimum input (level) sensitivity; `頻譜遮罩` / `SEM` -> transmit
+  spectral mask; `中心頻率誤差` / `頻率容差` -> transmit center frequency tolerance; `CFO` -> carrier frequency offset
+  (`residual CFO` stays residual CFO; CFO is not mapped to the frequency tolerance). The term as typed stays one of
+  the choices, so the expanded search finds everything the strict one does. Every other word, Chinese included, must
+  still occur as typed: name the standard with `--spec 11be`, not by typing "11be" into the query. `--strict` (MCP
+  `expand` false) searches only the words as typed; a query without a known term gives the same answer and cursor
+  either way. To add a term, edit the JSON (UTF-8): `aliases` are what users type (letters match whole words in any
+  case; Chinese also inside longer Chinese text; spaces next to Chinese are optional), `search` the standard's
+  phrases. Keep aliases narrow (no single generic word such as 限制). An invalid file stops expanded searches with the
+  place of the problem; strict searches keep working. The file is read again when it changes and is built into the
+  exe (make_bundle.ps1).
 - `toc` prints the whole list unless `--max-entries N` or `--cursor` is given; then it prints one page (default
   250 clauses, kept to about 20,000 characters by an estimate; a page holds at least one clause) ending with a cursor. The pages joined without their cursor lines
   equal the whole list.
@@ -299,8 +316,8 @@ After a corrected or new standard, or a code change in how PDFs are read, the ma
   standard it amends is stated on its title page.
 - `search` lists only clauses and tables that contain every word. No match does not show that the standard
   lacks the topic: try fewer or other words, in the standard's own terms (it writes "transmitter constellation
-  error", rarely "EVM"; "punctured", not "preamble puncturing"). Chinese words never match. Type units as printed
-  ("µs", not "us").
+  error", rarely "EVM"; "punctured", not "preamble puncturing"). Chinese words match only as the known terms of
+  `search_terms.json` (see Commands); other Chinese words never match. Type units as printed ("µs", not "us").
 
 ## Checks
 

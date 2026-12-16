@@ -4,7 +4,9 @@ The file format is checked always. The questions run only when IEEE80211_SPEC_DA
 index holds the documents listed in the file with the same SHA-256; otherwise they are skipped. Each question
 records separately what a Chinese query typed directly into the CLI returns (cli_zh) and what the English keyword
 searches an agent sends return (agent_en); lookups check pages, structure, numbers, short condition fragments and
-hashes of longer excerpts. Format and rules: docs/RETRIEVAL_GOLDEN_SET.md.
+hashes of longer excerpts. Both are recorded for the strict search (SpecIndex.search() default); the searches with
+known terms expanded (the CLI and MCP default) are checked separately: every expected English hit stays in the first
+five, and the Chinese names of known terms find their clause or table. Format and rules: docs/RETRIEVAL_GOLDEN_SET.md.
 """
 from __future__ import annotations
 
@@ -481,6 +483,29 @@ CLI_ZH = [pytest.param(question["cli_zh"], id=question["id"])
           for question in GOLDEN["questions"] if "cli_zh" in question]
 AGENT_EN = [pytest.param(search, id=f"{question['id']}-{number}")
             for question in GOLDEN["questions"] for number, search in enumerate(question["agent_en"], start=1)]
+# English searches with expected hits, checked again with known terms expanded.
+AGENT_EN_FOUND = [pytest.param(search, id=f"{question['id']}-{number}")
+                  for question in GOLDEN["questions"] for number, search in enumerate(question["agent_en"], start=1)
+                  if isinstance(search["expect"], list) and search["expect"]]
+# Known terms typed in Chinese or as abbreviations (search_terms.json), expected where the golden file's English
+# search for the same topic finds it (G16, G17, G12, G28 and docs/RETRIEVAL_GOLDEN_SET.md).
+EXPANDED_CHINESE = [
+    pytest.param("802.11be", "EVM 限制", ["table 36-65"], id="11be-EVM-limit"),
+    pytest.param("802.11be", "EVM限制", ["table 36-65"], id="11be-EVM-limit-joined"),
+    pytest.param("802.11be", "EVM 上限", ["table 36-65"], id="11be-EVM-max"),
+    pytest.param("802.11be", "誤差向量幅度", ["table 36-65"], id="11be-EVM-zh"),
+    pytest.param("802.11be", "發射端誤差向量幅度上限", ["table 36-65"], id="11be-TX-EVM-max-zh"),
+    pytest.param("802.11be", "發射誤差向量幅度限制", ["table 36-65"], id="11be-TX-EVM-limit-zh"),
+    pytest.param("802.11be", "誤差向量幅度 上限", ["table 36-65"], id="11be-EVM-max-zh-spaced"),
+    pytest.param("802.11-2024", "VHT 最低靈敏度", ["clause 21.3.18.1"], id="VHT-sensitivity-zh"),
+    pytest.param("802.11-2024", "HE 接收靈敏度", ["clause 27.3.22.1"], id="HE-sensitivity-zh"),
+    pytest.param("802.11be", "EHT RX sensitivity", ["clause 36.3.21.2"], id="EHT-sensitivity-abbr"),
+    pytest.param("802.11be", "最低靈敏度", ["table 36-67"], id="EHT-sensitivity-table-zh"),
+    pytest.param("802.11-2024", "HE 頻譜遮罩 2.4 GHz", ["clause 27.3.21.1"], id="HE-mask-zh"),
+    pytest.param("802.11-2024", "HE 中心頻率誤差", ["clause 27.3.21.3"], id="HE-center-frequency-zh"),
+    pytest.param("802.11be", "中心頻率容差", ["clause 36.3.20.3"], id="EHT-center-frequency-zh"),
+    pytest.param("802.11be", "residual CFO 350 Hz", ["clause 36.3.16.3"], id="EHT-residual-CFO"),
+]
 LOOKUPS = [pytest.param(lookup, id=f"{question['id']}-{number}")
            for question in GOLDEN["questions"] for number, lookup in enumerate(question["lookups"], start=1)]
 CONTENT_CHECKS = [pytest.param(lookup, key, id=f"{question['id']}-{number}-{key}")
@@ -537,6 +562,28 @@ def test_agent_english_search(index: SpecIndex, search: dict[str, Any]) -> None:
     """An English keyword search returns what the golden file records in the first five hits."""
     hits = index.search(search["query"], search["spec"], limit=TOP).hits
     compare_hits([f"{hit.kind} {hit.ref}" for hit in hits], search)
+
+
+@pytest.mark.parametrize("search", AGENT_EN_FOUND)
+def test_agent_english_search_expanded(index: SpecIndex, search: dict[str, Any]) -> None:
+    """With known terms expanded (the CLI and MCP default), every expected hit of an English search stays in the
+    first five. The golden file records the strict search; absent and no_match describe that search only."""
+    hits = index.search(search["query"], search["spec"], limit=TOP, expand=True).hits
+    found = [f"{hit.kind} {hit.ref}" for hit in hits]
+    missing = [ref for ref in search["expect"] if ref not in found]
+    assert not missing, f"not in the first {TOP} hits with expansion: {missing}; got {found}"
+
+
+@pytest.mark.parametrize(("spec", "query", "expect"), EXPANDED_CHINESE)
+def test_chinese_terms_expanded(index: SpecIndex, spec: str, query: str, expect: list[str]) -> None:
+    """Chinese names and abbreviations of known terms find the clause or table the English search finds."""
+    strict = index.search(query, spec, limit=TOP).hits
+    hits = index.search(query, spec, limit=TOP, expand=True).hits
+    found = [f"{hit.kind} {hit.ref}" for hit in hits]
+    missing = [ref for ref in expect if ref not in found]
+    assert not missing, f"not in the first {TOP} hits with expansion: {missing}; got {found}"
+    assert {(hit.doc_id, hit.ref) for hit in strict} <= {(hit.doc_id, hit.ref) for hit in
+                                                         index.search(query, spec, limit=50, expand=True).hits}
 
 
 @pytest.mark.parametrize("lookup", LOOKUPS)

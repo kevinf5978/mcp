@@ -47,7 +47,9 @@ Local IEEE 802.11 standard text (only the standards the user imported). Answer f
   IEEE Std 802.11be-2024 for EHT. Cite a base standard and an amendment separately; do not merge them.
 - Search with 2-5 English keywords in the standard's own terms; every word must occur. Examples: EVM ->
   "transmitter constellation error" or "relative constellation error"; preamble puncturing -> "punctured";
-  type units as printed ("µs", not "us"). Translate Chinese questions to such keywords first.
+  type units as printed ("µs", not "us"). Translate Chinese questions to such keywords first. search_spec also
+  searches a few known terms (EVM, SEM, CFO, RX sensitivity and their Chinese names) in the standard's wording and
+  lists them at the top of its answer; other words, Chinese included, must occur as typed.
 - No match does not show that the standard lacks the topic: try fewer or other words, or browse get_toc.
 - For configuration or limit questions, first check that the configuration exists (for example the MCS, bandwidth
   and NSS combination); if a needed condition is missing from the question, say which one instead of guessing.
@@ -289,14 +291,24 @@ def create_server(data_dir: str | None = None, index_sync: BackgroundSync | None
         return _call("get_table", lambda: render_table(index().get_table(spec, table)))
 
     @server.tool(annotations=READ_ONLY, structured_output=False)
-    def search_spec(query: Annotated[str, Field(description="2-5 English keywords in the standard's terms; "
-                                                            "every word must occur")],
+    def search_spec(query: Annotated[str, Field(description="2-5 keywords; every word must occur, except that a "
+                                                            "known term (EVM, SEM, CFO, RX sensitivity, Chinese "
+                                                            "names such as 頻譜遮罩 or 最低靈敏度) needs one of its "
+                                                            "wordings. Give the standard in spec, not here")],
                     spec: Annotated[str | None, Field(description="Restrict to one standard")] = None,
                     limit: Annotated[int, Field(ge=1, le=MAX_SEARCH_LIMIT)] = 10,
                     cursor: Annotated[str | None, Field(description="Cursor from the previous page of the same "
-                                                                    "search")] = None) -> str:
-        """Full-text search over clauses and tables, best match first, with a text excerpt per hit."""
-        return _call("search_spec", lambda: render_hits(index().search(query, spec, limit, cursor)))
+                                                                    "search")] = None,
+                    expand: Annotated[bool, Field(description="Also search known terms (EVM, SEM, CFO, RX "
+                                                              "sensitivity and some Chinese names) in the "
+                                                              "standard's wording; false searches only the words as "
+                                                              "typed")] = True) -> str:
+        """Full-text search over clauses and tables, best match first, with a text excerpt per hit.
+
+        Known terms are expanded and listed at the top of the answer; other words, Chinese included, must occur as
+        typed.
+        """
+        return _call("search_spec", lambda: render_hits(index().search(query, spec, limit, cursor, expand=expand)))
 
     return server
 

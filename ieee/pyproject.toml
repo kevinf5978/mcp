@@ -19,6 +19,9 @@ dev = [
 ieee80211-spec = "ieee80211_spec.cli:main"
 ieee80211-spec-mcp = "ieee80211_spec.server:main"
 
+[tool.setuptools.package-data]
+ieee80211_spec = ["search_terms.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "."]
