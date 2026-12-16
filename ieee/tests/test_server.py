@@ -105,9 +105,13 @@ def test_tools_return_the_cli_text(data_dir: Path) -> None:
         ("search_spec", {"query": "spectral mask", "limit": 1}, ["search", "spectral", "mask", "--limit", "1"]),
         ("search_spec", {"query": "頻譜遮罩", "limit": 1}, ["search", "頻譜遮罩", "--limit", "1"]),
         ("search_spec", {"query": "頻譜遮罩", "expand": False}, ["search", "頻譜遮罩", "--strict"]),
+        ("search_spec", {"query": "遮罩規則", "limit": 2}, ["search", "遮罩規則", "--limit", "2"]),
+        ("search_spec", {"query": "遮罩規則", "expand": False}, ["search", "遮罩規則", "--strict"]),
     ]
     for tool, arguments, cli_args in pairs:
         assert ok(mcp_server, tool, arguments) == run_cli(data_dir, *cli_args), tool
+    assert "Loose candidates (not evidence)" in ok(mcp_server, "search_spec", {"query": "遮罩規則"})
+    assert "Loose candidates" not in ok(mcp_server, "search_spec", {"query": "遮罩規則", "expand": False})
 
 
 def test_toc_pages_join_to_the_whole_list(data_dir: Path) -> None:
@@ -312,6 +316,11 @@ def test_tools_are_read_only_and_described() -> None:
         assert tool.description and tool.annotations.read_only_hint and not tool.annotations.destructive_hint
     assert "No match does not show" in server_module.AGENT_RULES
     assert "redrawn from the text, not the IEEE figure" in server_module.AGENT_RULES
+    rules = " ".join(server_module.AGENT_RULES.split())
+    assert "do not infer from another mode's table when that mode has its own" in rules
+    assert '"subcarrier allocation"' in rules and "OFDMA or non-OFDMA" in rules
+    search_tool = next(tool for tool in tools if tool.name == "search_spec")
+    assert "column definitions" in (search_tool.description or "")
 
 
 def test_stdio_server_runs_as_a_child_process(data_dir: Path, capfd: pytest.CaptureFixture[str]) -> None:

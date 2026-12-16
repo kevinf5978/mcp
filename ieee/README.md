@@ -72,6 +72,39 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
   phrases. Keep aliases narrow (no single generic word such as 限制). An invalid file stops expanded searches with the
   place of the problem; strict searches keep working. The file is read again when it changes and is built into the
   exe (make_bundle.ps1).
+- Loose candidates after No match: when an expanded search (no `--strict`, MCP `expand` true) finds nothing on its
+  first page, the unchanged "No match" text is followed by a separate "Loose candidates (not evidence)" section of at
+  most min(limit, 5) clauses or tables, numbered C1, C2, ... and without a cursor. Each says what found it ("has:
+  ...; not required: ..." or a vector score). They may ignore conditions of the question: read each with
+  `get-clause` / `get-table` before answering. Word candidates come first (`src/ieee80211_spec/candidates.py`):
+  common Chinese words become the standard's English wording (前導碼 -> preamble, 打洞 -> punctured, 頻寬 ->
+  bandwidth, ...), a standard named in the query (`11be`, `802.11be-2024`) becomes the spec filter when `--spec` is
+  not given and it names exactly one imported standard (`11b` / `11ax` mean the base standard, `11be` the
+  amendment; a standard not imported, such as `11bn` today, is reported and no other one stands in: when none of
+  the standards a query names is imported, no candidates are given, by words or vectors; `11Mbps`, `11ms`,
+  `11dB` stay words), and Chinese text with no known wording is listed as not searched. Then numbers, single letters and
+  general words are left out, and for a query with Chinese text one more condition (at most 6 such searches, run
+  only while candidates are missing, and at most two such candidates);
+  numbers or letters are never searched alone, and an English-only query keeps every word. Remaining places go to
+  vector candidates when they are set up (next item). Hits of an exact search are never changed, and the Python API
+  `SpecIndex.search` stays strict by default.
+- Vector candidates (optional, source installs only; not in the exe or the plugin zips): install the extra
+  (`pip install ".[vectors]"`: numpy, onnxruntime, tokenizers) and set `IEEE80211_SPEC_VECTOR_DIR` to a vector folder
+  holding `model\model.onnx` and `model\tokenizer.json` (multilingual-e5-small ONNX, provided by you; nothing is
+  downloaded) and `bench\vectors_full.npy` / `.json` (vectors with doc_id, kind and ref only, no standard text). Keep
+  the folder outside the repository. The vectors are loaded on the first search that needs them (a few seconds,
+  about 0.5 GB of memory), kept for later searches and loaded again when a vector file, the model or the index
+  changes. They are refused, with the reason in the candidate section, when they were built from another index (SHA-256,
+  rows per standard and the clause / table order), another model or tokenizer, or are damaged (vectors built here
+  also record their file's SHA-256; a build replaces the metadata last, after removing the old one); a missing package or file is reported the same
+  way. Word candidates and all other tools keep working. After every import, for every imported standard (an
+  amendment such as 11bn included), rebuild them (about 35 minutes for 802.11-2024 plus 802.11be-2024 on 4 CPU
+  threads) and check them:
+
+  ```powershell
+  python -m ieee80211_spec.vectors build --data-dir <data folder> --vector-dir <vector folder>
+  python -m ieee80211_spec.vectors check --data-dir <data folder> --vector-dir <vector folder>
+  ```
 - `toc` prints the whole list unless `--max-entries N` or `--cursor` is given; then it prints one page (default
   250 clauses, kept to about 20,000 characters by an estimate; a page holds at least one clause) ending with a cursor. The pages joined without their cursor lines
   equal the whole list.
@@ -318,6 +351,8 @@ After a corrected or new standard, or a code change in how PDFs are read, the ma
   lacks the topic: try fewer or other words, in the standard's own terms (it writes "transmitter constellation
   error", rarely "EVM"; "punctured", not "preamble puncturing"). Chinese words match only as the known terms of
   `search_terms.json` (see Commands); other Chinese words never match. Type units as printed ("µs", not "us").
+  Loose candidates after No match (see Commands) are leads only: they can miss the right clause or ignore a
+  condition such as the PHY, bandwidth or MCS.
 
 ## Checks
 
@@ -333,3 +368,5 @@ to the folder holding `80211-2024.pdf` and `80211be-2024.pdf`; otherwise it is s
 `docs/RETRIEVAL_GOLDEN_SET.md`) against your index when `IEEE80211_SPEC_DATA` points to a data folder whose index
 holds the same PDFs; otherwise only the file format is checked. After changing how PDFs are read or imported,
 re-import with the current code first: the questions compare file hashes, not the code that built the index.
+`tests/test_vectors.py` builds, checks and searches small vector files (with a stand-in for the model) only where
+numpy is installed (`.[vectors]`); without it those tests are skipped and the rest use stand-ins.

@@ -52,6 +52,23 @@ class Expansion:
 
 
 @dataclass(frozen=True)
+class QueryPart:
+    """One part of a query, in query order: a known term (alias found) or one other word.
+
+    Attributes:
+        text: The alias or word as typed.
+        fts: FTS5 text of the part: the term's group of choices, or the quoted word.
+        term: True for a known term.
+        note: For a term, "typed -> choice | choice ..."; "" for a word.
+    """
+
+    text: str
+    fts: str
+    term: bool
+    note: str = ""
+
+
+@dataclass(frozen=True)
 class CompiledTerms:
     """The checked term file.
 
@@ -256,6 +273,37 @@ def _choice(words: tuple[str, ...], typed: bool) -> str:
     return '"' + " ".join(words) + '"'
 
 
+def query_parts(query: str, path: Path | None = None) -> list[QueryPart]:
+    """Split a query into its known terms and its other words, in query order (see the module description).
+
+    Args:
+        query: Search text as typed.
+        path: Term file, or None for search_terms.json next to this module.
+
+    Returns:
+        The parts; words are split as the strict search splits them.
+
+    Raises:
+        TermsError: When the term file cannot be used (see load_terms()).
+    """
+    terms = load_terms(path)
+    parts: list[QueryPart] = []
+    position = 0
+    for match in terms.pattern.finditer(query):
+        parts += [QueryPart(word, f'"{word}"', False) for word in FTS_WORD.findall(query[position:match.start()])]
+        choices = [tuple(FTS_WORD.findall(match.group()))]
+        for phrase in terms.phrases[(match.lastindex or 1) - 1]:
+            if [word.lower() for word in phrase] not in [[word.lower() for word in choice] for choice in choices]:
+                choices.append(phrase)
+        alternatives = [_choice(choice, number == 0) for number, choice in enumerate(choices)]
+        typed = " ".join(match.group().split())
+        group = alternatives[0] if len(alternatives) == 1 else "(" + " OR ".join(alternatives) + ")"
+        parts.append(QueryPart(typed, group, True, f"{typed} -> " + " | ".join(" ".join(c) for c in choices)))
+        position = match.end()
+    parts += [QueryPart(word, f'"{word}"', False) for word in FTS_WORD.findall(query[position:])]
+    return parts
+
+
 def expand_query(query: str, path: Path | None = None) -> Expansion | None:
     """Expand the known terms of a query (see the module description).
 
@@ -269,28 +317,11 @@ def expand_query(query: str, path: Path | None = None) -> Expansion | None:
     Raises:
         TermsError: When the term file cannot be used (see load_terms()).
     """
-    terms = load_terms(path)
-    groups: list[str] = []
-    notes: list[str] = []
-    kept: list[str] = []
-    position = 0
-    for match in terms.pattern.finditer(query):
-        words = FTS_WORD.findall(query[position:match.start()])
-        groups += [f'"{word}"' for word in words]
-        kept += words
-        choices = [tuple(FTS_WORD.findall(match.group()))]
-        for phrase in terms.phrases[(match.lastindex or 1) - 1]:
-            if [word.lower() for word in phrase] not in [[word.lower() for word in choice] for choice in choices]:
-                choices.append(phrase)
-        alternatives = [_choice(choice, number == 0) for number, choice in enumerate(choices)]
-        groups.append(alternatives[0] if len(alternatives) == 1 else "(" + " OR ".join(alternatives) + ")")
-        notes.append(f"{' '.join(match.group().split())} -> " + " | ".join(" ".join(choice) for choice in choices))
-        position = match.end()
-    if not notes:
+    parts = query_parts(query, path)
+    if not any(part.term for part in parts):
         return None
-    words = FTS_WORD.findall(query[position:])
-    groups += [f'"{word}"' for word in words]
-    kept += words
+    notes = [part.note for part in parts if part.term]
+    kept = [part.text for part in parts if not part.term]
     if kept:
         notes.append("required as typed: " + " ".join(kept))
-    return Expansion(" AND ".join(groups), tuple(notes))
+    return Expansion(" AND ".join(part.fts for part in parts), tuple(notes))

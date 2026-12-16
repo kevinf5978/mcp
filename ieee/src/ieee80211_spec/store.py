@@ -462,6 +462,34 @@ def search_query(query: str, expand: bool) -> tuple[str, tuple[str, ...]]:
     return build_fts_query(query), ()
 
 
+def _hits(connection: sqlite3.Connection, fts_query: str, doc_id: str, count: int, offset: int) -> list[SearchHit]:
+    """Run one FTS5 query: BM25 with titles weighted higher, stable tie order.
+
+    Args:
+        connection: Open connection.
+        fts_query: FTS5 query text.
+        doc_id: Full designation to restrict to, or "".
+        count: Maximum rows.
+        offset: Rows to skip.
+
+    Returns:
+        Hits, best first.
+    """
+    sql = (
+        "SELECT doc_id, kind, ref, title, snippet(search_fts, 4, '«', '»', ' … ', 24) FROM search_fts "
+        "WHERE search_fts MATCH ?"
+    )
+    params: list[object] = [fts_query]
+    if doc_id:
+        sql += " AND doc_id = ?"
+        params.append(doc_id)
+    sql += " ORDER BY bm25(search_fts, 0, 0, 0, 4.0, 1.0), doc_id, kind, ref LIMIT ? OFFSET ?"
+    rows = connection.execute(sql, [*params, count, offset]).fetchall()
+    # The title column carries the clause / table number for ranking; strip it for display.
+    return [SearchHit(hit_doc, kind, ref, title.removeprefix(f"Table {ref} ").removeprefix(f"{ref} "), snippet)
+            for hit_doc, kind, ref, title, snippet in rows]
+
+
 def _scope_token(*parts: str) -> str:
     """Return a short token identifying what a cursor belongs to.
 
@@ -810,23 +838,31 @@ class SpecIndex:
         fts_query, notes = search_query(query, expand)
         resolved = self.resolve_doc_id(doc_id) if doc_id else ""
         page_size = max(1, min(limit, MAX_SEARCH_LIMIT))
-        sql = (
-            "SELECT doc_id, kind, ref, title, snippet(search_fts, 4, '«', '»', ' … ', 24) FROM search_fts "
-            "WHERE search_fts MATCH ?"
-        )
-        params: list[object] = [fts_query]
-        if resolved:
-            sql += " AND doc_id = ?"
-            params.append(resolved)
-        sql += " ORDER BY bm25(search_fts, 0, 0, 0, 4.0, 1.0), doc_id, kind, ref LIMIT ? OFFSET ?"
         with self._connect() as connection:
             token = _scope_token(self._version(connection), resolved, fts_query)
             offset = _cursor_offset(cursor, token, 1 << 31)
-            rows = connection.execute(sql, [*params, page_size + 1, offset]).fetchall()
-        # The title column carries the clause / table number for ranking; strip it for display.
-        hits = [
-            SearchHit(hit_doc, kind, ref, title.removeprefix(f"Table {ref} ").removeprefix(f"{ref} "), snippet)
-            for hit_doc, kind, ref, title, snippet in rows[:page_size]
-        ]
-        next_cursor = f"{token}:{offset + page_size}" if len(rows) > page_size else None
-        return SearchPage(hits, offset + 1, next_cursor, notes)
+            hits = _hits(connection, fts_query, resolved, page_size + 1, offset)
+        next_cursor = f"{token}:{offset + page_size}" if len(hits) > page_size else None
+        return SearchPage(hits[:page_size], offset + 1, next_cursor, notes)
+
+    def match(self, fts_query: str, doc_id: str = "", limit: int = 5) -> list[SearchHit]:
+        """Return the best hits of an FTS5 query built by this package (no paging), ranked as search() ranks.
+
+        Args:
+            fts_query: FTS5 query text whose words are quoted (build_fts_query(), terms.QueryPart.fts).
+            doc_id: Full designation to restrict to (from resolve_doc_id()), or "" for all standards.
+            limit: Maximum hits (1-50).
+
+        Returns:
+            Hits, best first.
+
+        Raises:
+            SpecError: When the index cannot be read.
+        """
+        with self._connect() as connection:
+            return _hits(connection, fts_query, doc_id, max(1, min(limit, MAX_SEARCH_LIMIT)), 0)
+
+    @property
+    def db_path(self) -> Path:
+        """The index file (absolute)."""
+        return self._db_path

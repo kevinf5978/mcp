@@ -140,7 +140,10 @@ function Build-Exe([string]$Name, [string]$Entry, [string[]]$Excludes, [string]$
 }
 # setuptools: the server never imports it, but once collected PyInstaller's runtime hook imports it at every start
 # (about 0.3 s of the exe's start-up).
-$ServerExcludes = @("mcp.cli", "pdfplumber", "pdfminer", "PIL", "pypdfium2", "setuptools")
+# numpy, onnxruntime, tokenizers: optional vector candidates (vectors.py, ".[vectors]"), for source installs only;
+# vectors.py imports them lazily, so the exe reports them as not installed.
+$OptionalExcludes = @("numpy", "onnxruntime", "tokenizers")
+$ServerExcludes = @("mcp.cli", "pdfplumber", "pdfminer", "PIL", "pypdfium2", "setuptools") + $OptionalExcludes
 
 $suffix = if ($Plugin -and $Client -eq "claude") { "-plugin" } elseif ($Plugin) { "-$Client" } elseif ($Exe) { "-exe" } else { "" }
 if ($WithIndex) { $suffix += "-index" }
@@ -240,7 +243,7 @@ if ($Plugin) {
     Set-Content (Join-Path $stage "VERSION") "$name" -Encoding ascii
     if ($Exe) {
         Build-Exe "ieee80211-spec-mcp" "server_entry.py" $ServerExcludes $stage
-        if ($WithCli) { Build-Exe "ieee80211-spec" "cli_entry.py" @("mcp.cli") $stage }
+        if ($WithCli) { Build-Exe "ieee80211-spec" "cli_entry.py" (@("mcp.cli") + $OptionalExcludes) $stage }
     } else {
         Step "Copying code"
         Copy-Item (Join-Path $Repo "src") $stage -Recurse

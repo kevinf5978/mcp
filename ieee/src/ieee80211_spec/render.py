@@ -1,7 +1,16 @@
 """Plain-text rendering shared by the CLI and the MCP server, so both return the same text."""
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from ieee80211_spec.store import ClauseRecord, SearchPage, SpecInfo, TableRecord, TocPage
+
+if TYPE_CHECKING:
+    from ieee80211_spec.candidates import Candidates
+
+CANDIDATES_HEADER = ("Loose candidates (not evidence): no candidate matched every word of the search, and a candidate "
+                     "may ignore conditions of the question. Read each with get_clause or get_table before using it "
+                     "and answer only from what you read there; if none fits, say the standard text was not found.")
 
 
 def page_span(pdf_pages: list[int], printed_pages: list[str | None]) -> str:
@@ -165,3 +174,38 @@ def render_hits(page: SearchPage) -> str:
     if page.next_cursor:
         blocks.append(f"\n[More results. Request the next page with cursor {page.next_cursor}]")
     return "\n".join(blocks)
+
+
+def render_candidates(found: Candidates) -> str:
+    """Render loose candidates as a section of their own, numbered C1, C2, ... (no cursor).
+
+    Args:
+        found: Result of candidates.find_candidates().
+
+    Returns:
+        The header saying they are not evidence, the notes, then each candidate with what it was found by.
+    """
+    lines = [CANDIDATES_HEADER, *(f"- {note}" for note in found.notes)]
+    if not found.items:
+        lines.append("No candidates found.")
+    for number, item in enumerate(found.items, start=1):
+        hit = item.hit
+        label = "clause" if hit.kind == "clause" else "Table"
+        lines.append(f"C{number}. {hit.doc_id}, {label} {hit.ref} {hit.title} [{item.basis}]".replace("  [", " ["))
+        if hit.snippet:
+            lines.append(f"    {hit.snippet.replace(chr(10), ' ')}")
+    return "\n".join(lines)
+
+
+def render_search(page: SearchPage, found: Candidates | None) -> str:
+    """Render a search answer: the hits (render_hits(), unchanged), then any loose candidates.
+
+    Args:
+        page: Result of SpecIndex.search().
+        found: Loose candidates, or None.
+
+    Returns:
+        The answer text.
+    """
+    text = render_hits(page)
+    return f"{text}\n\n{render_candidates(found)}" if found else text

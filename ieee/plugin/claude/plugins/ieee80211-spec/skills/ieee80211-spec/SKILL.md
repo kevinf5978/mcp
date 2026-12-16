@@ -37,7 +37,9 @@ and PDF page. The server's instructions carry the full answering rules; this is 
    (read its notes and any same-numbered parts it points to).
 4. Answer with three parts kept apart: quoted text with its source, your calculations, your interpretation.
    Apply limits and boundaries exactly as written. If the standard gives no value, say so; do not fill it in.
-   "No match" is not "not in the standard": try other words before concluding.
+   "No match" is not "not in the standard": try other words before concluding. A "Loose candidates (not evidence)"
+   section after No match gives leads only: they may ignore conditions of the question (PHY, bandwidth, MCS, ...).
+   Read a candidate with `get_clause` / `get_table` and answer only from that text; never cite a candidate line.
 
 Figures and equations come out as text labels only: give the PDF page and say the point is unchecked. Spectral
 masks are the exception below: their breakpoints are in the text, so redraw them from it.

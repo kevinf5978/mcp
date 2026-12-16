@@ -13,12 +13,12 @@ from pathlib import Path
 
 from pdfplumber.utils.exceptions import MalformedPDFException, PdfminerException
 
+from ieee80211_spec.candidates import search_text
 from ieee80211_spec.document import DocumentBuilder
 from ieee80211_spec.limits import check_sources, export_dataset, load_sources, record_sha256
 from ieee80211_spec.paths import DATA_DIR_ENV, resolve_data_dir, resolve_index_path
 from ieee80211_spec.pdf_layout import read_pdf
-from ieee80211_spec.render import (render_clause, render_hits, render_specs, render_table, render_toc,
-                                   render_toc_page)
+from ieee80211_spec.render import render_clause, render_specs, render_table, render_toc, render_toc_page
 from ieee80211_spec.store import (TOC_PAGE_CHARS, TOC_PAGE_ENTRIES, ImportedSpec, SpecError, SpecIndex,
                                   import_documents, page_text)
 
@@ -121,7 +121,8 @@ def build_parser() -> argparse.ArgumentParser:
     search.add_argument("--limit", type=int, default=10, help="hits per page (1-50, default 10)")
     search.add_argument("--cursor", help="cursor printed at the end of the previous page of the same search")
     search.add_argument("--strict", action="store_true",
-                        help="search only the words as typed (no expansion of known terms from search_terms.json)")
+                        help="search only the words as typed (no expansion of known terms from search_terms.json, "
+                             "no loose candidates after No match)")
 
     for name, help_text in (("limits-check", "validate the limits sources, verifications and coverage"),
                             ("limits-export", "write the limits dataset JSON (draft, or --release)")):
@@ -250,7 +251,7 @@ def run_query(args: argparse.Namespace, index: SpecIndex) -> str:
         return render_clause(record, body_page, next_cursor)
     if args.command == "get-table":
         return render_table(index.get_table(args.spec, args.table))
-    return render_hits(index.search(" ".join(args.query), args.spec, args.limit, args.cursor, expand=not args.strict))
+    return search_text(index, " ".join(args.query), args.spec, args.limit, args.cursor, expand=not args.strict)
 
 
 def main(argv: list[str] | None = None) -> int:
