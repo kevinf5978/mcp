@@ -1,10 +1,13 @@
-"""Loose candidates for a search that matched nothing (CLI search and MCP search_spec both call search_text()).
+"""Loose candidates after a search (CLI search and MCP search_spec both call search_text()).
 
 The exact search runs first and its answer is kept unchanged. Only when known terms are expanded (CLI without
---strict, MCP expand true), on the first page, and nothing matched, a separate candidate section follows the
-"No match" text: at most min(limit, 5) clauses or tables, without a cursor, each with what it was found by. They are
-leads, not evidence: they may ignore conditions of the question, and only the clause or table read with get_clause /
-get_table can support an answer.
+--strict, MCP expand true) and on the first page, a separate candidate section may follow it: at most
+min(limit, 5) clauses or tables, without a cursor, each with what it was found by. They are leads, not evidence: they
+may ignore conditions of the question, and only the clause or table read with get_clause / get_table can support an
+answer. After No match the section always follows (steps 1-4). After hits it follows only for a long query (at least
+TOPIC_MIN_STRONG strong conditions) and holds only short-topic candidates (step 2) not on the page of hits, so a
+long question whose words all occur in a special case still shows the general clause on its short topic; no vectors
+are searched then.
 
 1. Word candidates. The query is split into known terms (search_terms.json), Chinese words, a standard named in the
    query ("11be", "802.11be-2024") and other words. Chinese words of VOCABULARY become the standard's English
@@ -17,8 +20,13 @@ get_table can support an answer.
    as "power" left out); for a query with Chinese text, the strong conditions with one left out (at most
    MAX_RELAXED searches, MAX_LOOSE candidates). An English-only query keeps every word (only a named standard is
    changed into the spec filter). Numbers and single letters never stand alone in a search.
-2. Vector candidates fill the remaining places only when IEEE80211_SPEC_VECTOR_DIR is set (see vectors.py). When the
-   vectors cannot be used the section says why, and the word candidates are still given.
+2. Short-topic candidates. Two adjacent conditions with English wording (at least one strong, no numbers) make a
+   short topic searched as one phrase ("antenna configuration"), also with TOPIC_VARIANTS wording ("antenna
+   setting"); the best hit of each topic, at most MAX_TOPICS searches.
+3. Vector candidates, only after No match and only when IEEE80211_SPEC_VECTOR_DIR is set (see vectors.py). When the
+   vectors cannot be used the section says why, and the other candidates are still given.
+4. The lists are fused by reciprocal rank (a candidate found several ways ranks higher; ties keep words, then
+   topics, then vectors), without repeats, cut to the quota; each keeps the basis of its first list.
 """
 from __future__ import annotations
 
@@ -116,7 +124,20 @@ VOCABULARY: tuple[tuple[tuple[str, ...], tuple[str, ...], bool], ...] = (
     (("輸入", "输入"), ("input",), False),
     (("輸出", "输出"), ("output",), False),
     (("位元", "比特"), ("bit", "bits"), False),
+    (("設定", "設置", "配置", "设定", "设置"), ("setting", "configuration"), False),
+    (("改變", "變更", "更改", "切換", "改变", "变更", "切换"), ("change", "changed"), False),
+    (("期間", "過程中", "期间", "过程中"), ("during",), False),
+    (("例外", "除外"), ("except", "exception"), False),
 )
+# English wording of the same general meaning, used only to rewrite short topics (step 2): the standard often titles
+# the general rule with one word ("Antenna setting") where a question uses another ("antenna configuration").
+TOPIC_VARIANTS = {"configuration": ("setting",), "setting": ("configuration",), "settings": ("setting",),
+                  "configurations": ("configuration",), "changed": ("change",), "changes": ("change",),
+                  "changing": ("change",), "requirements": ("requirement",), "rules": ("rule",),
+                  "transmission": ("transmit",), "reception": ("receive",)}
+MAX_TOPICS = 6  # fixed limit of short-topic searches per query
+TOPIC_MIN_STRONG = 3  # strong conditions a query with hits needs before short topics are searched
+RANK_OFFSET = 60  # reciprocal rank fusion: score 1 / (RANK_OFFSET + rank) per list
 _WORDING = {alias: (english, strong) for aliases, english, strong in VOCABULARY for alias in aliases}
 _VOCABULARY_PATTERN = re.compile("|".join(re.escape(alias) for alias in sorted(_WORDING, key=lambda a: (-len(a), a))))
 _CJK = re.compile(f"[{terms.CJK}]")
@@ -148,11 +169,13 @@ class Condition:
         label: As shown to the reader ("前導碼->preamble", "EHT").
         fts: FTS5 text (quoted words or an OR group).
         strong: Kept when weak conditions are left out.
+        wordings: English wordings usable in a short topic; empty for known terms, numbers and single letters.
     """
 
     label: str
     fts: str
     strong: bool
+    wordings: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -184,7 +207,7 @@ def _chinese(text: str, conditions: list[Condition], dropped: list[str]) -> None
         if match.start() > position:
             dropped.append(text[position:match.start()])
         english, strong = _WORDING[match.group()]
-        conditions.append(Condition(f"{match.group()}->{' | '.join(english)}", _choice(english), strong))
+        conditions.append(Condition(f"{match.group()}->{' | '.join(english)}", _choice(english), strong, english))
         position = match.end()
     if position < len(text):
         dropped.append(text[position:])
@@ -239,10 +262,10 @@ def split_query(query: str) -> tuple[list[Condition], list[str], list[str]]:
         elif generation in WIFI_GENERATIONS:  # "Wi-Fi 7", "wifi 6": the PHY's name
             number += 1 if lower == "wifi" else 2
             conditions.append(Condition(f"Wi-Fi {generation}->{WIFI_GENERATIONS[generation]}",
-                                        f'"{WIFI_GENERATIONS[generation]}"', True))
+                                        f'"{WIFI_GENERATIONS[generation]}"', True, (WIFI_GENERATIONS[generation],)))
         else:
             strong = re.search(r"[^\W\d_]", text) is not None and len(text) > 1 and lower not in WEAK_WORDS
-            conditions.append(Condition(text, f'"{text}"', strong))
+            conditions.append(Condition(text, f'"{text}"', strong, (text,) if strong else ()))
     return _first_of_each(conditions), dropped, standards
 
 
@@ -380,11 +403,45 @@ def _title(index: SpecIndex, doc_id: str, kind: str, ref: str) -> str:
         return ""
 
 
-def _vector_candidates(index: SpecIndex, query: str, doc_id: str, seen: set[Key], places: int,
+def _topics(conditions: list[Condition]) -> list[str]:
+    """Return the short topics of a query: adjacent conditions with English wording (one strong at least), each as
+    typed, then with TOPIC_VARIANTS wording; without repeats, at most MAX_TOPICS (stops once there are enough)."""
+    topics: list[str] = []
+    for first, second in zip(conditions, conditions[1:]):
+        if not (first.wordings and second.wordings and (first.strong or second.strong)):
+            continue
+        sides = [[*condition.wordings, *(variant for wording in condition.wordings
+                                         for variant in TOPIC_VARIANTS.get(wording.lower(), ()))]
+                 for condition in (first, second)]
+        for left in sides[0]:
+            for right in sides[1]:
+                topic = f"{left} {right}"
+                if topic.lower() not in (known.lower() for known in topics):
+                    topics.append(topic)
+                    if len(topics) == MAX_TOPICS:
+                        return topics
+    return topics
+
+
+def _topic_candidates(index: SpecIndex, doc_id: str, conditions: list[Condition]) -> list[Candidate]:
+    """Return the best hit of each short topic (see _topics()), searched as one phrase in doc_id ("" = all); a
+    clause or table found by several topics is listed once, at its first place, so the list counts it once."""
+    found: list[Candidate] = []
+    seen: set[Key] = set()
+    for topic in _topics(conditions):
+        phrase = '"' + " ".join(re.findall(r"\w+", topic)) + '"'
+        for hit in index.match(phrase, doc_id, 1):
+            if (hit.doc_id, hit.kind, hit.ref) not in seen:
+                seen.add((hit.doc_id, hit.kind, hit.ref))
+                found.append(Candidate(hit, f'short topic: "{topic}"'))
+    return found
+
+
+def _vector_candidates(index: SpecIndex, query: str, doc_id: str, places: int,
                        notes: list[str]) -> list[Candidate]:
-    """Fill places with vector candidates (none when IEEE80211_SPEC_VECTOR_DIR is not set); note a failure."""
+    """Return up to places vector candidates, best first; note a failure instead of raising it."""
     try:
-        hits = vectors.vector_search(index.db_path, query, doc_id, places + len(seen))
+        hits = vectors.vector_search(index.db_path, query, doc_id, places)
     except vectors.VectorUnavailable as error:
         notes.append(f"Meaning-based candidates not available: {error}.")
         return []
@@ -392,22 +449,40 @@ def _vector_candidates(index: SpecIndex, query: str, doc_id: str, seen: set[Key]
         # A failing optional model must not break the search: report the error type only (no query text).
         notes.append(f"Meaning-based candidates failed ({type(error).__name__}).")
         return []
-    found: list[Candidate] = []
-    for hit_doc, kind, ref, score in hits or []:
-        if (hit_doc, kind, ref) not in seen and len(found) < places:
-            hit = SearchHit(hit_doc, kind, ref, _title(index, hit_doc, kind, ref), "")
-            found.append(Candidate(hit, f"similar meaning (vector score {score:.3f}); no word checked"))
-    return found
+    return [Candidate(SearchHit(hit_doc, kind, ref, _title(index, hit_doc, kind, ref), ""),
+                      f"similar meaning (vector score {score:.3f}); no word checked")
+            for hit_doc, kind, ref, score in (hits or [])[:places]]
 
 
-def find_candidates(index: SpecIndex, query: str, spec: str | None, limit: int) -> Candidates | None:
-    """Return loose candidates for a query whose exact search found nothing.
+def _fuse(lists: list[list[Candidate]], skip: set[Key], quota: int) -> list[Candidate]:
+    """Fuse candidate lists by reciprocal rank, without repeats or keys in skip, best first, at most quota.
+
+    A candidate in several lists adds 1 / (RANK_OFFSET + rank) for each; ties keep the order of first appearance,
+    lists taken in the given order. A candidate keeps its basis from the first list that has it.
+    """
+    scores: dict[Key, float] = {}
+    first: dict[Key, Candidate] = {}
+    for found in lists:
+        for rank, item in enumerate(found, start=1):
+            key = (item.hit.doc_id, item.hit.kind, item.hit.ref)
+            if key not in skip:
+                scores[key] = scores.get(key, 0.0) + 1.0 / (RANK_OFFSET + rank)
+                first.setdefault(key, item)
+    order = {key: number for number, key in enumerate(first)}
+    return [first[key] for key in sorted(first, key=lambda key: (-scores[key], order[key]))][:quota]
+
+
+def find_candidates(index: SpecIndex, query: str, spec: str | None, limit: int,
+                    shown: tuple[SearchHit, ...] = ()) -> Candidates | None:
+    """Return loose candidates for a query (see the module description).
 
     Args:
         index: The index.
         query: Search text as typed.
         spec: Standard given with the search, or None.
         limit: Page size of the search; at most min(limit, MAX_CANDIDATES) candidates.
+        shown: The exact search's first page of hits; empty after No match. With hits, only short-topic
+            candidates of a long query that are not among them are given, and no vectors are searched.
 
     Returns:
         The candidates and notes, or None when there is nothing to say.
@@ -420,20 +495,29 @@ def find_candidates(index: SpecIndex, query: str, spec: str | None, limit: int) 
         conditions, dropped, standards = split_query(query)
     except terms.TermsError as error:
         raise SpecError(f"The search term file {terms.TERMS_FILE} {error}.") from None
+    if shown:
+        if sum(condition.strong for condition in conditions) < TOPIC_MIN_STRONG:
+            return None
+        notes: list[str] = []
+        doc_id = _scope(index, spec, standards, notes)
+        skip = {(hit.doc_id, hit.kind, hit.ref) for hit in shown}
+        found = [] if doc_id is None else _fuse([_topic_candidates(index, doc_id, conditions)], skip, quota)
+        return Candidates(tuple(found), tuple(notes)) if found else None
     notes = [f"Not searched (no known English wording): {' '.join(dropped)}"] if dropped else []
     doc_id = _scope(index, spec, standards, notes)
     if doc_id is None:  # only standards that are not imported: no word or vector search at all
         return Candidates((), tuple(notes))
-    found = _word_candidates(index, query, (doc_id, doc_id if spec else ""), conditions, quota)
-    if len(found) < quota and vectors.vector_dir() is not None:
-        seen = {(item.hit.doc_id, item.hit.kind, item.hit.ref) for item in found}
-        found += _vector_candidates(index, query, doc_id, seen, quota - len(found), notes)
+    lists = [_word_candidates(index, query, (doc_id, doc_id if spec else ""), conditions, quota),
+             _topic_candidates(index, doc_id, conditions)]
+    if vectors.vector_dir() is not None:
+        lists.append(_vector_candidates(index, query, doc_id, quota, notes))
+    found = _fuse(lists, set(), quota)
     return Candidates(tuple(found), tuple(notes)) if found or notes else None
 
 
 def search_text(index: SpecIndex, query: str, spec: str | None, limit: int, cursor: str | None,
                 expand: bool) -> str:
-    """Run a search and render it, with loose candidates after a first page without hits (expand only).
+    """Run a search and render it, with loose candidates after its first page (expand only; see find_candidates()).
 
     Args:
         index: The index.
@@ -450,5 +534,5 @@ def search_text(index: SpecIndex, query: str, spec: str | None, limit: int, curs
         SpecError: See SpecIndex.search() and find_candidates().
     """
     page = index.search(query, spec, limit, cursor, expand=expand)
-    found = find_candidates(index, query, spec, limit) if expand and not cursor and not page.hits else None
+    found = find_candidates(index, query, spec, limit, tuple(page.hits)) if expand and not cursor else None
     return render_search(page, found)

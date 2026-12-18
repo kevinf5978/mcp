@@ -8,9 +8,11 @@ from ieee80211_spec.store import ClauseRecord, SearchPage, SpecInfo, TableRecord
 if TYPE_CHECKING:
     from ieee80211_spec.candidates import Candidates
 
-CANDIDATES_HEADER = ("Loose candidates (not evidence): no candidate matched every word of the search, and a candidate "
-                     "may ignore conditions of the question. Read each with get_clause or get_table before using it "
-                     "and answer only from what you read there; if none fits, say the standard text was not found.")
+CANDIDATES_HEADER = ("Loose candidates (not evidence): a candidate need not match every word of the search and may "
+                     "ignore conditions of the question; a general rule found on a short topic may hold exceptions "
+                     "that the hits above describe, or the reverse. Read each with get_clause or get_table before "
+                     "using it and answer only from what you read there; if none fits, say the standard text was not "
+                     "found.")
 
 
 def page_span(pdf_pages: list[int], printed_pages: list[str | None]) -> str:

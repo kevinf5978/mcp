@@ -1,4 +1,4 @@
-"""Tests for loose candidates after No match (candidates.py) on a synthetic index; vectors are mocked."""
+"""Tests for loose candidates (candidates.py) on a synthetic index; vectors are mocked."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -201,12 +201,14 @@ def test_repeated_conditions_and_relaxed_searches_are_bounded(index: SpecIndex,
 
     monkeypatch.setattr(index, "match", counted)
     found = find_candidates(index, "前導碼 打洞 頻寬 調變 編碼率 子載波 導頻 天線 波束成形 1024", None, 5)
-    # 9 strong conditions: every condition, the strong ones, then MAX_RELAXED (not 9) with one left out
-    assert len(calls) == 2 + candidates.MAX_RELAXED == 8
+    # 9 strong conditions: every condition, the strong ones, then MAX_RELAXED (not 9) with one left out; then
+    # MAX_TOPICS (not one per word pair) short topics, each one phrase
+    assert len(calls) == 2 + candidates.MAX_RELAXED + candidates.MAX_TOPICS == 14
     assert all("1024" not in fts for fts in calls[1:])  # the weak condition is left out after the first search
+    assert all(" AND " not in fts and " OR " not in fts for fts in calls[-candidates.MAX_TOPICS:])
     calls.clear()
     found = find_candidates(index, "前導碼 打洞 1024", None, 5)
-    assert found is not None and len(calls) <= 2 + candidates.MAX_RELAXED
+    assert found is not None and len(calls) <= 2 + candidates.MAX_RELAXED + candidates.MAX_TOPICS
     both = "has: 前導碼->preamble, 打洞->punctured | puncturing; not required: 1024"
     assert {(item.hit.ref, item.basis) for item in found.items[:2]} == {("9.2", both), ("5.1", both)}
     assert [item.basis for item in found.items[2:]] == [  # MAX_LOOSE candidates without "punctured"
@@ -280,3 +282,99 @@ def test_cli_search_gives_candidates_and_strict_does_not(index: SpecIndex, monke
     assert cli.run(["search", "11zz", "前導碼打洞"]) == search_text(index, "11zz 前導碼打洞", None, 10, None, True)
     assert cli.run(["search", "11zz", "前導碼打洞", "--strict"]).startswith(NO_MATCH)
     assert CANDIDATES_HEADER not in cli.run(["search", "11zz", "前導碼打洞", "--strict"])
+
+
+@pytest.fixture(name="topics")
+def fixture_topics(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> SpecIndex:
+    """A general rule titled with a short topic, and special cases that hold every word of a long question."""
+    monkeypatch.delenv(vectors.VECTOR_DIR_ENV, raising=False)
+    clauses = [
+        Clause("4.1", "Element setting", [1], ["1"], ["A station shall not alter the element setting within a frame."]),
+        *(Clause(f"7.{number}", f"Training procedure {number}", [2], ["2"],
+                 [f"In procedure {number} a XYZ station may change its element configuration in the training field; "
+                  "a change of the element configuration is reported."]) for number in range(1, 8)),
+        Clause("8.1", "Counters", [3], ["3"], ["The counter is updated during transmission of a frame."]),
+    ]
+    path = tmp_path / "topics" / "spec.sqlite"
+    import_documents(path, [imported(ZZ, clauses, [])])
+    return SpecIndex(path)
+
+
+def candidate_refs(text: str) -> list[str]:
+    """Return the clause or table numbers of the candidate lines of an answer."""
+    return [line.split(", ", 1)[1].split()[1] for line in candidate_part(text).splitlines() if line.startswith("C")]
+
+
+def test_long_query_with_hits_gets_the_general_rule_on_a_short_topic(topics: SpecIndex) -> None:
+    """Hits that all hold special cases stay unchanged; the general rule follows as a short-topic candidate (with
+    the variant wording), never repeating a hit; strict, short queries and later pages get no candidates."""
+    query = "change element configuration XYZ"
+    page = topics.search(query, None, 3, expand=True)
+    assert page.hits and all(hit.ref.startswith("7.") for hit in page.hits)
+    text = search_text(topics, query, None, 3, None, True)
+    assert text.startswith(render_hits(page))
+    lines = [line for line in candidate_part(text).splitlines() if line.startswith("C")]
+    assert f'C1. {ZZ}, clause 4.1 Element setting [short topic: "element setting"]' in lines
+    assert not set(candidate_refs(text)) & {hit.ref for hit in page.hits}
+    assert search_text(topics, query, None, 3, None, False) == render_hits(topics.search(query, None, 3))
+    assert CANDIDATES_HEADER not in search_text(topics, query, None, 3, page.next_cursor, True)
+    assert find_candidates(topics, "element configuration", None, 3, tuple(page.hits)) is None  # short query
+    other = "element setting changed during frame transmission"
+    assert "4.1" in candidate_refs(search_text(topics, other, None, 3, None, True))
+
+
+def test_chinese_wording_makes_short_topics() -> None:
+    """Chinese general words have English wording, so a Chinese question also reaches the short topic."""
+    conditions = split_query("XYZ 元件 設定 期間 改變")[0]
+    assert [c.wordings for c in conditions if c.wordings][1:] == [("setting", "configuration"), ("during",),
+                                                                  ("change", "changed")]
+    assert candidates._topics(split_query("element 設定")[0]) == [  # pylint: disable=protected-access
+        "element setting", "element configuration"]
+    assert not candidates._topics(split_query("element 1024 setting")[0])  # pylint: disable=protected-access
+
+
+def test_fusion_ranks_agreement_first_and_hits_skip_vectors(topics: SpecIndex, tmp_path: Path,
+                                                             monkeypatch: pytest.MonkeyPatch) -> None:
+    """After No match, a clause found by words and vectors outranks one found once; after hits no model runs."""
+    calls: list[str] = []
+
+    def fake_search(db: Path, query: str, doc_id: str = "", top: int = 5) -> list[vectors.VectorHit]:
+        """Record the call; return the general rule second."""
+        calls.append(f"{db}|{query}|{doc_id}|{top}")
+        return [(ZZ, "clause", "8.1", 0.9), (ZZ, "clause", "4.1", 0.8)]
+
+    monkeypatch.setenv(vectors.VECTOR_DIR_ENV, str(tmp_path / "vec"))
+    monkeypatch.setattr(vectors, "vector_search", fake_search)
+    found = find_candidates(topics, "元件設定規則 element setting", None, 3)
+    assert found is not None and calls
+    # 4.1: words, topic and vectors; 7.1: words (one condition left out) and topic; 8.1: vectors only
+    assert [item.hit.ref for item in found.items] == ["4.1", "7.1", "8.1"]
+    assert found.items[0].basis.startswith("has: ")  # the basis of the first list that found it
+    assert len({item.hit.ref for item in found.items}) == len(found.items) <= 3
+    calls.clear()
+    search_text(topics, "change element configuration XYZ", None, 3, None, True)
+    assert not calls
+
+
+def test_short_topics_count_a_clause_once(topics: SpecIndex, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Topics that find the same clause list it once, at its first place, so fusion counts it once per list; topic
+    building stops at MAX_TOPICS."""
+    general = SearchHit(ZZ, "clause", "4.1", "Element setting", "")
+    special = SearchHit(ZZ, "clause", "7.1", "Training procedure 1", "")
+    phrases: list[str] = []
+
+    def same_clause(fts: str, doc_id: str = "", limit: int = 5) -> list[SearchHit]:
+        """Every topic finds the general clause, except the last one."""
+        phrases.append(fts)
+        return [special if fts == '"element configuration"' else general][:limit] if doc_id == ZZ else []
+
+    monkeypatch.setattr(topics, "match", same_clause)
+    monkeypatch.setattr(candidates, "MAX_TOPICS", 3)
+    conditions = split_query("XYZ element setting")[0]
+    found = candidates._topic_candidates(topics, ZZ, conditions)  # pylint: disable=protected-access
+    assert phrases == ['"XYZ element"', '"element setting"', '"element configuration"']  # stopped at 3
+    assert [(item.hit.ref, item.basis) for item in found] == [("4.1", 'short topic: "XYZ element"'),
+                                                              ("7.1", 'short topic: "element configuration"')]
+    words = [candidates.Candidate(special, "has: words")]
+    fused = candidates._fuse([words, found], set(), 5)  # pylint: disable=protected-access
+    assert [item.hit.ref for item in fused] == ["7.1", "4.1"]  # 7.1 in two lists outranks 4.1 found twice in one

@@ -477,3 +477,15 @@ def test_bundled_index_must_be_the_only_source(arguments: list[str], message: st
     assert stopped.value.code == 2
     assert message in capsys.readouterr().err
     assert not list(tmp_path.iterdir())
+
+
+def test_rules_require_reading_and_the_general_rule() -> None:
+    """The shared rules ask for a read clause or table, one short-topic retry, and the general rule with its
+    exceptions; the plugin guide says the same."""
+    rules = " ".join(server_module.AGENT_RULES.split())
+    assert "Answer only after reading at least one clause or table" in rules
+    assert "say the answer is unverified, not that the standard has no rule" in rules
+    assert "give the general rule first, then each exception with its condition" in rules
+    skill = Path(__file__).parents[1] / "plugin/claude/plugins/ieee80211-spec/skills/ieee80211-spec/SKILL.md"
+    guide = " ".join(skill.read_text(encoding="utf-8").split())
+    assert "say the answer is unverified" in guide and "give the general rule first" in guide

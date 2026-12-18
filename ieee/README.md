@@ -85,8 +85,15 @@ ieee80211-spec get-clause 11be B                              # an annex by its 
   `11dB` stay words), and Chinese text with no known wording is listed as not searched. Then numbers, single letters and
   general words are left out, and for a query with Chinese text one more condition (at most 6 such searches, run
   only while candidates are missing, and at most two such candidates);
-  numbers or letters are never searched alone, and an English-only query keeps every word. Remaining places go to
-  vector candidates when they are set up (next item). Hits of an exact search are never changed, and the Python API
+  numbers or letters are never searched alone, and an English-only query keeps every word. Short topics follow: two
+  adjacent words with English wording searched as one phrase, also with a few general variants (configuration <->
+  setting, changed -> change; at most 6 phrase searches, the best hit of each). Vector candidates are searched only
+  after No match and when they are set up (next item). The word, topic and vector lists are fused by reciprocal rank
+  without repeats (a clause found several ways ranks first).
+- Short-topic candidates after hits: a long query (at least 3 strong words) whose exact hits are all special cases
+  (for example procedures that hold every word) also gets the section, with only short-topic candidates not already
+  on the page, so the general rule titled with the short topic can be read; no vectors run then. Hits of an exact
+  search are never changed, `--strict` / `expand` false and later pages give no candidates, and the Python API
   `SpecIndex.search` stays strict by default.
 - Vector candidates (optional; the default exe and plugin zips leave them out, see "Vector plugins" below for the
   local vector builds): install the extra (`pip install ".[vectors]"`: numpy, onnxruntime, tokenizers) and set
@@ -361,7 +368,7 @@ After a corrected or new standard, or a code change in how PDFs are read, the ma
   lacks the topic: try fewer or other words, in the standard's own terms (it writes "transmitter constellation
   error", rarely "EVM"; "punctured", not "preamble puncturing"). Chinese words match only as the known terms of
   `search_terms.json` (see Commands); other Chinese words never match. Type units as printed ("µs", not "us").
-  Loose candidates after No match (see Commands) are leads only: they can miss the right clause or ignore a
+  Loose candidates (see Commands) are leads only: they can miss the right clause or ignore a
   condition such as the PHY, bandwidth or MCS.
 
 ## Checks

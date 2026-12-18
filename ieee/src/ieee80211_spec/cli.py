@@ -122,7 +122,7 @@ def build_parser() -> argparse.ArgumentParser:
     search.add_argument("--cursor", help="cursor printed at the end of the previous page of the same search")
     search.add_argument("--strict", action="store_true",
                         help="search only the words as typed (no expansion of known terms from search_terms.json, "
-                             "no loose candidates after No match)")
+                             "no loose candidates)")
 
     for name, help_text in (("limits-check", "validate the limits sources, verifications and coverage"),
                             ("limits-export", "write the limits dataset JSON (draft, or --release)")):

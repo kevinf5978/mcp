@@ -54,8 +54,19 @@ Local IEEE 802.11 standard text (only the standards the user imported). Answer f
   searches a few known terms (EVM, SEM, CFO, RX sensitivity and their Chinese names) in the standard's wording and
   lists them at the top of its answer; other words, Chinese included, must occur as typed.
 - No match does not show that the standard lacks the topic: try fewer or other words, or browse get_toc.
-  "Loose candidates" after No match are leads, not evidence, and may ignore conditions: read the clause or table
-  with get_clause / get_table and answer only from that text.
+  A "Loose candidates" section (after No match, or after the hits of a long query) gives leads, not evidence, and
+  may ignore conditions: read the clause or table with get_clause / get_table and answer only from that text.
+- Search short with the core English words, and answer once what you read is enough; do not add tool calls.
+- Read before answering: a search hit or candidate line is not the standard's text. Answer only after reading at
+  least one clause or table that addresses the question with get_clause / get_table. If none was read, or none
+  fits, search once more with a short topic (2-3 words: the object and its property or action, for example
+  "<object> setting") and read the best fit; if still nothing fits, say the answer is unverified, not that the
+  standard has no rule.
+- General rule and exceptions: hits on a procedure, mode or special case do not replace the general rule. When
+  the question asks what is allowed or required in general, also read the general clause (often titled with the
+  short topic, in the PHY or general clause) and the exceptions it or the hits state; give the general rule first,
+  then each exception with its condition. Do not turn an exception into the rule or the rule into "no
+  requirement".
 - For configuration or limit questions, first check that the configuration exists (for example the MCS, bandwidth
   and NSS combination); if a needed condition is missing from the question, say which one instead of guessing.
 - Counts and parameters: take them from the parameter or allocation table of the exact mode asked (OFDMA or
@@ -311,13 +322,15 @@ def create_server(data_dir: str | None = None, index_sync: BackgroundSync | None
                     expand: Annotated[bool, Field(description="Also search known terms (EVM, SEM, CFO, RX "
                                                               "sensitivity and some Chinese names) in the "
                                                               "standard's wording, and give loose candidates after No "
-                                                              "match; false searches only the words as "
+                                                              "match or a long query's hits; false searches only the "
+                                                              "words as "
                                                               "typed")] = True) -> str:
         """Full-text search over clauses and tables, best match first, with a text excerpt per hit.
 
         Known terms are expanded and listed at the top of the answer; other words, Chinese included, must occur as
-        typed. After No match on the first page, a separate "Loose candidates" section may follow: leads that may
-        ignore conditions, not evidence; read them with get_clause / get_table before answering. For counts, find
+        typed. On the first page, after No match or after the hits of a long query, a separate "Loose candidates"
+        section may follow (short-topic leads such as a general rule): leads that may ignore conditions, not
+        evidence; read them with get_clause / get_table before answering. For counts, find
         the asked mode's own parameter or allocation table (e.g. "subcarrier allocation", "number of pilot
         subcarriers") and check its column definitions.
         """

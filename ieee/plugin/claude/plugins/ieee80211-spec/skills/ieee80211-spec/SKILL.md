@@ -38,8 +38,16 @@ and PDF page. The server's instructions carry the full answering rules; this is 
 4. Answer with three parts kept apart: quoted text with its source, your calculations, your interpretation.
    Apply limits and boundaries exactly as written. If the standard gives no value, say so; do not fill it in.
    "No match" is not "not in the standard": try other words before concluding. A "Loose candidates (not evidence)"
-   section after No match gives leads only: they may ignore conditions of the question (PHY, bandwidth, MCS, ...).
-   Read a candidate with `get_clause` / `get_table` and answer only from that text; never cite a candidate line.
+   section (after No match, or after the hits of a long query) gives leads only: they may ignore conditions of the
+   question (PHY, bandwidth, MCS, ...). Read a candidate with `get_clause` / `get_table` and answer only from that
+   text; never cite a search hit or candidate line.
+5. Check before answering (search short with the core English words; answer once what you read is enough):
+   - At least one clause or table that addresses the question was read with `get_clause` / `get_table`. If not,
+     search once more with a short topic (2-3 words, the object and its property or action) and read the best fit;
+     if still nothing fits, say the answer is unverified rather than that the standard has no rule.
+   - General rule and exceptions: when the question asks what is allowed or required in general and the hits are a
+     procedure, mode or special case, also read the general clause (often a candidate titled with the short topic)
+     and give the general rule first, then each exception with its condition.
 
 Figures and equations come out as text labels only: give the PDF page and say the point is unchecked. Spectral
 masks are the exception below: their breakpoints are in the text, so redraw them from it.
